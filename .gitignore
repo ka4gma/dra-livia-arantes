@@ -1,0 +1,5 @@
+docs/orig/
+docs/candidatas/
+docs/lh-*.json
+docs/*.jpg
+.claude/
