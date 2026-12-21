@@ -44,7 +44,7 @@
 .m [data-r].in { opacity: 1; translate: 0 0; }
 /* Títulos: linha sobe atrás de máscara; itálico 120 ms depois */
 .m h2[data-t] { opacity: 1; translate: none; }
-.m h2[data-t] .ln { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.m h2[data-t] .ln { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; padding-right: .12em; margin-right: -.12em; }
 .m h2[data-t] .ln > span { display: inline-block; translate: 0 105%; transition: translate .7s var(--ease); }
 .m h2[data-t] em .ln > span { transition-delay: .12s; }
 .m h2[data-t].in .ln > span { translate: 0 0; }

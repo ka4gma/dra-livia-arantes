@@ -69,7 +69,7 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
 /* Regra anti-órfãs: une as duas últimas palavras de cada bloco de texto */
 (() => {
   const sel = 'h1,h2,h3,p,li,dd,dt,summary .q-t,.q-t,.q-x,figcaption,blockquote,label,.btn .rolo,.crit-desc';
-  document.querySelectorAll(sel).forEach((el) => {
+  const fix = (el) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let last = null, n;
     while ((n = w.nextNode())) if (n.data.trim()) last = n;
@@ -77,7 +77,8 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
     const t = last.data.replace(/\s+$/, '');
     const i = t.lastIndexOf(' ');
     if (i > 0 && t.slice(i + 1).length < 16) last.data = t.slice(0, i) + '\u00A0' + t.slice(i + 1) + last.data.slice(t.length);
-  });
+  };
+  document.querySelectorAll(sel).forEach(fix);
 })();
 
 /* Depoimentos: seletor + troca automática (pausa em hover/foco; sem auto com reduced motion) */
@@ -99,16 +100,16 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
   if (still) return;
   ['pointerenter', 'focusin'].forEach((e) => stage.addEventListener(e, () => { held = true; }));
   ['pointerleave', 'focusout'].forEach((e) => stage.addEventListener(e, () => { held = false; t0 = performance.now() - (parseFloat(stage.dataset.p) || 0) * DUR; }));
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) t0 = performance.now(); }).observe(stage);
-  const tick = (n) => {
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { t0 = performance.now() - (parseFloat(stage.dataset.p) || 0) * DUR; if (!raf) raf = requestAnimationFrame(tick); } }).observe(stage);
+  function tick(n) {
     if (seen && !held && !document.hidden) {
       const p = Math.min(1, (n - t0) / DUR); stage.dataset.p = p;
       pick[i].querySelector('.rp-bar').style.transform = `scaleX(${p})`;
       if (p >= 1) show(i + 1);
     } else if (held || !seen) t0 = n - (parseFloat(stage.dataset.p) || 0) * DUR;
-    raf = requestAnimationFrame(tick);
-  };
-  show(0); raf = requestAnimationFrame(tick);
+    raf = seen ? requestAnimationFrame(tick) : 0; // fora da tela, o laço para
+  }
+  show(0);
 })();
 
 /* Mito ou verdade: palpite, revelação e placar */

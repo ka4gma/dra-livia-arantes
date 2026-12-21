@@ -12,9 +12,9 @@
 
   /* Da superfície para o fundo: espessura relativa, cor, rótulo */
   const LAYERS = [
-    { h: .07, fill: '#a9bbff', name: 'Epiderme', mm: '0,1 mm', amp: 10, f: 1.3, sp: .9 },
-    { h: .19, fill: '#2f4fd8', name: 'Derme', mm: 'até 4 mm', amp: 16, f: .9, sp: .6 },
-    { h: .18, fill: '#26324d', name: 'Hipoderme', mm: 'gordura e vasos', amp: 22, f: .6, sp: .4 },
+    { h: .09, fill: '#a9bbff', ink: '#111a2e', name: 'Epiderme', mm: 'a superfície que vemos · 0,1 mm', amp: 4, f: 1.3, sp: .5 },
+    { h: .19, fill: '#2f4fd8', ink: '#eef1f4', name: 'Derme', mm: 'colágeno, vasos e nervos · até 4 mm', amp: 6, f: .9, sp: .35 },
+    { h: .17, fill: '#26324d', ink: '#eef1f4', name: 'Hipoderme', mm: 'gordura que protege e amortece', amp: 8, f: .6, sp: .25 },
   ];
   const ease = (k) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
 
@@ -29,7 +29,7 @@
   /* Linha de topo de uma camada: onda própria + ondulação em torno do cursor */
   const edge = (x, base, L, t) => {
     let y = base + Math.sin(x / W * 6.283 * L.f + t * L.sp) * L.amp * .6 + Math.sin(x / W * 6.283 * L.f * 2.3 - t * L.sp * 1.4) * L.amp * .4;
-    const d = x - ptr.x; y += Math.exp(-(d * d) / 9000) * 38 * ptr.e * Math.sin(t * 5 - Math.abs(d) / 22);
+    const d = x - ptr.x; y += Math.exp(-(d * d) / 9000) * 14 * ptr.e * Math.sin(t * 4 - Math.abs(d) / 26);
     return y;
   };
 
@@ -64,23 +64,34 @@
         for (let x = (t * 6) % 18; x < W; x += 18) { ctx.beginPath(); ctx.arc(x, edge(x, top, L, t) + 8, 1.6, 0, 6.283); ctx.fill(); }
       }
       ctx.restore();
-      const lx = W < 700 ? 16 : Math.max(24, W * .045), ly = edge(lx, top, L, t);
-      ctx.globalAlpha = Math.min(1, k * 1.4);
-      ctx.font = `600 ${W < 700 ? 10 : 11}px "Instrument Sans", system-ui, sans-serif`;
-      const label = `${L.name.toUpperCase()} · ${L.mm}`;
-      if (i === 0) { ctx.fillStyle = '#a9bbff'; ctx.fillText(label, lx, ly - 12); }
-      else { ctx.fillStyle = '#eef1f4'; ctx.fillText(label, lx, ly + 24); }
+      // rótulo: nome grande + o que a camada é
+      const sm = W < 700, lx = sm ? 16 : Math.max(24, W * .045), ly = edge(lx, top, L, t), band = L.h * H;
+      const ny = ly + Math.min(band * .5, sm ? 30 : 40) + (sm ? 6 : 8);
+      ctx.globalAlpha = Math.min(1, k * 1.4); ctx.fillStyle = L.ink;
+      ctx.font = `400 ${sm ? 22 : 30}px "Instrument Serif", "Times New Roman", serif`; ctx.fillText(L.name, lx, ny);
+      ctx.font = `500 ${sm ? 11 : 13}px "Instrument Sans", system-ui, sans-serif`; ctx.globalAlpha *= .85; ctx.fillText(L.mm, lx, ny + (sm ? 16 : 20));
       ctx.globalAlpha = 1;
     }
-    if (tops[0].k > .5) {
-      ctx.strokeStyle = 'rgba(238,241,244,.55)'; ctx.lineWidth = 1.4;
-      for (const hx of [.22, .58, .83]) { const x = hx * W, y0 = edge(x, tops[0].top, LAYERS[0], t), sway = Math.sin(t * 1.2 + hx * 9) * 6; ctx.beginPath(); ctx.moveTo(x, y0 + 40); ctx.quadraticCurveTo(x + sway, y0 - 20, x + 10 + sway * 2, y0 - 46 * tops[0].k); ctx.stroke(); }
+    // folículos: raiz na derme, pelo atravessando a superfície (é o que faz o corte ler como pele)
+    if (tops[1].k > .3) {
+      const a = Math.min(1, (tops[1].k - .3) / .5);
+      for (const hx of (W < 700 ? [.72] : [.42, .66, .88])) {
+        const x = hx * W, y0 = edge(x, tops[0].top, LAYERS[0], t), root = tops[1].top + LAYERS[1].h * H * .62, sway = Math.sin(t * .9 + hx * 9) * 4;
+        ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(17,26,46,.55)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x - 4, root); ctx.lineTo(x, y0 + 4); ctx.stroke();
+        ctx.fillStyle = '#111a2e'; ctx.beginPath(); ctx.ellipse(x - 4, root, 7, 9, 0, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = '#eef1f4'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x - 4, root); ctx.quadraticCurveTo(x + sway, y0 - 10, x + 8 + sway * 2, y0 - 52); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.lineCap = 'butt';
+      }
     }
   };
 
   const loop = (now) => { if (!running) return; draw(now); requestAnimationFrame(loop); };
   const start = () => { if (running || reduce) return; running = true; requestAnimationFrame(loop); };
   const stop = () => { running = false; };
+  let seen = false;
+  const gate = () => (seen && prog > .04 ? start() : stop()); // só anima depois que a rolagem começa a revelar as camadas
 
   const reveal = () => {
     if (reduce) return;
@@ -88,13 +99,19 @@
     prog = Math.min(1, Math.max(0, -r.top / span));
     const pw = Math.min(1, prog / .45);
     words.forEach((w, i) => { const o = Math.min(1, Math.max(0, pw * words.length - i)); w.style.setProperty('--o', o.toFixed(3)); });
+    gate();
   };
 
   sec.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); ptr.tx = e.clientX - b.left; if (ptr.x < -1e3) ptr.x = ptr.tx; ptr.te = 1; });
   sec.addEventListener('pointerleave', () => { ptr.te = 0; });
-  addEventListener('resize', () => { build(); if (reduce) draw(0); });
-  addEventListener('scroll', reveal, { passive: true });
-  new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(sec);
-  if (matchMedia('(hover: hover)').matches) { const h = sec.querySelector('.pausa-hint'); if (h) h.textContent = 'Role e passe o cursor: o que existe abaixo da superfície.'; }
-  build(); reveal(); if (reduce) draw(0);
+  if (matchMedia('(hover: hover)').matches) { const h = sec.querySelector('.pausa-hint'); if (h) h.textContent = 'Role para ver a pele, camada por camada. O cursor toca a superfície.'; }
+  /* Só prepara o canvas quando a seção se aproxima: nada pesa no carregamento */
+  const boot = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; boot.disconnect();
+    addEventListener('resize', () => { build(); if (reduce) draw(0); });
+    addEventListener('scroll', reveal, { passive: true });
+    build(); reveal(); if (reduce) draw(0);
+    new IntersectionObserver(([v]) => { seen = v.isIntersecting; gate(); }).observe(sec);
+  }, { rootMargin: '50% 0px' });
+  boot.observe(sec);
 })();
