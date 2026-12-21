@@ -47,7 +47,7 @@
   stagger('.step', 90);
   stagger('.treat-list li', 80);
   stagger('.about-text > *', 60);
-  stagger('.review', 100);
+  stagger('.rev-stage', 0);
   stagger('.faq-list details', 70);
   stagger(".c-card, .contact-card", 110);
   document.querySelectorAll('.timeline li').forEach((li, k) => li.style.setProperty('--d', 200 + k * 120));
@@ -70,11 +70,11 @@
   }), { threshold: narrow ? .06 : .18, rootMargin: narrow ? '0px 0px -4% 0px' : '0px 0px -8% 0px' });
   document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
 
-  /* Contagem 0,0 → 5,0 */
+  /* Contagem 0,0 → nota (data-to) */
   function count(el) {
     const node = el?.firstChild; if (!node || node.nodeType !== 3) return;
-    const s = performance.now();
-    const run = (n) => { const k = Math.min(1, (n - s) / 1000); node.data = (5 * (1 - Math.pow(1 - k, 3))).toFixed(1).replace('.', ','); if (k < 1) requestAnimationFrame(run); };
+    const s = performance.now(), to = parseFloat((el.dataset.to || '5').replace(',', '.'));
+    const run = (n) => { const k = Math.min(1, (n - s) / 1000); node.data = (to * (1 - Math.pow(1 - k, 3))).toFixed(1).replace('.', ','); if (k < 1) requestAnimationFrame(run); };
     requestAnimationFrame(run);
   }
 
@@ -95,6 +95,25 @@
       hero.style.setProperty('--px', (x - .5).toFixed(3)); hero.style.setProperty('--py', (y - .5).toFixed(3));
     });
     hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+
+    /* Lente sobre ARANTES: tinta cobalto revelada sob o cursor, com atraso suave */
+    const mark = hero.querySelector('.hero-mark');
+    if (mark) {
+      const ink = document.createElement('span'); ink.className = 'mark-ink'; ink.setAttribute('aria-hidden', 'true'); ink.textContent = mark.textContent.trim(); mark.append(ink);
+      const L = { x: -999, y: -999, tx: -999, ty: -999, r: 0, tr: 0 }; let run = false;
+      const loop = () => {
+        L.x += (L.tx - L.x) * .14; L.y += (L.ty - L.y) * .14; L.r += (L.tr - L.r) * .12;
+        ink.style.setProperty('--lx', L.x.toFixed(1) + 'px'); ink.style.setProperty('--ly', L.y.toFixed(1) + 'px'); ink.style.setProperty('--lr', L.r.toFixed(1) + 'px');
+        if (Math.abs(L.tx - L.x) + Math.abs(L.ty - L.y) + Math.abs(L.tr - L.r) > .3) requestAnimationFrame(loop); else run = false;
+      };
+      const kick = () => { if (!run) { run = true; requestAnimationFrame(loop); } };
+      mark.addEventListener('pointermove', (e) => {
+        const r = mark.getBoundingClientRect(); L.tx = e.clientX - r.left; L.ty = e.clientY - r.top;
+        if (L.x < -900) { L.x = L.tx; L.y = L.ty; }
+        L.tr = Math.max(90, r.height * .42); kick();
+      });
+      mark.addEventListener('pointerleave', () => { L.tr = 0; kick(); });
+    }
 
     /* Botão magnético */
     document.querySelectorAll('.hero .btn, .abcde-result .btn, .contact-card .btn').forEach((b) => {

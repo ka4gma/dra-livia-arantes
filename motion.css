@@ -183,3 +183,11 @@
 /* Frase com imagens: imagens abrem por recorte depois da linha */
 .m .st-line img { clip-path: inset(0 50% 0 50% round .14em); transition: clip-path 1s var(--ease) .35s; }
 .m .st-line.in img { clip-path: inset(0 0 0 0 round .14em); }
+
+/* Lente da hero: ARANTES em cobalto dentro do círculo, contorno fino */
+.m .hero-mark { position: relative; }
+.mark-ink { position: absolute; inset: 0; color: var(--accent); pointer-events: none;
+  -webkit-mask: radial-gradient(circle var(--lr, 0px) at var(--lx, -999px) var(--ly, -999px), #000 96%, transparent 100%);
+          mask: radial-gradient(circle var(--lr, 0px) at var(--lx, -999px) var(--ly, -999px), #000 96%, transparent 100%); }
+.mark-ink::after { content: ""; position: absolute; left: var(--lx); top: var(--ly); width: calc(var(--lr, 0px) * 2); height: calc(var(--lr, 0px) * 2); translate: -50% -50%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(47 79 216 / .5); }
+@media (prefers-reduced-motion: reduce) { .mark-ink { display: none; } }

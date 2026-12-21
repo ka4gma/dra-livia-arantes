@@ -79,3 +79,34 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
     if (i > 0 && t.slice(i + 1).length < 16) last.data = t.slice(0, i) + '\u00A0' + t.slice(i + 1) + last.data.slice(t.length);
   });
 })();
+
+/* Depoimentos: seletor + troca automática (pausa em hover/foco; sem auto com reduced motion) */
+(() => {
+  const pick = [...document.querySelectorAll('.rp')]; if (!pick.length) return;
+  const stage = document.querySelector('.rev-stage');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 7000; let i = 0, t0 = 0, held = false, seen = false, raf;
+  const show = (n) => {
+    i = (n + pick.length) % pick.length; t0 = performance.now();
+    pick.forEach((b, k) => {
+      const on = k === i, fig = document.getElementById(b.getAttribute('aria-controls'));
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+      fig.hidden = !on; fig.classList.toggle('is-on', on);
+      b.querySelector('.rp-bar').style.transform = on && !still ? 'scaleX(0)' : '';
+    });
+  };
+  pick.forEach((b, k) => b.addEventListener('click', () => { show(k); }));
+  if (still) return;
+  ['pointerenter', 'focusin'].forEach((e) => stage.addEventListener(e, () => { held = true; }));
+  ['pointerleave', 'focusout'].forEach((e) => stage.addEventListener(e, () => { held = false; t0 = performance.now() - (parseFloat(stage.dataset.p) || 0) * DUR; }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) t0 = performance.now(); }).observe(stage);
+  const tick = (n) => {
+    if (seen && !held && !document.hidden) {
+      const p = Math.min(1, (n - t0) / DUR); stage.dataset.p = p;
+      pick[i].querySelector('.rp-bar').style.transform = `scaleX(${p})`;
+      if (p >= 1) show(i + 1);
+    } else if (held || !seen) t0 = n - (parseFloat(stage.dataset.p) || 0) * DUR;
+    raf = requestAnimationFrame(tick);
+  };
+  show(0); raf = requestAnimationFrame(tick);
+})();
