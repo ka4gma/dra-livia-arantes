@@ -27,3 +27,4 @@ Servidor: `dra-livia` em `C:\Projetos\.claude\launch.json` (porta 5188).
 Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (caixa-alta, imagens inline). Ref Gabriel Juste, reel Instituto Bonança.
 - 2026-12-21: h1 do hero maior (até 6.5rem), h2 de seção maiores (até 5.25rem), corpo 17px, nova faixa full-bleed `.pausa` ("Antes do creme, o diagnóstico.") após Sinais — ref Bonança.
 - 2026-12-21 (b): estrutura Bonança: hero = nome gigante + frase + foto larga (hero-foto.webp, recorte sem crachá); ordem: hero, pausa, statement, tratamentos (lista com fotos visíveis), consulta, empatia, sinais, ABCDE, sobre, avaliações, FAQ, contato, rodapé. Sobre = recorte fechado do rosto.
+- 2026-12-21 (c): seção `.galeria` "O consultório" após Consulta (4 fotos Unsplash, ids 1648775507324, 1665231795856, 1731514709874, 1637665759389; descartadas as da série com logo "Beauty by Nastaran"). Originais em docs/orig/galeria.
