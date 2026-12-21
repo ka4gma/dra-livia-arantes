@@ -49,7 +49,7 @@
   stagger('.about-text > *', 60);
   stagger('.review', 100);
   stagger('.faq-list details', 70);
-  stagger('.modes > *, .contact-card', 100);
+  stagger(".c-card, .contact-card", 110);
   document.querySelectorAll('.timeline li').forEach((li, k) => li.style.setProperty('--d', 200 + k * 120));
   const tl = document.querySelector('.timeline'); if (tl) tl.dataset.r = '';
   const col = document.querySelector('.about-media'); if (col) col.dataset.r = '';
