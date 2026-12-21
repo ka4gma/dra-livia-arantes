@@ -4,7 +4,7 @@ Projeto de estudo/portfólio criado em 2026-12-21 no padrão aprovado da Dra. Ca
 
 ## Direção
 - Conceito "ler a pele": a dermatologista examina de perto antes de indicar. Ferramenta interativa = autoexame ABCDE de pintas (no lugar do teste Norwood da Carmen).
-- Paleta: ameixa #141011 / #1d1718, pó #f6eee9, argila rosada #e8a98e (acento no escuro), argila escura #9b4a33 (acento no claro). Botão gradiente #f7cdb8→#e8a98e→#d48c6e, texto #1a1011.
+- Paleta (trocada em 2026-12-21 a pedido do usuário: seguir a ideia da Carmen, não copiar o escuro+dourado): base clara fria névoa #eef1f4, cartões brancos, texto tinta-noite #111a2e, secundário #4c576c, acento cobalto #2f4fd8; painéis escuros (empatia, tratamentos, sobre, resultado do ABCDE) em tinta-noite #111a2e com acento azul-gelo #a9bbff. Botão cobalto #3d5ce8→#2a48cc, texto branco. Lighthouse local após a troca: acessibilidade 100, desempenho 100.
 - Tipos: Instrument Serif (títulos, itálico no acento) + Instrument Sans, auto-hospedadas.
 - Hero: tipo à esquerda, retrato recortado (rembg) à direita, sem filtro nem moldura. Mobile: foto primeiro.
 - Refs (vault): Clínica Mônica Fernandes (clichê verde/creme do nicho, contraexemplo) e Gabriel Muniz Site Premium Dermatologista (conceito tirado do ofício).

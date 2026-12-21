@@ -101,9 +101,9 @@
     });
   }
 
-  /* Poeira rosada: começa depois do carregamento, em tempo ocioso */
+  /* Poeira azul: começa depois do carregamento, em tempo ocioso */
   const startDust = () => {
-  /* Poeira rosada (canvas, pausa fora da tela e com a aba oculta) */
+  /* Poeira azul (canvas, pausa fora da tela e com a aba oculta) */
   const cv = document.createElement('canvas'); cv.className = 'hero-dust'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), parts = [], run = false, raf = 0;
@@ -118,7 +118,7 @@
       if (p.y < -10) Object.assign(p, spawn(false));
       const tw = .5 + .5 * Math.sin(p.t * 3);
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
-      ctx.fillStyle = `rgba(240, 190, 165, ${p.a * tw})`; ctx.fill();
+      ctx.fillStyle = `rgba(47, 79, 216, ${p.a * tw * .5})`; ctx.fill();
     }
     raf = requestAnimationFrame(frame);
   };

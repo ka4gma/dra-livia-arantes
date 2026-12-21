@@ -18,12 +18,12 @@
 
 /* ---------- Hero: efeitos ---------- */
 /* Brilho que percorre o itálico dourado */
-.m .hero h1 em { background: linear-gradient(100deg, var(--accent) 0 40%, #fff0e8 50%, var(--accent) 60% 100%) 120% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: m-shine 1.6s var(--ease) 1.3s both, m-shine 1.6s var(--ease) 7s infinite; }
+.m .hero h1 em { background: linear-gradient(100deg, var(--accent) 0 40%, #8ea2ff 50%, var(--accent) 60% 100%) 120% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: m-shine 1.6s var(--ease) 1.3s both, m-shine 1.6s var(--ease) 7s infinite; }
 .m .hero h1 em .w { background: inherit; -webkit-background-clip: text; background-clip: text; }
 @keyframes m-shine { from { background-position: 120% 0; } to { background-position: -20% 0; } }
 /* Luz que segue o cursor (neutra, sem amarelo) */
 .hero-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s;
-  background: radial-gradient(28rem 28rem at var(--mx, 70%) var(--my, 40%), rgb(255 250 240 / .07), transparent 70%); }
+  background: radial-gradient(28rem 28rem at var(--mx, 70%) var(--my, 40%), rgb(47 79 216 / .07), transparent 70%); }
 .hero:hover .hero-light { opacity: 1; }
 /* Poeira dourada */
 .hero-dust { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.5s; }
@@ -71,7 +71,7 @@
 
 /* ---------- Preloader da marca (1ª visita da sessão) ---------- */
 .preloader { display: none; }
-.pl .preloader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: .9rem; background: var(--ameixa-950); color: var(--creme-100, #f3ede4);
+.pl .preloader { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: .9rem; background: var(--tinta-noite-900); color: var(--nevoa-100); --accent: var(--azul-gelo-300); --muted: var(--cinza-gelo-400);
   clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.76,0,.24,1); }
 .pl.ready .preloader { clip-path: inset(0 0 100% 0); }
 .pl-mark { position: relative; width: 6.5rem; height: 6.5rem; display: grid; place-items: center; margin-bottom: .6rem; }
@@ -124,7 +124,7 @@
 .faq-list .q-n { transition: color .2s; }
 .m .faq-list details > p { transition: opacity .45s var(--ease) .08s, translate .45s var(--ease) .08s; }
 .m .faq-list details.closing > p, .m .faq-list details.opening > p { opacity: 0; translate: 0 -6px; }
-.m .faq-list details[open]:not(.opening) { background: linear-gradient(180deg, rgb(232 169 142 / .06), transparent 60%), var(--surface); }
+.m .faq-list details[open]:not(.opening) { background: linear-gradient(180deg, rgb(47 79 216 / .06), transparent 60%), var(--surface); }
 
 /* ---------- Formulário de contato ---------- */
 .m .contact-card > * { opacity: 0; translate: 0 14px; transition: opacity .6s var(--ease), translate .6s var(--ease); transition-delay: calc(var(--f, 0) * 70ms + 150ms); }
@@ -133,11 +133,11 @@
 .contact-card label:focus-within { color: var(--accent); }
 .contact-card input, .contact-card select { transition: border-color .25s, box-shadow .3s var(--ease), background-color .25s; }
 .contact-card input:hover, .contact-card select:hover { border-color: color-mix(in oklab, var(--accent) 35%, var(--line)); }
-.contact-card input:focus, .contact-card select:focus { border-color: var(--accent); background-color: rgb(232 169 142 / .05); box-shadow: 0 0 0 4px rgb(232 169 142 / .12); outline: none; }
+.contact-card input:focus, .contact-card select:focus { border-color: var(--accent); background-color: rgb(47 79 216 / .05); box-shadow: 0 0 0 4px rgb(47 79 216 / .12); outline: none; }
 .contact-card label.ok { color: var(--text); }
 .contact-card label.ok input, .contact-card label.ok select { border-color: color-mix(in oklab, var(--accent) 55%, var(--line)); }
-.contact-card label.bad input, .contact-card label.bad select { border-color: #d98a6a; box-shadow: 0 0 0 4px rgb(217 138 106 / .12); }
-.contact-card label.bad { color: #e3a58b; }
+.contact-card label.bad input, .contact-card label.bad select { border-color: #b4321f; box-shadow: 0 0 0 4px rgb(180 50 31 / .1); }
+.contact-card label.bad { color: #b4321f; }
 .m .contact-card label.bad { animation: f-shake .42s cubic-bezier(.36,.07,.19,.97); }
 @keyframes f-shake { 20%, 60% { translate: -5px 0; } 40%, 80% { translate: 5px 0; } }
 .contact-card .btn.busy { pointer-events: none; color: transparent; }
@@ -153,7 +153,7 @@
   .contact-card input, .contact-card select { font-size: 1rem; min-height: 3rem; }
   .m .contact-card > * { transition-delay: 0ms; transition-duration: .5s; }
   .m .contact-card > .in { opacity: 1; translate: 0 0; }
-  .contact-card input:focus, .contact-card select:focus { box-shadow: 0 0 0 3px rgb(232 169 142 / .14); }
+  .contact-card input:focus, .contact-card select:focus { box-shadow: 0 0 0 3px rgb(47 79 216 / .14); }
   .m .contact-card label.bad { animation-duration: .36s; }
   .contact-card label, .contact-card .btn { scroll-margin: 6rem 0 8rem; }
 }
@@ -161,7 +161,7 @@
 @media (max-width: 900px) {
   .faq-list details p { margin-left: calc(1.4rem + 1.6rem); }
   .faq-list summary { -webkit-tap-highlight-color: transparent; }
-  .m .faq-list summary:active { background: rgb(232 169 142 / .06); }
+  .m .faq-list summary:active { background: rgb(47 79 216 / .06); }
   .m .faq-list details:active { scale: .992; }
   .faq-list details { transition: scale .2s var(--ease), border-color .3s, background-color .3s; scroll-margin-top: 5.5rem; }
 }

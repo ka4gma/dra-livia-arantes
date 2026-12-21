@@ -34,7 +34,7 @@ if (critList) {
   CRIT.forEach((c) => {
     const li = document.createElement('li');
     li.innerHTML = `<button type="button" class="crit-btn" aria-pressed="false">
-      <span class="crit-top"><span class="crit-letter" aria-hidden="true">${c.l}</span><span class="crit-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="m2.5 6.3 2.3 2.2 4.7-5" fill="none" stroke="#1a1011" stroke-width="1.6"/></svg></span></span>
+      <span class="crit-top"><span class="crit-letter" aria-hidden="true">${c.l}</span><span class="crit-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="m2.5 6.3 2.3 2.2 4.7-5" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span></span>
       <svg class="crit-svg" viewBox="0 0 100 60" aria-hidden="true" focusable="false"><rect width="100" height="60" rx="8" fill="${SKIN}" opacity=".16"/>${c.svg}</svg>
       <span><span class="crit-name">${c.name}</span><span class="crit-desc"> ${c.desc}</span></span>
     </button>`;
