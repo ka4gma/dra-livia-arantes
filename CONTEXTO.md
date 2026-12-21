@@ -45,3 +45,4 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-21: sinais: transição de expansão estava sendo anulada pela regra [data-r] (stagger movido para a lista); expansão .9s, foto entra com atraso, deslize e escala; coluna de texto 13.5rem cabe no card fechado. ?v=20261221w.
 - 2026-12-21: hero: formas soltas (sol, bloco, flor, onda) trocadas por lente de dermatoscópio atrás da médica (círculo com escala) + 2 anotações apontando a pele ('Dermatoscopia: a pele lida de perto', 'Mapeamento, pinta por pinta'). Sinais: card só abre após 250 ms de cursor parado. ?v=20261221y.
 - 2026-12-21: sinais no celular: foto fechada, abre no toque (fecha a anterior, rola até o card); mouse com intenção de 250 ms; Enter/Espaço no teclado. ?v=20261221z.
+- 2026-12-22: linha sob o menu removida a pedido. ?v=20261222a.

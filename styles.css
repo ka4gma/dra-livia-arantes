@@ -68,7 +68,7 @@ em { font-style: italic; color: var(--accent); }
 .hide-tags .tag { display: none; }
 
 /* Cabeçalho */
-.site-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: .8rem var(--gutter); background: color-mix(in oklab, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in oklab, var(--line) 70%, transparent); }
+.site-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: .8rem var(--gutter); background: color-mix(in oklab, var(--bg) 86%, transparent); backdrop-filter: blur(12px); }
 .wordmark { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; min-height: 2.75rem; }
 .mono { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--accent); border-radius: 50%; font: 400 1.0625rem/1 var(--serif); color: var(--accent); letter-spacing: .02em; padding-top: .1em; }
 .wm-text { display: grid; line-height: 1.15; }
