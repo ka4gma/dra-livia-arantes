@@ -140,5 +140,19 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
 (() => {
   const cards = [...document.querySelectorAll('.sign-list li')]; if (!cards.length) return;
   const on = (c) => cards.forEach((x) => x.classList.toggle('is-on', x === c));
-  cards.forEach((c) => { c.addEventListener('pointerenter', () => on(c)); c.addEventListener('focus', () => on(c)); });
+  /* Intenção do cursor: só abre se ele ficar 250 ms no card (passar por cima não dispara) */
+  let timer = 0;
+  cards.forEach((c) => {
+    c.addEventListener('pointerenter', () => { clearTimeout(timer); timer = setTimeout(() => on(c), 250); });
+    c.addEventListener('pointerleave', () => clearTimeout(timer));
+    c.addEventListener('focus', () => on(c));
+  });
+})();
+
+/* Escala da lente da hero: 72 marcas, maiores a cada 6 */
+(() => {
+  const g = document.querySelector('.ln-ticks'); if (!g) return;
+  let h = '';
+  for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r1 = 97, r2 = i % 6 ? 93.5 : 89; h += `<line x1="${100 + Math.cos(a) * r1}" y1="${100 + Math.sin(a) * r1}" x2="${100 + Math.cos(a) * r2}" y2="${100 + Math.sin(a) * r2}"/>`; }
+  g.innerHTML = h;
 })();
