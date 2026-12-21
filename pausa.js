@@ -105,13 +105,17 @@
   sec.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); ptr.tx = e.clientX - b.left; if (ptr.x < -1e3) ptr.x = ptr.tx; ptr.te = 1; });
   sec.addEventListener('pointerleave', () => { ptr.te = 0; });
   if (matchMedia('(hover: hover)').matches) { const h = sec.querySelector('.pausa-hint'); if (h) h.textContent = 'Role para ver a pele, camada por camada. O cursor toca a superfície.'; }
-  /* Só prepara o canvas quando a seção se aproxima: nada pesa no carregamento */
-  const boot = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return; boot.disconnect();
+  /* Só prepara o canvas na primeira rolagem com a seção por perto: nada pesa no carregamento
+     (com reduced motion, o quadro parado é desenhado quando a seção se aproxima) */
+  let near = false, booted = false;
+  const go = () => {
+    if (booted || !near) return; booted = true; removeEventListener('scroll', onFirst);
     addEventListener('resize', () => { build(); if (reduce) draw(0); });
     addEventListener('scroll', reveal, { passive: true });
     build(); reveal(); if (reduce) draw(0);
     new IntersectionObserver(([v]) => { seen = v.isIntersecting; gate(); }).observe(sec);
-  }, { rootMargin: '50% 0px' });
-  boot.observe(sec);
+  };
+  const onFirst = () => go();
+  if (!reduce) addEventListener('scroll', onFirst, { passive: true });
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (reduce) go(); else if (near && scrollY > 0) go(); }, { rootMargin: '50% 0px' }).observe(sec);
 })();
