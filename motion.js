@@ -39,6 +39,7 @@
   const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, k) => { el.dataset.r = ''; el.style.setProperty('--d', narrow ? 0 : k * step); });
   if (narrow) { stagger('.empathy-photo', 0); stagger('.empathy-text > *', 0); } else stagger('.empathy-card', 0);
   stagger('.sign-list > li', 90);
+  stagger('.st-line, .st-sub', 140);
   stagger('.crit > li', 70);
   stagger('.abcde-result', 0);
   stagger('.proc-head p, .treat-head p, .abcde-intro p, .faq-head p', 0);

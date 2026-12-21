@@ -10,8 +10,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23111a2e%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22serif%22 font-size=%2217%22 fill=%22%23a9bbff%22 text-anchor=%22middle%22%3ELA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/hero-recorte.webp" as="image" type="image/webp" media="(min-width: 901px)">
-<link rel="preload" href="assets/img/hero-recorte-m.webp" as="image" type="image/webp" media="(max-width: 900px)">
 <link rel="stylesheet" href="styles.css">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m");if(!sessionStorage.getItem("pl"))document.documentElement.classList.add("pl")}</script>
 <link rel="stylesheet" href="motion.css">
@@ -53,26 +51,29 @@
 <main id="conteudo">
 
   <section class="hero" id="topo">
-    <div class="hero-text">
+    <p class="hero-mark" aria-hidden="true"><span class="hm-a">Lívia</span> <em class="hm-b">Arantes</em></p>
+    <div class="hero-grid">
       <h1>Cuidar da pele começa por <em>saber&nbsp;lê-la.</em></h1>
-      <p class="lead">Consulta sem pressa, dermatoscopia e um plano feito para a sua pele: do sinal que mudou de cor à acne que não passa, antes de qualquer procedimento.</p>
-      <div class="actions">
-        <a class="btn" href="#contato">Agendar minha consulta</a>
-        <a class="link" href="#abcde">Fazer o autoexame das pintas</a>
+      <div class="hero-side">
+        <p class="lead">Dermatologista em Curitiba. Consulta sem pressa, dermatoscopia e um plano feito para a sua pele, antes de qualquer procedimento.</p>
+        <div class="actions">
+          <a class="btn" href="#contato">Agendar minha consulta</a>
+          <a class="link" href="#abcde">Fazer o autoexame das pintas</a>
+        </div>
       </div>
-      <dl class="creds">
-        <div><dt>CRM-PR 00000 <span class="tag">fictício</span></dt><dd>Membro da SBD</dd></div>
-        <div><dt>Curitiba · Batel</dt><dd>Atendimento presencial</dd></div>
-        <div class="rating"><dt><span class="stars" aria-hidden="true">★★★★★</span> 4,9 no Google</dt><dd>212 avaliações</dd></div>
-      </dl>
     </div>
-    <figure class="hero-photo">
-      <picture>
-        <source media="(max-width: 900px)" srcset="assets/img/hero-recorte-m.webp" width="700" height="1009">
-        <img src="assets/img/hero-recorte.webp" alt="Médica de jaleco branco e camiseta preta, sorrindo de leve" width="1100" height="1586" fetchpriority="high">
-      </picture>
-      <span class="tag photo-tag">foto ilustrativa</span>
-    </figure>
+    <dl class="creds">
+      <div><dt>CRM-PR 00000 <span class="tag">fictício</span></dt><dd>Membro da SBD</dd></div>
+      <div><dt>Curitiba · Batel</dt><dd>Atendimento presencial</dd></div>
+      <div class="rating"><dt><span class="stars" aria-hidden="true">★★★★★</span> 4,9 no Google</dt><dd>212 avaliações</dd></div>
+      <div><dt>Clínica, cirúrgica e estética</dt><dd>Pele, cabelo e unhas</dd></div>
+    </dl>
+  </section>
+
+  <section class="statement" aria-label="Um cuidado pensado para cada pele">
+    <p class="st-line" aria-hidden="true">Um cuidado <img src="assets/img/pele-macro-m.webp" alt="" width="760" height="910" loading="lazy" decoding="async"> pensado</p>
+    <p class="st-line" aria-hidden="true">para cada <img src="assets/img/creme.webp" alt="" width="900" height="958" loading="lazy" decoding="async"> <em>pele.</em></p>
+    <p class="st-sub">Pele, cabelo e unhas de todas as idades, com atenção especial ao diagnóstico precoce do câncer de&nbsp;pele.</p>
   </section>
 
   <section class="empathy" aria-labelledby="emp-t">
@@ -102,7 +103,7 @@
     </div>
     <ol class="steps">
       <li class="step"><figure class="step-ph"><img src="assets/img/etapa-consulta.webp" alt="Paciente deitada recebendo cuidado facial no consultório" width="800" height="702" loading="lazy" decoding="async"><span class="tag photo-tag">foto ilustrativa</span></figure><div class="step-text"><span class="sn">01</span><h3>Escuta</h3><p>Histórico, rotina, o que já foi tentado e o que incomoda de verdade.</p></div></li>
-      <li class="step"><figure class="step-ph"><img src="assets/img/etapa-mapeamento.webp" alt="Ombro com sardas visto de perto" width="800" height="1067" loading="lazy" decoding="async"><span class="tag photo-tag">foto ilustrativa</span></figure><div class="step-text"><span class="sn">02</span><h3>Exame e dermatoscopia</h3><p>A pele inteira, com lente de aumento nas pintas e lesões que pedem atenção.</p></div></li>
+      <li class="step"><figure class="step-ph"><img src="assets/img/etapa-mapeamento.webp" alt="Olho e pele do rosto vistos de muito perto" width="800" height="1200" loading="lazy" decoding="async"><span class="tag photo-tag">foto ilustrativa</span></figure><div class="step-text"><span class="sn">02</span><h3>Exame e dermatoscopia</h3><p>A pele inteira, com lente de aumento nas pintas e lesões que pedem atenção.</p></div></li>
       <li class="step"><figure class="step-ph"><img src="assets/img/etapa-plano.webp" alt="Paciente com máscara facial durante procedimento" width="800" height="1200" loading="lazy" decoding="async"><span class="tag photo-tag">foto ilustrativa</span></figure><div class="step-text"><span class="sn">03</span><h3>Plano</h3><p>Tratamento escrito, com o porquê de cada item e o tempo esperado de resposta.</p></div></li>
       <li class="step"><figure class="step-ph"><img src="assets/img/creme.webp" alt="Pincelada de creme branco sobre fundo claro" width="900" height="958" loading="lazy" decoding="async"><span class="tag photo-tag">foto ilustrativa</span></figure><div class="step-text"><span class="sn">04</span><h3>Retorno</h3><p>Reavaliação com fotos comparativas e ajuste fino do que funcionou.</p></div></li>
     </ol>
@@ -156,8 +157,8 @@
 
   <section class="about light-sec" id="sobre" aria-labelledby="sobre-t">
     <div class="about-media">
-      <img class="ab-main" src="assets/img/sobre.webp" alt="Médica de jaleco segurando uma pasta, em fundo escuro" width="1400" height="934" loading="lazy" decoding="async">
-      <img class="ab-detail" src="assets/img/sobre-pb.webp" alt="" width="900" height="1201" loading="lazy" decoding="async">
+      <img class="ab-main" src="assets/img/sobre.webp" alt="Médica de jaleco branco e estetoscópio, sorrindo" width="1400" height="910" loading="lazy" decoding="async">
+      <img class="ab-detail" src="assets/img/sobre-pb.webp" alt="" width="900" height="1350" loading="lazy" decoding="async">
       <span class="tag photo-tag">fotos ilustrativas</span>
     </div>
     <div class="about-text">
