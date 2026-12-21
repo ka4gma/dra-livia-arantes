@@ -389,7 +389,8 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .sh-onda { right: 4%; top: 18%; width: 3.6rem; fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; grid-template-areas: "mark" "scene" "copy"; }
-  .hero-scene { margin-top: -12vw; }
+  .hero-scene { margin-top: -12vw; overflow: hidden; }
+  .sh-sol { translate: none; width: 28%; }
   .hero-pessoa { width: min(86%, 26rem); }
   .hero-copy { padding: var(--s3) 0 var(--s5); }
 }
