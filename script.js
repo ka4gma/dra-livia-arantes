@@ -13,37 +13,45 @@ document.querySelectorAll('.btn').forEach((b) => {
 });
 
 // Autoexame ABCDE: cada critério mostra um sinal comum (esq.) e um que pede atenção (dir.)
-const SKIN = '#e9c3ae', MOLE = '#5a3527', DARK = '#2b1712';
+const T = 'font-family:Instrument Sans,sans-serif;font-size:6px;letter-spacing:.04em';
+const mole = (id, c1, c2) => `<radialGradient id="${id}" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
+const defs = (k) => `<defs>${mole(k + 'm', '#7a4a35', '#4a2a1d')}<filter id="${k}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>`;
 const CRIT = [
-  { l: 'A', name: 'Assimetria', desc: 'Uma metade não espelha a outra.',
-    svg: `<circle cx="28" cy="30" r="11" fill="${MOLE}"/><path d="M70 18c10-2 16 6 13 14s-4 13-12 12-15-2-14-11 4-13 13-15Z" fill="${MOLE}"/>` },
-  { l: 'B', name: 'Bordas', desc: 'Contorno irregular, serrilhado ou borrado.',
-    svg: `<circle cx="28" cy="30" r="11" fill="${MOLE}"/><path d="M72 18l4 4 5-1 1 5 4 3-3 4 2 5-5 1-2 5-5-2-4 3-3-4-5-1 1-5-3-4 4-3 0-5 5 0 3-4Z" fill="${MOLE}"/>` },
-  { l: 'C', name: 'Cor', desc: 'Mais de um tom: marrom, preto, vermelho ou azulado.',
-    svg: `<circle cx="28" cy="30" r="11" fill="${MOLE}"/><circle cx="72" cy="30" r="13" fill="${MOLE}"/><circle cx="68" cy="26" r="5" fill="${DARK}"/><circle cx="77" cy="34" r="4" fill="#a24a3c"/><circle cx="74" cy="25" r="2.5" fill="#4b5a73"/>` },
+  { l: 'A', name: 'Assimetria', desc: 'Dobre a pinta ao meio: uma metade não espelha a outra.',
+    svg: (k) => `${defs(k)}<circle cx="27" cy="28" r="12" fill="url(#${k}m)"/><path d="M27 11v34" stroke="#fff" stroke-width="1" stroke-dasharray="2.5 2"/>
+      <path d="M66 17c8-3 13 2 12 9-1 5 7 9 4 15-3 5-10 4-15 2-6-2-10-7-9-13 1-7 3-11 8-13Z" fill="url(#${k}m)"/><path d="M70 9v38" stroke="#fff" stroke-width="1" stroke-dasharray="2.5 2"/>` },
+  { l: 'B', name: 'Bordas', desc: 'Contorno serrilhado, com pontas ou que se mistura com a pele.',
+    svg: (k) => `${defs(k)}<circle cx="27" cy="28" r="12" fill="url(#${k}m)"/>
+      <path d="M70 14l3 5 5-2 0 6 6 1-3 5 4 5-6 1 1 6-6-2-3 5-3-5-6 2 1-6-6-2 4-4-3-6 6 0 0-6 5 2Z" fill="url(#${k}m)" filter="url(#${k}b)"/><path d="M70 17l3 4 4-1v5l5 1-2 4 3 4-5 1 1 5-5-2-3 4-2-4-5 1 1-5-5-1 3-4-2-4 5-1v-4l4 1Z" fill="url(#${k}m)"/>` },
+  { l: 'C', name: 'Cor', desc: 'Mais de um tom na mesma pinta: marrom, preto, vermelho ou azulado.',
+    svg: (k) => `${defs(k)}<circle cx="27" cy="28" r="12" fill="url(#${k}m)"/>
+      <circle cx="70" cy="28" r="13" fill="#8a5a40"/><path d="M62 22c4-5 10-4 12 0s-2 8-7 8-7-4-5-8Z" fill="#241510"/><circle cx="76" cy="33" r="4.5" fill="#b05a4a" filter="url(#${k}b)"/><circle cx="66" cy="34" r="3.5" fill="#5d6b86" opacity=".9" filter="url(#${k}b)"/>` },
   { l: 'D', name: 'Diâmetro', desc: 'Maior que 6 mm, o tamanho de uma borracha de lápis.',
-    svg: `<circle cx="28" cy="30" r="6" fill="${MOLE}"/><circle cx="72" cy="30" r="14" fill="${MOLE}"/><path d="M58 50h28M58 47v6M86 47v6" stroke="currentColor" stroke-width="1"/>` },
-  { l: 'E', name: 'Evolução', desc: 'Mudou de tamanho, cor ou forma, coça ou sangra.',
-    svg: `<circle cx="28" cy="30" r="9" fill="${MOLE}"/><path d="M42 30h12m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1" fill="none"/><path d="M71 17c9 0 15 6 14 14s-6 13-14 12-14-5-13-13 4-13 13-13Z" fill="${MOLE}"/><circle cx="75" cy="26" r="4" fill="${DARK}"/>` },
+    svg: (k) => `${defs(k)}<circle cx="27" cy="27" r="5" fill="url(#${k}m)"/><path d="M22 40h10M22 38v4M32 38v4" stroke="#26324d" stroke-width=".7"/><text x="27" y="49" text-anchor="middle" fill="#4c576c" style="${T}">3 mm</text>
+      <circle cx="70" cy="25" r="13" fill="url(#${k}m)"/><path d="M57 43h26M57 41v4M83 41v4" stroke="#2f4fd8" stroke-width=".8"/><text x="70" y="52" text-anchor="middle" fill="#2f4fd8" style="${T}">+6 mm</text>` },
+  { l: 'E', name: 'Evolução', desc: 'A mesma pinta mudou de tamanho, cor ou forma em poucos meses.',
+    svg: (k) => `${defs(k)}<circle cx="27" cy="27" r="7" fill="url(#${k}m)"/><text x="27" y="49" text-anchor="middle" fill="#4c576c" style="${T}">jan</text>
+      <path d="M40 27h14m-4-3 4 3-4 3" stroke="#26324d" stroke-width=".8" fill="none"/>
+      <path d="M68 13c9 0 15 6 14 14s-5 13-13 13-14-6-13-14 3-13 12-13Z" fill="url(#${k}m)"/><circle cx="73" cy="23" r="4" fill="#241510"/><text x="70" y="52" text-anchor="middle" fill="#2f4fd8" style="${T}">jun</text>` },
 ];
 const critList = document.querySelector('.crit');
 const resN = document.querySelector('.res-n');
 const resTitle = document.querySelector('.res-title');
 const resText = document.querySelector('.res-text');
 if (critList) {
-  CRIT.forEach((c) => {
+  CRIT.forEach((c, i) => {
     const li = document.createElement('li');
     li.innerHTML = `<button type="button" class="crit-btn" aria-pressed="false">
       <span class="crit-top"><span class="crit-letter" aria-hidden="true">${c.l}</span><span class="crit-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="m2.5 6.3 2.3 2.2 4.7-5" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span></span>
-      <svg class="crit-svg" viewBox="0 0 100 60" aria-hidden="true" focusable="false"><rect width="100" height="60" rx="8" fill="${SKIN}" opacity=".16"/>${c.svg}</svg>
-      <span><span class="crit-name">${c.name}</span><span class="crit-desc"> ${c.desc}</span></span>
+      <span class="crit-fig"><svg class="crit-svg" viewBox="0 0 100 60" aria-hidden="true" focusable="false">${c.svg('cr' + i)}</svg><span class="crit-legend" aria-hidden="true"><span>comum</span><span>atenção</span></span></span>
+      <span class="crit-name">${c.name}</span><span class="crit-desc">${c.desc}</span>
     </button>`;
     critList.appendChild(li);
   });
   const btns = [...critList.querySelectorAll('.crit-btn')];
   const update = () => {
     const n = btns.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
-    resN.textContent = n;
+    resN.textContent = n; document.querySelectorAll('.res-bars i').forEach((i, k) => { i.style.background = k < n ? 'var(--light-accent)' : ''; });
     if (n === 0) { resTitle.textContent = 'Nenhum sinal marcado'; resText.textContent = 'Repita o autoexame uma vez por mês, com boa luz e um espelho para as costas.'; }
     else if (n === 1) { resTitle.textContent = 'Um sinal merece atenção'; resText.textContent = 'Provavelmente não é grave, mas vale mostrar essa pinta na consulta. Fotografe hoje para comparar depois.'; }
     else { resTitle.textContent = `${n} sinais na mesma pinta`; resText.textContent = 'Marque uma consulta nas próximas semanas. Com a dermatoscopia, o exame leva poucos minutos e tira a dúvida.'; }
