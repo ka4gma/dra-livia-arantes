@@ -515,3 +515,21 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
   .ab-l { white-space: normal; flex-wrap: wrap; justify-content: flex-start !important; }
   .about-row { grid-template-columns: 1fr; }
 }
+
+/* Consulta — quatro tempos em tipografia gigante, foto encaixada na palavra */
+.tempos { list-style: none; padding: 0; margin: var(--s5) auto 0; max-width: 96rem; border-top: 1px solid var(--line); }
+.tp { display: grid; grid-template-columns: 4rem 1fr minmax(0, 22rem); align-items: center; gap: var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.tp-n { font: 400 1.25rem/1 var(--serif); font-style: italic; color: var(--accent); }
+.tp-w { display: flex; align-items: center; gap: .2em; margin: 0; font: 400 clamp(3rem, 10vw, 9.5rem)/.9 var(--serif); letter-spacing: -.035em; text-transform: uppercase; white-space: nowrap; }
+.tp-w img { height: .78em; width: 1.1em; object-fit: cover; border-radius: .08em; transition: width .8s var(--ease); }
+.tp:hover .tp-w img, .tp:focus-within .tp-w img { width: 2.2em; }
+.tp-d { margin: 0; color: var(--muted); font-size: 1rem; }
+.tp:nth-child(even) .tp-w { justify-content: flex-end; }
+.tp-fine { margin-top: var(--s3); text-align: center; }
+@media (max-width: 900px) {
+  .tp { grid-template-columns: 2.5rem 1fr; row-gap: .5rem; }
+  .tp-d { grid-column: 2; }
+  .tp-w { font-size: clamp(2.5rem, 13vw, 4.5rem); }
+  .tp:nth-child(even) .tp-w { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .tp-w img { transition: none; } }

@@ -44,7 +44,7 @@
   stagger('.ab-stage', 0);
   stagger('.abcde-result', 0);
   stagger('.proc-head p, .treat-head p, .abcde-intro p, .faq-head p', 0);
-  stagger('.step', 90);
+  stagger('.tp', 90);
   stagger('.treat-list li', 80);
   stagger('.about-text > *', 60);
   stagger('.rev-stage', 0);
