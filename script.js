@@ -68,7 +68,7 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
 
 /* Regra anti-órfãs: une as duas últimas palavras de cada bloco de texto */
 (() => {
-  const sel = 'h1,h2,h3,p,li,dd,dt,summary .q-t,figcaption,blockquote,label,.btn .rolo,.crit-desc';
+  const sel = 'h1,h2,h3,p,li,dd,dt,summary .q-t,.q-t,.q-x,figcaption,blockquote,label,.btn .rolo,.crit-desc';
   document.querySelectorAll(sel).forEach((el) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let last = null, n;
@@ -109,4 +109,28 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
     raf = requestAnimationFrame(tick);
   };
   show(0); raf = requestAnimationFrame(tick);
+})();
+
+/* Mito ou verdade: palpite, revelação e placar */
+(() => {
+  const items = [...document.querySelectorAll('.qz')]; if (!items.length) return;
+  document.documentElement.classList.add('js');
+  const hitEl = document.querySelector('.qz-hit'), bars = [...document.querySelectorAll('.qz-bars i')], reset = document.querySelector('.qz-reset');
+  const score = () => {
+    const done = items.filter((q) => q.classList.contains('done')), hits = done.filter((q) => q.classList.contains('right'));
+    hitEl.textContent = hits.length;
+    bars.forEach((b, k) => { b.className = k < hits.length ? 'hit' : k < done.length ? 'miss' : ''; });
+    reset.hidden = done.length < items.length;
+  };
+  items.forEach((q) => q.querySelectorAll('.q-b').forEach((b) => b.addEventListener('click', () => {
+    const ok = b.value === q.dataset.a;
+    q.classList.add('done'); q.classList.toggle('right', ok);
+    q.querySelectorAll('.q-b').forEach((x) => { x.disabled = true; x.classList.toggle('is-pick', x === b); });
+    q.querySelector('.q-fb').textContent = ok ? 'Você acertou' : 'Não foi dessa vez';
+    score();
+  })));
+  reset.addEventListener('click', () => {
+    items.forEach((q) => { q.classList.remove('done', 'right'); q.querySelector('.q-fb').textContent = ''; q.querySelectorAll('.q-b').forEach((x) => { x.disabled = false; x.classList.remove('is-pick'); }); });
+    score(); items[0].querySelector('.q-b').focus();
+  });
 })();
