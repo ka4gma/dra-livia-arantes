@@ -455,8 +455,8 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .avs { display: flex; }
 .avs i { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-left: -.6rem; border: 2px solid var(--bg); border-radius: 50%; font: 400 1rem/1 var(--serif); font-style: normal; color: var(--tinta-noite-900); background: var(--azul-gelo-300); }
 .avs i:first-child { margin-left: 0; } .avs i:nth-child(2) { background: var(--nevoa-300); } .avs i:nth-child(3) { background: #dfe5ff; }
-.hero-scene { grid-area: scene; position: relative; align-self: end; margin-top: -24vw; display: grid; justify-items: center; }
-.hero-pessoa { position: relative; margin: 0 0 -1px; width: min(118%, 60rem); translate: -12% 0; }
+.hero-scene { grid-area: scene; position: relative; align-self: end; margin-top: -2.5vw; display: grid; justify-items: center; }
+.hero-pessoa { position: relative; margin: 0 0 -1px; width: min(100%, 50rem); translate: -6% 0; }
 .hero-pessoa img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
 .hero-pessoa .photo-tag { left: auto; right: 0; bottom: auto; top: 74%; }
 .sh { position: absolute; z-index: 0; pointer-events: none; }
@@ -468,7 +468,7 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .m .nota::before { animation: nota-p 2.4s ease-out infinite; }
 @keyframes nota-p { 0% { box-shadow: 0 0 0 0 rgb(47 79 216 / .35); } 100% { box-shadow: 0 0 0 14px rgb(47 79 216 / 0); } }
 .nota::after { content: ""; position: absolute; bottom: 0; height: 1px; background: var(--accent); }
-.nota-a { right: 64%; top: 30%; }
+.nota-a { right: 66%; top: 24%; }
 .nota-a::after { left: 100%; width: 7.5rem; transform-origin: left; rotate: -9deg; }
 .nota-a::before { left: calc(100% + 7.15rem); bottom: .9rem; }
 .nota-b { left: 70%; top: 44%; }
@@ -496,6 +496,3 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .pw { display: inline-block; opacity: calc(.12 + .88 * var(--o, 1)); filter: blur(calc((1 - var(--o, 1)) * 8px)); translate: 0 calc((1 - var(--o, 1)) * .25em); }
 @media (prefers-reduced-motion: reduce) { .pausa { height: auto; } .pausa-hint { display: none; } }
 
-/* Wordmark à frente da foto, com recorte circular em volta da cabeça */
-.hero-mark { position: relative; z-index: 2; }
-.hero-mark.wrap { -webkit-mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 97%, #000 100%); mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 97%, #000 100%); }
