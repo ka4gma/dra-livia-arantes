@@ -53,3 +53,4 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-21: ARANTES à frente da foto com recorte circular em volta da cabeça (mask via JS); anotações editoriais (número + itálico + fio), ocultas no mobile.
 - 2026-12-21: ABCDE — textura real de pele (feTurbulence), borda orgânica (feDisplacementMap), rede pigmentar e brilho na pinta.
 - 2026-12-21: hero volta à ref Juste — médica abaixo do ARANTES, sem sobrepor a fonte; recorte por máscara removido.
+- 2026-12-21: seção Sobre usa a mesma médica da hero (recorte sobre fundo azul-gelo).
