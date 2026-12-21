@@ -135,3 +135,10 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
     score(); items[0].querySelector('.q-b').focus();
   });
 })();
+
+/* Sinais: o card em foco (mouse ou teclado) expande e mostra a foto */
+(() => {
+  const cards = [...document.querySelectorAll('.sign-list li')]; if (!cards.length) return;
+  const on = (c) => cards.forEach((x) => x.classList.toggle('is-on', x === c));
+  cards.forEach((c) => { c.addEventListener('pointerenter', () => on(c)); c.addEventListener('focus', () => on(c)); });
+})();
