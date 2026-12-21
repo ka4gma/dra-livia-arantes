@@ -38,7 +38,7 @@
   /* No celular as listas ficam empilhadas: cada item dispara sozinho, sem atraso em cascata */
   const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, k) => { el.dataset.r = ''; el.style.setProperty('--d', narrow ? 0 : k * step); });
   if (narrow) { stagger('.empathy-photo', 0); stagger('.empathy-text > *', 0); } else stagger('.empathy-card', 0);
-  stagger('.sign-list > li', 90);
+  stagger('.sign-list', 0);
   stagger('.st-line, .st-sub', 140);
   stagger('.gal-grid figure', 110);
   stagger('.crit > li', 70);
