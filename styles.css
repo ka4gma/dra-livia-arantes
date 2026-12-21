@@ -439,8 +439,8 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 }
 
 /* Pausa — lente de dermatoscopia */
-.pausa { position: relative; height: 230vh; background: var(--tinta-noite-900); color: var(--light-text); content-visibility: visible !important; }
-.pausa-sticky { position: sticky; top: 0; height: 100svh; display: grid; place-content: center; justify-items: center; gap: var(--s3); padding: 0 var(--gutter); overflow: hidden; text-align: center; }
+.pausa { position: relative; height: 260vh; background: var(--tinta-noite-900); color: var(--light-text); content-visibility: visible !important; }
+.pausa-sticky { position: sticky; top: 0; height: 100svh; display: grid; place-content: start center; padding-top: clamp(5rem, 14vh, 9rem) !important; justify-items: center; gap: var(--s3); padding: 0 var(--gutter); overflow: hidden; text-align: center; }
 .pausa-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pausa-k, .pausa-hint { position: relative; margin: 0; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--light-muted); pointer-events: none; }
 .pausa-hint { letter-spacing: .02em; text-transform: none; font-size: .875rem; max-width: 30ch; }

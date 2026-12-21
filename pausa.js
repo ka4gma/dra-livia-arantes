@@ -1,4 +1,4 @@
-/* Pausa: trama de sulcos da pele + lente de dermatoscopia que segue o cursor; frase revelada pela rolagem. */
+/* Pausa: corte da pele em camadas que sobem com a rolagem; o cursor ondula as camadas. */
 (() => {
   const sec = document.querySelector('.pausa');
   if (!sec) return;
@@ -7,79 +7,75 @@
   const words = [...sec.querySelectorAll('.pw')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  let W = 0, H = 0, verts = [], edges = [], pintas = [], bg = null, running = false, t0 = performance.now();
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+  let W = 0, H = 0, prog = reduce ? 1 : 0, running = false, cells = [], fibers = [];
+  const ptr = { x: -1e4, tx: -1e4, e: 0, te: 0 };
 
-  /* Trama de sulcos da pele: malha de losangos irregular, como a superfície vista de perto */
+  /* Da superfície para o fundo: espessura relativa, cor, rótulo */
+  const LAYERS = [
+    { h: .07, fill: '#a9bbff', name: 'Epiderme', mm: '0,1 mm', amp: 10, f: 1.3, sp: .9 },
+    { h: .19, fill: '#2f4fd8', name: 'Derme', mm: 'até 4 mm', amp: 16, f: .9, sp: .6 },
+    { h: .18, fill: '#26324d', name: 'Hipoderme', mm: 'gordura e vasos', amp: 22, f: .6, sp: .4 },
+  ];
+  const ease = (k) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
+
   const build = () => {
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    const gap = W < 700 ? 26 : 32, cols = Math.ceil(W / gap) + 2, rows = Math.ceil(H / gap) + 2;
-    verts = []; edges = [];
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) verts.push([(i - .5 + (j % 2) * .5) * gap + (rnd() - .5) * gap * .55, (j - .5) * gap * .82 + (rnd() - .5) * gap * .45, rnd()]);
-    const at = (i, j) => j * cols + i;
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      if (i < cols - 1 && rnd() > .25) edges.push([at(i, j), at(i + 1, j)]);
-      if (j < rows - 1) edges.push([at(i, j), at(i, j + 1)]);
-      if (j < rows - 1) { const k = j % 2 ? i + 1 : i - 1; if (k >= 0 && k < cols) edges.push([at(i, j), at(k, j + 1)]); }
-    }
-    pintas = Array.from({ length: W < 700 ? 4 : 7 }, () => ({ x: rnd() * W, y: rnd() * H, r: 3 + rnd() * 3, k: rnd() }));
-    bg = document.createElement('canvas'); bg.width = W * dpr; bg.height = H * dpr;
-    const b = bg.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0);
-    b.strokeStyle = 'rgba(169,187,255,.09)'; b.lineWidth = 1; b.beginPath();
-    for (const [p, q] of edges) { b.moveTo(verts[p][0], verts[p][1]); b.lineTo(verts[q][0], verts[q][1]); }
-    b.stroke();
-    b.fillStyle = 'rgba(169,187,255,.28)';
-    for (const p of pintas) { b.beginPath(); b.arc(p.x, p.y, p.r * .55, 0, 6.283); b.fill(); }
-    if (!ptr.active) { ptr.x = ptr.tx = W * .5; ptr.y = ptr.ty = H * .5; }
+    let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    cells = Array.from({ length: W < 700 ? 40 : 90 }, () => ({ x: rnd(), y: rnd(), r: 2 + rnd() * 5, s: rnd() }));
+    fibers = Array.from({ length: W < 700 ? 14 : 28 }, () => ({ x: rnd(), y: rnd(), l: 40 + rnd() * 90, a: (rnd() - .5) * .6 }));
+  };
+
+  /* Linha de topo de uma camada: onda própria + ondulação em torno do cursor */
+  const edge = (x, base, L, t) => {
+    let y = base + Math.sin(x / W * 6.283 * L.f + t * L.sp) * L.amp * .6 + Math.sin(x / W * 6.283 * L.f * 2.3 - t * L.sp * 1.4) * L.amp * .4;
+    const d = x - ptr.x; y += Math.exp(-(d * d) / 9000) * 38 * ptr.e * Math.sin(t * 5 - Math.abs(d) / 22);
+    return y;
   };
 
   const draw = (now) => {
-    const R = Math.max(90, Math.min(170, W * .15)), Z = 2.4;
-    if (!ptr.active && !reduce) { const s = (now - t0) / 1000; ptr.tx = W * (.5 + .32 * Math.sin(s * .4)); ptr.ty = H * (.55 + .25 * Math.sin(s * .65 + 1)); }
-    ptr.x += (ptr.tx - ptr.x) * .12; ptr.y += (ptr.ty - ptr.y) * .12;
+    const t = now / 1000;
+    ptr.x += (ptr.tx - ptr.x) * .1; ptr.e += (ptr.te - ptr.e) * .06;
     ctx.clearRect(0, 0, W, H);
-    if (bg) ctx.drawImage(bg, 0, 0, W, H);
-    const X = (x) => ptr.x + (x - ptr.x) * Z, Y = (y) => ptr.y + (y - ptr.y) * Z, near = (x, y, m) => Math.abs(x - ptr.x) * Z < R + m && Math.abs(y - ptr.y) * Z < R + m;
-
-    /* Dentro da lente: imagem de dermatoscopia, pele em tom quente ampliada */
-    ctx.save(); ctx.beginPath(); ctx.arc(ptr.x, ptr.y, R, 0, 6.283); ctx.clip();
-    const g = ctx.createRadialGradient(ptr.x - R * .2, ptr.y - R * .25, 0, ptr.x, ptr.y, R);
-    g.addColorStop(0, '#9a6650'); g.addColorStop(.7, '#7d5040'); g.addColorStop(1, '#5e3a2f');
-    ctx.fillStyle = g; ctx.fillRect(ptr.x - R, ptr.y - R, R * 2, R * 2);
-    ctx.strokeStyle = 'rgba(40,20,14,.35)'; ctx.lineWidth = 1.4; ctx.beginPath();
-    for (const [p, q] of edges) { const a = verts[p], c = verts[q]; if (!near(a[0], a[1], 60)) continue; ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(c[0]), Y(c[1])); }
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(35,18,12,.45)';
-    for (const v of verts) { if (v[2] < .45 || !near(v[0], v[1], 10)) continue; ctx.beginPath(); ctx.arc(X(v[0]), Y(v[1]), 1.4 + v[2] * 1.4, 0, 6.283); ctx.fill(); }
-    for (const p of pintas) {
-      if (!near(p.x, p.y, 40)) continue;
-      const cx = X(p.x), cy = Y(p.y), rr = p.r * Z * 2, odd = p.k > .6;
-      ctx.save(); ctx.beginPath();
-      for (let i = 0; i <= 24; i++) { const a = i / 24 * 6.283, w = rr * (1 + (odd ? .22 * Math.sin(a * 3 + p.k * 9) + .1 * Math.sin(a * 7) : .05 * Math.sin(a * 2))); ctx.lineTo(cx + Math.cos(a) * w, cy + Math.sin(a) * w); }
-      const mg = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr * 1.2);
-      mg.addColorStop(0, odd ? '#1c0e0a' : '#3e2219'); mg.addColorStop(.6, odd ? '#3a1f17' : '#4e2d21'); mg.addColorStop(1, 'rgba(70,40,30,.4)');
-      ctx.fillStyle = mg; ctx.fill(); ctx.clip();
-      /* rede de pigmento */
-      ctx.strokeStyle = odd ? 'rgba(10,5,3,.6)' : 'rgba(25,12,8,.4)'; ctx.lineWidth = odd ? 1.6 : 1;
-      const st = odd ? 7 : 6;
-      for (let yy = -rr; yy < rr; yy += st) for (let xx = -rr; xx < rr; xx += st) { ctx.beginPath(); ctx.arc(cx + xx + (yy / st % 2) * st / 2, cy + yy, st * .38, 0, 6.283); ctx.stroke(); }
-      if (odd) { ctx.fillStyle = 'rgba(90,110,150,.35)'; ctx.beginPath(); ctx.arc(cx + rr * .3, cy + rr * .2, rr * .35, 0, 6.283); ctx.fill(); }
-      ctx.restore();
+    let below = H; const tops = [];
+    for (let i = LAYERS.length - 1; i >= 0; i--) {
+      const k = ease((prog - .18 - (LAYERS.length - 1 - i) * .1) / .45);
+      const top = below - LAYERS[i].h * H * k; tops[i] = { top, k }; below = top;
     }
-    const v = ctx.createRadialGradient(ptr.x, ptr.y, R * .7, ptr.x, ptr.y, R);
-    v.addColorStop(0, 'rgba(17,26,46,0)'); v.addColorStop(1, 'rgba(17,26,46,.55)');
-    ctx.fillStyle = v; ctx.fillRect(ptr.x - R, ptr.y - R, R * 2, R * 2);
-    ctx.restore();
-
-    /* Aro do dermatoscópio com escala */
-    ctx.strokeStyle = 'rgba(238,241,244,.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(ptr.x, ptr.y, R, 0, 6.283); ctx.stroke();
-    ctx.strokeStyle = 'rgba(169,187,255,.55)'; ctx.lineWidth = 1; ctx.beginPath();
-    for (let i = 0; i < 72; i++) { const a = i / 72 * 6.283 - 1.571, l = i % 6 ? 4 : 9; ctx.moveTo(ptr.x + Math.cos(a) * (R + 5), ptr.y + Math.sin(a) * (R + 5)); ctx.lineTo(ptr.x + Math.cos(a) * (R + 5 + l), ptr.y + Math.sin(a) * (R + 5 + l)); }
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(238,241,244,.8)'; ctx.font = '600 11px "Instrument Sans", system-ui, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('10×', ptr.x + R * .72 + 12, ptr.y + R * .72 + 16);
+    const step = W < 700 ? 8 : 12;
+    // da superfície para o fundo: cada camada mais funda pinta por cima da anterior
+    for (let i = 0; i < LAYERS.length; i++) {
+      const L = LAYERS[i], { top, k } = tops[i]; if (k <= 0) continue;
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (let x = 0; x <= W + step; x += step) ctx.lineTo(x, edge(x, top, L, t));
+      ctx.lineTo(W, H); ctx.closePath();
+      ctx.fillStyle = L.fill; ctx.globalAlpha = .25 + .75 * k; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.save(); ctx.clip();
+      if (i === 1) {
+        ctx.strokeStyle = 'rgba(169,187,255,.35)'; ctx.lineWidth = 1.2;
+        for (const f of fibers) { const fx = f.x * W + Math.sin(t * .4 + f.y * 9) * 12, fy = top + 20 + f.y * L.h * H; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.bezierCurveTo(fx + f.l * .3, fy + f.a * 40 + 10, fx + f.l * .7, fy + f.a * 40 - 10, fx + f.l, fy + f.a * f.l * .3); ctx.stroke(); }
+      }
+      if (i === 2) {
+        ctx.strokeStyle = 'rgba(169,187,255,.22)'; ctx.lineWidth = 1;
+        for (const c of cells) { const cx = c.x * W, cy = top + 14 + c.y * L.h * H, r = 14 + c.r * 3 + Math.sin(t * .8 + c.s * 6) * 2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283); ctx.stroke(); }
+      }
+      if (i === 0) {
+        ctx.fillStyle = 'rgba(17,26,46,.18)';
+        for (let x = (t * 6) % 18; x < W; x += 18) { ctx.beginPath(); ctx.arc(x, edge(x, top, L, t) + 8, 1.6, 0, 6.283); ctx.fill(); }
+      }
+      ctx.restore();
+      const lx = W < 700 ? 16 : Math.max(24, W * .045), ly = edge(lx, top, L, t);
+      ctx.globalAlpha = Math.min(1, k * 1.4);
+      ctx.font = `600 ${W < 700 ? 10 : 11}px "Instrument Sans", system-ui, sans-serif`;
+      const label = `${L.name.toUpperCase()} · ${L.mm}`;
+      if (i === 0) { ctx.fillStyle = '#a9bbff'; ctx.fillText(label, lx, ly - 12); }
+      else { ctx.fillStyle = '#eef1f4'; ctx.fillText(label, lx, ly + 24); }
+      ctx.globalAlpha = 1;
+    }
+    if (tops[0].k > .5) {
+      ctx.strokeStyle = 'rgba(238,241,244,.55)'; ctx.lineWidth = 1.4;
+      for (const hx of [.22, .58, .83]) { const x = hx * W, y0 = edge(x, tops[0].top, LAYERS[0], t), sway = Math.sin(t * 1.2 + hx * 9) * 6; ctx.beginPath(); ctx.moveTo(x, y0 + 40); ctx.quadraticCurveTo(x + sway, y0 - 20, x + 10 + sway * 2, y0 - 46 * tops[0].k); ctx.stroke(); }
+    }
   };
 
   const loop = (now) => { if (!running) return; draw(now); requestAnimationFrame(loop); };
@@ -89,15 +85,16 @@
   const reveal = () => {
     if (reduce) return;
     const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-    const prog = Math.min(1, Math.max(0, -r.top / (span * .7)));
-    words.forEach((w, i) => { const o = Math.min(1, Math.max(0, prog * words.length - i)); w.style.setProperty('--o', o.toFixed(3)); });
+    prog = Math.min(1, Math.max(0, -r.top / span));
+    const pw = Math.min(1, prog / .45);
+    words.forEach((w, i) => { const o = Math.min(1, Math.max(0, pw * words.length - i)); w.style.setProperty('--o', o.toFixed(3)); });
   };
 
-  sec.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); ptr.active = true; ptr.tx = e.clientX - b.left; ptr.ty = e.clientY - b.top; });
-  sec.addEventListener('pointerleave', () => { ptr.active = false; t0 = performance.now(); });
+  sec.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); ptr.tx = e.clientX - b.left; if (ptr.x < -1e3) ptr.x = ptr.tx; ptr.te = 1; });
+  sec.addEventListener('pointerleave', () => { ptr.te = 0; });
   addEventListener('resize', () => { build(); if (reduce) draw(0); });
   addEventListener('scroll', reveal, { passive: true });
   new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(sec);
-  if (matchMedia('(hover: none)').matches) { const h = sec.querySelector('.pausa-hint'); if (h) h.textContent = 'A lente percorre a pele como na consulta: poro por poro.'; }
+  if (matchMedia('(hover: hover)').matches) { const h = sec.querySelector('.pausa-hint'); if (h) h.textContent = 'Role e passe o cursor: o que existe abaixo da superfície.'; }
   build(); reveal(); if (reduce) draw(0);
 })();
