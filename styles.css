@@ -206,7 +206,7 @@ section h2 em, .hero h1 em { letter-spacing: -.01em; }
 /* ABCDE: pinta única + painel por letra */
 .ab-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
 .ab-plate { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--r-card); background: radial-gradient(90% 80% at 45% 40%, #f3d9c8, #e2b9a1); overflow: hidden; }
-.ab-svg { width: 88%; height: auto; overflow: visible; }
+.ab-svg { width: 100%; height: 100%; overflow: visible; }
 .ab-mole { transition: opacity .4s; }
 .ab-halo { fill: #6b3e2c; opacity: 0; transition: opacity .5s; }
 .ab-tones { opacity: 0; transition: opacity .6s; }

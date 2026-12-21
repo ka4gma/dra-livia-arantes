@@ -51,3 +51,4 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-21: ABCDE refeito como pinta única que se transforma por letra (abas A–E, Sim/Não, placar).
 - 2026-12-21: hero — médica maior (60rem), cabeça sobre ARANTES, corpo corta rente na base da hero (ancorada).
 - 2026-12-21: ARANTES à frente da foto com recorte circular em volta da cabeça (mask via JS); anotações editoriais (número + itálico + fio), ocultas no mobile.
+- 2026-12-21: ABCDE — textura real de pele (feTurbulence), borda orgânica (feDisplacementMap), rede pigmentar e brilho na pinta.
