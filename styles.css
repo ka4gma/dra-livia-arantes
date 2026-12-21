@@ -438,11 +438,7 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .hero-pessoa img { display: block; width: 100%; height: auto; }
 .hero-pessoa .photo-tag { left: auto; right: 0; bottom: auto; top: 74%; }
 .sh { position: absolute; z-index: 0; pointer-events: none; }
-/* Lente do dermatoscópio atrás da médica: círculo único com escala; anotações apontam para a pele */
-.sh-lente { left: 50%; top: 4%; width: 78%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #dfe5ff 60%, rgb(169 187 255 / .55) 100%); }
-.sh-lente svg { width: 100%; height: 100%; overflow: visible; }
-.ln-ring { fill: none; stroke: var(--accent); stroke-width: .5; opacity: .5; }
-.ln-ticks line { stroke: var(--accent); stroke-width: .6; opacity: .45; }
+/* Anotações apontam para a pele da médica */
 .nota { position: absolute; z-index: 2; margin: 0; display: flex; align-items: center; pointer-events: none; }
 .nota span { padding: .55rem .9rem; border-radius: 99px; background: var(--surface); box-shadow: 0 8px 24px -12px rgb(17 26 46 / .35); font: 500 .8125rem/1.2 var(--sans); color: var(--text); white-space: nowrap; }
 .nota::before { content: ""; position: absolute; width: .8rem; height: .8rem; margin: -.05rem; border-radius: 50%; border: 2px solid var(--accent); background: rgb(255 255 255 / .7); box-shadow: 0 0 0 4px rgb(47 79 216 / .15); }
@@ -458,8 +454,7 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; grid-template-areas: "mark" "scene" "copy"; }
   .hero-scene { margin-top: -12vw; overflow: hidden; }
-  .sh-lente { width: 92%; top: 2%; }
-  .nota span { font-size: .6875rem; padding: .4rem .65rem; }
+    .nota span { font-size: .6875rem; padding: .4rem .65rem; }
   .nota span { white-space: normal; max-width: 7.5rem; }
   .nota-a { right: auto; left: 0; top: 16%; } .nota-a::after { width: 2.2rem; } .nota-a::before { left: calc(100% + 1.9rem); top: calc(50% + .6rem); }
   .nota-b { left: auto; right: 0; top: 46%; } .nota-b::after { width: 1.6rem; } .nota-b::before { right: calc(100% + 1.35rem); top: calc(50% - .75rem); }
