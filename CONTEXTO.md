@@ -57,3 +57,4 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-21: foto P&B da Sobre trocada por close da mesma médica.
 - 2026-12-21: rodapé navy com ARANTES gigante (eco da hero); Sobre virou frase tipográfica gigante com as duas fotos encaixadas como palavras + linha de fatos/timeline.
 - 2026-12-21: Consulta virou 4 linhas tipográficas gigantes (ESCUTA/EXAME/PLANO/RETORNO) com foto encaixada que abre no hover.
+- 2026-12-21: fundos unificados — creme contínuo; navy só em Pausa, preloader e rodapé; Tratamentos e Sobre viraram claros; bordas entre seções removidas.
