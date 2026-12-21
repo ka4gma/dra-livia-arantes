@@ -12,53 +12,87 @@ document.querySelectorAll('.btn').forEach((b) => {
   b.innerHTML = `<span class="janela"><span class="rolo">${html}</span><span class="rolo copia" aria-hidden="true">${html}</span></span>`;
 });
 
-// Autoexame ABCDE: cada critério mostra um sinal comum (esq.) e um que pede atenção (dir.)
-const T = 'font-family:Instrument Sans,sans-serif;font-size:6px;letter-spacing:.04em';
-const mole = (id, c1, c2) => `<radialGradient id="${id}" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`;
-const defs = (k) => `<defs>${mole(k + 'm', '#7a4a35', '#4a2a1d')}<filter id="${k}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>`;
-const CRIT = [
-  { l: 'A', name: 'Assimetria', desc: 'Dobre a pinta ao meio: uma metade não espelha a outra.',
-    svg: (k) => `${defs(k)}<circle cx="27" cy="28" r="12" fill="url(#${k}m)"/><path d="M27 11v34" stroke="#fff" stroke-width="1" stroke-dasharray="2.5 2"/>
-      <path d="M66 17c8-3 13 2 12 9-1 5 7 9 4 15-3 5-10 4-15 2-6-2-10-7-9-13 1-7 3-11 8-13Z" fill="url(#${k}m)"/><path d="M70 9v38" stroke="#fff" stroke-width="1" stroke-dasharray="2.5 2"/>` },
-  { l: 'B', name: 'Bordas', desc: 'Contorno serrilhado, com pontas ou que se mistura com a pele.',
-    svg: (k) => `${defs(k)}<circle cx="27" cy="28" r="12" fill="url(#${k}m)"/>
-      <path d="M70 14l3 5 5-2 0 6 6 1-3 5 4 5-6 1 1 6-6-2-3 5-3-5-6 2 1-6-6-2 4-4-3-6 6 0 0-6 5 2Z" fill="url(#${k}m)" filter="url(#${k}b)"/><path d="M70 17l3 4 4-1v5l5 1-2 4 3 4-5 1 1 5-5-2-3 4-2-4-5 1 1-5-5-1 3-4-2-4 5-1v-4l4 1Z" fill="url(#${k}m)"/>` },
-  { l: 'C', name: 'Cor', desc: 'Mais de um tom na mesma pinta: marrom, preto, vermelho ou azulado.',
-    svg: (k) => `${defs(k)}<circle cx="27" cy="28" r="12" fill="url(#${k}m)"/>
-      <circle cx="70" cy="28" r="13" fill="#8a5a40"/><path d="M62 22c4-5 10-4 12 0s-2 8-7 8-7-4-5-8Z" fill="#241510"/><circle cx="76" cy="33" r="4.5" fill="#b05a4a" filter="url(#${k}b)"/><circle cx="66" cy="34" r="3.5" fill="#5d6b86" opacity=".9" filter="url(#${k}b)"/>` },
-  { l: 'D', name: 'Diâmetro', desc: 'Maior que 6 mm, o tamanho de uma borracha de lápis.',
-    svg: (k) => `${defs(k)}<circle cx="27" cy="27" r="5" fill="url(#${k}m)"/><path d="M22 40h10M22 38v4M32 38v4" stroke="#26324d" stroke-width=".7"/><text x="27" y="49" text-anchor="middle" fill="#4c576c" style="${T}">3 mm</text>
-      <circle cx="70" cy="25" r="13" fill="url(#${k}m)"/><path d="M57 43h26M57 41v4M83 41v4" stroke="#2f4fd8" stroke-width=".8"/><text x="70" y="52" text-anchor="middle" fill="#2f4fd8" style="${T}">+6 mm</text>` },
-  { l: 'E', name: 'Evolução', desc: 'A mesma pinta mudou de tamanho, cor ou forma em poucos meses.',
-    svg: (k) => `${defs(k)}<circle cx="27" cy="27" r="7" fill="url(#${k}m)"/><text x="27" y="49" text-anchor="middle" fill="#4c576c" style="${T}">jan</text>
-      <path d="M40 27h14m-4-3 4 3-4 3" stroke="#26324d" stroke-width=".8" fill="none"/>
-      <path d="M68 13c9 0 15 6 14 14s-5 13-13 13-14-6-13-14 3-13 12-13Z" fill="url(#${k}m)"/><circle cx="73" cy="23" r="4" fill="#241510"/><text x="70" y="52" text-anchor="middle" fill="#2f4fd8" style="${T}">jun</text>` },
-];
-const critList = document.querySelector('.crit');
-const resN = document.querySelector('.res-n');
-const resTitle = document.querySelector('.res-title');
-const resText = document.querySelector('.res-text');
-if (critList) {
-  CRIT.forEach((c, i) => {
-    const li = document.createElement('li');
-    li.innerHTML = `<button type="button" class="crit-btn" aria-pressed="false">
-      <span class="crit-top"><span class="crit-letter" aria-hidden="true">${c.l}</span><span class="crit-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="m2.5 6.3 2.3 2.2 4.7-5" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span></span>
-      <span class="crit-fig"><svg class="crit-svg" viewBox="0 0 100 60" aria-hidden="true" focusable="false">${c.svg('cr' + i)}</svg><span class="crit-legend" aria-hidden="true"><span>comum</span><span>atenção</span></span></span>
-      <span class="crit-name">${c.name}</span><span class="crit-desc">${c.desc}</span>
-    </button>`;
-    critList.appendChild(li);
-  });
-  const btns = [...critList.querySelectorAll('.crit-btn')];
-  const update = () => {
-    const n = btns.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
-    resN.textContent = n; document.querySelectorAll('.res-bars i').forEach((i, k) => { i.style.background = k < n ? 'var(--light-accent)' : ''; });
-    if (n === 0) { resTitle.textContent = 'Nenhum sinal marcado'; resText.textContent = 'Repita o autoexame uma vez por mês, com boa luz e um espelho para as costas.'; }
+// Autoexame ABCDE: uma pinta só, que se transforma para mostrar cada critério.
+// O contorno é uma lista de raios (um por ângulo) interpolada entre os estados.
+(() => {
+  const root = document.querySelector('.ab-stage'); if (!root) return;
+  const N = 72, TAU = Math.PI * 2;
+  const shape = (f) => Array.from({ length: N }, (_, i) => f(i / N * TAU));
+  const S = {
+    A: shape((t) => 36 + 16 * Math.pow(Math.max(0, Math.cos(t - .5)), 2) - 7 * Math.pow(Math.max(0, Math.cos(t + 2.4)), 2) + 3 * Math.sin(2 * t)),
+    B: shape((t) => 38 + 5 * Math.sin(11 * t) + 3 * Math.sin(17 * t + 1) + 2 * Math.sin(5 * t)),
+    C: shape((t) => 38 + 2 * Math.sin(3 * t)),
+    D: shape((t) => 56 + 2.5 * Math.sin(3 * t + .4)),
+    E: shape((t) => 50 + 7 * Math.sin(2 * t + .8) + 3 * Math.sin(5 * t)),
+  };
+  const CRIT = [
+    { l: 'A', name: 'Assimetria', desc: 'Dobre a pinta ao meio pela linha: as duas metades não se espelham.' },
+    { l: 'B', name: 'Bordas', desc: 'O contorno fica serrilhado, com pontas, ou se mistura com a pele em volta.' },
+    { l: 'C', name: 'Cor', desc: 'Mais de um tom na mesma pinta: marrom, preto, vermelho ou azulado.' },
+    { l: 'D', name: 'Diâmetro', desc: 'Maior que 6 mm, mais ou menos o tamanho de uma borracha de lápis.' },
+    { l: 'E', name: 'Evolução', desc: 'A mesma pinta mudou de tamanho, cor ou forma de um mês para outro.' },
+  ];
+  const mole = root.querySelector('.ab-mole'), halo = root.querySelector('.ab-halo'), clip = root.querySelector('.ab-clip');
+  const tabs = root.querySelector('.ab-tabs'), letter = root.querySelector('.ab-letter'), name = root.querySelector('.ab-name'), desc = root.querySelector('.ab-desc');
+  const ansBtns = [...root.querySelectorAll('.ab-b')];
+  const ans = Array(5).fill(null);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = S.A.slice(), idx = 0, raf = 0;
+
+  const path = (r) => r.map((v, i) => { const t = i / N * TAU; return `${i ? 'L' : 'M'}${(100 + Math.cos(t) * v).toFixed(1)} ${(100 + Math.sin(t) * v).toFixed(1)}`; }).join('') + 'Z';
+  const paint = (r) => { const d = path(r); mole.setAttribute('d', d); halo.setAttribute('d', d); clip.setAttribute('d', d); };
+  const morph = (to) => {
+    cancelAnimationFrame(raf);
+    if (still) { cur = to.slice(); paint(cur); return; }
+    const from = cur.slice(), t0 = performance.now(), D = 700;
+    const step = (n) => {
+      const k = Math.min(1, (n - t0) / D), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      cur = from.map((v, i) => v + (to[i] - v) * e); paint(cur);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+
+  tabs.innerHTML = CRIT.map((c, i) => `<button type="button" role="tab" class="ab-tab" id="abt${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span>${c.l}</span><i aria-hidden="true"></i><span class="sr-only">${c.name}</span></button>`).join('');
+  const tabEls = [...tabs.children];
+
+  const resN = document.querySelector('.res-n'), resTitle = document.querySelector('.res-title'), resText = document.querySelector('.res-text');
+  const result = () => {
+    const n = ans.filter((v) => v === true).length, done = ans.filter((v) => v !== null).length;
+    resN.textContent = n;
+    document.querySelectorAll('.res-bars i').forEach((b, k) => { b.style.background = k < n ? 'var(--light-accent)' : ''; });
+    if (done < 5 && n === 0) { resTitle.textContent = done ? `${done} de 5 respondidas` : 'Responda as cinco letras'; resText.textContent = 'Use boa luz e um espelho. Se tiver mais de uma pinta, repita para cada uma.'; }
+    else if (n === 0) { resTitle.textContent = 'Nenhum sinal de atenção'; resText.textContent = 'Repita o autoexame uma vez por mês e fotografe a pinta para comparar depois.'; }
     else if (n === 1) { resTitle.textContent = 'Um sinal merece atenção'; resText.textContent = 'Provavelmente não é grave, mas vale mostrar essa pinta na consulta. Fotografe hoje para comparar depois.'; }
     else { resTitle.textContent = `${n} sinais na mesma pinta`; resText.textContent = 'Marque uma consulta nas próximas semanas. Com a dermatoscopia, o exame leva poucos minutos e tira a dúvida.'; }
     const r = document.querySelector('.abcde-result'); r.classList.toggle('alert', n > 1); r.classList.remove('bump'); void r.offsetWidth; r.classList.add('bump');
   };
-  btns.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); update(); }));
-}
+
+  const go = (i, focus) => {
+    idx = i; const c = CRIT[i];
+    root.dataset.k = c.l;
+    tabEls.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    letter.textContent = c.l; name.textContent = c.name; desc.textContent = c.desc;
+    tabs.nextElementSibling.setAttribute('aria-labelledby', 'abt' + i);
+    ansBtns.forEach((b) => b.setAttribute('aria-pressed', String(ans[i] === (b.value === 'sim'))));
+    root.querySelector('.ab-body').classList.remove('swap'); void letter.offsetWidth; root.querySelector('.ab-body').classList.add('swap');
+    morph(S[c.l]);
+    if (focus) tabEls[i].focus();
+  };
+  tabEls.forEach((t, i) => {
+    t.addEventListener('click', () => go(i));
+    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go((i + (e.key === 'ArrowRight' ? 1 : 4)) % 5, true); } });
+  });
+  ansBtns.forEach((b) => b.addEventListener('click', () => {
+    ans[idx] = b.value === 'sim';
+    tabEls[idx].dataset.a = b.value;
+    ansBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    result();
+    const next = ans.findIndex((v, k) => v === null && k > idx);
+    if (next > -1) setTimeout(() => go(next), still ? 0 : 450);
+  }));
+  paint(cur); go(0);
+})();
 
 // Formulário de estudo: envio desativado (motion.js cuida da validação quando houver movimento)
 document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
@@ -68,7 +102,7 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
 
 /* Regra anti-órfãs: une as duas últimas palavras de cada bloco de texto */
 (() => {
-  const sel = 'h1,h2,h3,p,li,dd,dt,summary .q-t,.q-t,.q-x,figcaption,blockquote,label,.btn .rolo,.crit-desc';
+  const sel = 'h1,h2,h3,p,li,dd,dt,summary .q-t,.q-t,.q-x,figcaption,blockquote,label,.btn .rolo,.ab-desc';
   const fix = (el) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let last = null, n;

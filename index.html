@@ -12,9 +12,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23111a2e%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22serif%22 font-size=%2217%22 fill=%22%23a9bbff%22 text-anchor=%22middle%22%3ELA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261222c">
+<link rel="stylesheet" href="styles.css?v=20261222d">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m");if(!sessionStorage.getItem("pl"))document.documentElement.classList.add("pl")}</script>
-<link rel="stylesheet" href="motion.css?v=20261222c">
+<link rel="stylesheet" href="motion.css?v=20261222d">
 </head>
 <body>
 <div class="preloader" aria-hidden="true">
@@ -147,14 +147,42 @@
   <section class="abcde" id="abcde" aria-labelledby="abcde-t">
     <div class="abcde-intro">
       <h2 id="abcde-t">Olhe suas pintas <em>com a regra&nbsp;ABCDE.</em></h2>
-      <p>É o roteiro que dermatologistas usam para separar um sinal comum de um que merece exame. Marque o que você notar em uma pinta.</p>
+      <p>É o roteiro que dermatologistas usam para separar um sinal comum de um que merece exame. Escolha uma pinta e responda, letra por letra.</p>
       <p class="fine">O autoexame orienta a conversa. Não substitui a avaliação médica.</p>
     </div>
     <div class="abcde-tool">
-      <ul class="crit" aria-label="Critérios da regra ABCDE"></ul>
+      <div class="ab-stage">
+        <div class="ab-plate">
+          <svg class="ab-svg" viewBox="0 0 200 200" role="img" aria-label="Ilustração da pinta para o critério escolhido">
+            <defs>
+              <radialGradient id="abm" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#7a4a35"/><stop offset="1" stop-color="#3e2219"/></radialGradient>
+              <filter id="abblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+              <clipPath id="abclip"><path class="ab-clip"/></clipPath>
+            </defs>
+            <path class="ab-halo" filter="url(#abblur)"/>
+            <path class="ab-mole" fill="url(#abm)"/>
+            <g class="ab-tones" clip-path="url(#abclip)"><ellipse cx="86" cy="86" rx="24" ry="18" fill="#1d0f0a"/><circle cx="120" cy="114" r="15" fill="#b4564a" filter="url(#abblur)"/><circle cx="88" cy="122" r="13" fill="#5d6b86" filter="url(#abblur)"/></g>
+            <circle class="ab-ref" cx="100" cy="100" r="36"/>
+            <g class="ab-axis"><line x1="100" y1="34" x2="100" y2="166"/></g>
+            <g class="ab-ruler"><line x1="64" y1="176" x2="136" y2="176"/><line x1="64" y1="171" x2="64" y2="181"/><line x1="136" y1="171" x2="136" y2="181"/><text x="100" y="193">6 mm</text></g>
+            <g class="ab-time"><text class="t-old" x="38" y="44">jan</text><text class="t-new" x="150" y="44">jun</text></g>
+          </svg>
+          <p class="ab-legend" aria-hidden="true"><span class="lg-ref">pinta comum</span><span class="lg-att">sinal de atenção</span></p>
+        </div>
+        <div class="ab-panel">
+          <div class="ab-tabs" role="tablist" aria-label="Critérios da regra ABCDE"></div>
+          <div class="ab-body" role="tabpanel" aria-live="polite">
+            <p class="ab-letter" aria-hidden="true">A</p>
+            <h3 class="ab-name">Assimetria</h3>
+            <p class="ab-desc"></p>
+            <p class="ab-q">Sua pinta tem isso?</p>
+            <div class="ab-ans"><button type="button" class="ab-b" value="sim">Sim</button><button type="button" class="ab-b" value="nao">Não</button></div>
+          </div>
+        </div>
+      </div>
       <div class="abcde-result" aria-live="polite">
-        <div class="res-meter"><p class="res-count"><span class="res-n">0</span><span class="res-of">/5</span></p><span class="res-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p class="res-k">sinais marcados</p></div>
-        <div class="res-body"><p class="res-title">Nenhum sinal marcado</p><p class="res-text">Repita o autoexame uma vez por mês, com boa luz e um espelho para as costas.</p></div>
+        <div class="res-meter"><p class="res-count"><span class="res-n">0</span><span class="res-of">/5</span></p><span class="res-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p class="res-k">sinais de atenção</p></div>
+        <div class="res-body"><p class="res-title">Responda as cinco letras</p><p class="res-text">Repita o autoexame uma vez por mês, com boa luz e um espelho para as costas.</p></div>
         <a class="btn" href="#contato">Agendar mapeamento</a>
       </div>
     </div>
@@ -288,8 +316,8 @@
   <p class="f-note">Projeto conceitual: nome, registro, endereço, telefone, valores, avaliações e depoimentos são fictícios. Fotos do Unsplash. Conteúdo informativo, não substitui consulta médica.</p>
 </footer>
 
-<script src="script.js?v=20261222c" defer></script>
-<script src="motion.js?v=20261222c" defer></script>
-<script src="pausa.js?v=20261222c" defer></script>
+<script src="script.js?v=20261222d" defer></script>
+<script src="motion.js?v=20261222d" defer></script>
+<script src="pausa.js?v=20261222d" defer></script>
 </body>
 </html>
