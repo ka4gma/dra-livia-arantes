@@ -22,3 +22,6 @@ Reaproveitado da Carmen (motion.js/css): preloader L→A→anel, h1 por palavras
 - Detector impeccable: itálico serifado e brilho no texto mantidos (padrão aprovado da Carmen); imagens de hover dos tratamentos são intencionais.
 
 Servidor: `dra-livia` em `C:\Projetos\.claude\launch.json` (porta 5188).
+
+## Hero (2026-12-21)
+Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (caixa-alta, imagens inline). Ref Gabriel Juste, reel Instituto Bonança.
