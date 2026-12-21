@@ -55,3 +55,4 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-21: hero volta à ref Juste — médica abaixo do ARANTES, sem sobrepor a fonte; recorte por máscara removido.
 - 2026-12-21: seção Sobre usa a mesma médica da hero (recorte sobre fundo azul-gelo).
 - 2026-12-21: foto P&B da Sobre trocada por close da mesma médica.
+- 2026-12-21: rodapé navy com ARANTES gigante (eco da hero); Sobre virou frase tipográfica gigante com as duas fotos encaixadas como palavras + linha de fatos/timeline.
