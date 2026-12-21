@@ -58,3 +58,4 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-21: rodapé navy com ARANTES gigante (eco da hero); Sobre virou frase tipográfica gigante com as duas fotos encaixadas como palavras + linha de fatos/timeline.
 - 2026-12-21: Consulta virou 4 linhas tipográficas gigantes (ESCUTA/EXAME/PLANO/RETORNO) com foto encaixada que abre no hover.
 - 2026-12-21: fundos unificados — creme contínuo; navy só em Pausa, preloader e rodapé; Tratamentos e Sobre viraram claros; bordas entre seções removidas.
+- 2026-12-21: ritmo de cor restaurado — Tratamentos navy de novo, ABCDE em faixa azul-gelo #dfe5f7. LH mobile 1/1 (1ª rodada 0.93 oscilação), desktop 1; 375 sem overflow.

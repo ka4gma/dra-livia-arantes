@@ -535,6 +535,6 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 @media (prefers-reduced-motion: reduce) { .tp-w img { transition: none; } }
 
 /* Fundo contínuo (ref Juste): azul-marinho só na Pausa, no preloader e no rodapé */
-.treatments.light-sec, .about.light-sec { --light-bg: var(--bg); --light-text: var(--text); --light-muted: var(--muted); --light-accent: var(--accent); --light-line: var(--line); }
+.about.light-sec { --light-bg: var(--bg); --light-text: var(--text); --light-muted: var(--muted); --light-accent: var(--accent); --light-line: var(--line); }
 .process, .abcde, .contact { border-top: 0 !important; }
-.abcde { background: transparent !important; }
+.abcde { background: #dfe5f7 !important; }
