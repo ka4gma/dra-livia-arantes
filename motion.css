@@ -32,7 +32,7 @@
 .hero-dust.on { opacity: 1; }
 /* Profundidade: rolagem + cursor */
 .m .hero::before { translate: calc(var(--px, 0) * -8px) calc(var(--sy, 0) * .3px); }
-.m .hero-mark { translate: calc(var(--px, 0) * -8px) calc(var(--sy, 0) * -.08px); transition: translate .6s var(--ease); }
+/* wordmark fixo: o recorte em volta da cabeça depende da posição */
 /* Botão magnético + brilho */
 .m .btn { position: relative; overflow: hidden; translate: var(--bx, 0) var(--by, 0); transition: translate .4s var(--ease), box-shadow .3s var(--ease), filter .3s; }
 .m .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%) -150% 0 / 200% 100% no-repeat; pointer-events: none; }

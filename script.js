@@ -185,3 +185,10 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
   });
 })();
 
+
+/* Recorte do ARANTES em volta da cabeça da médica */
+(()=>{const m=document.querySelector('.hero-mark'),i=document.querySelector('.hero-pessoa img');if(!m||!i)return;
+const HX=.545,HY=.18,HR=.165;
+const f=()=>{const a=m.getBoundingClientRect(),b=i.getBoundingClientRect();if(!b.width)return;
+m.style.setProperty('--hx',(b.left+b.width*HX-a.left)+'px');m.style.setProperty('--hy',(b.top+b.height*HY-a.top)+'px');m.style.setProperty('--hr',(b.width*HR)+'px');m.classList.add('wrap');};
+i.complete?f():i.addEventListener('load',f);addEventListener('resize',f);})();

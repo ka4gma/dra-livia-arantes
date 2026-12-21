@@ -50,3 +50,4 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-22: médica da hero deslocada ~9% para a esquerda no desktop. ?v=20261222c.
 - 2026-12-21: ABCDE refeito como pinta única que se transforma por letra (abas A–E, Sim/Não, placar).
 - 2026-12-21: hero — médica maior (60rem), cabeça sobre ARANTES, corpo corta rente na base da hero (ancorada).
+- 2026-12-21: ARANTES à frente da foto com recorte circular em volta da cabeça (mask via JS); anotações editoriais (número + itálico + fio), ocultas no mobile.

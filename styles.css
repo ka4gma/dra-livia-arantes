@@ -456,27 +456,28 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .avs i { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-left: -.6rem; border: 2px solid var(--bg); border-radius: 50%; font: 400 1rem/1 var(--serif); font-style: normal; color: var(--tinta-noite-900); background: var(--azul-gelo-300); }
 .avs i:first-child { margin-left: 0; } .avs i:nth-child(2) { background: var(--nevoa-300); } .avs i:nth-child(3) { background: #dfe5ff; }
 .hero-scene { grid-area: scene; position: relative; align-self: end; margin-top: -24vw; display: grid; justify-items: center; }
-.hero-pessoa { position: relative; z-index: 1; margin: 0 0 -1px; width: min(118%, 60rem); translate: -12% 0; }
-.hero-pessoa img { display: block; width: 100%; height: auto; }
+.hero-pessoa { position: relative; margin: 0 0 -1px; width: min(118%, 60rem); translate: -12% 0; }
+.hero-pessoa img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
 .hero-pessoa .photo-tag { left: auto; right: 0; bottom: auto; top: 74%; }
 .sh { position: absolute; z-index: 0; pointer-events: none; }
 /* Anotações apontam para a pele da médica */
-.nota { position: absolute; z-index: 2; margin: 0; display: flex; align-items: center; pointer-events: none; }
-.nota span { padding: .55rem .9rem; border-radius: 99px; background: var(--surface); box-shadow: 0 8px 24px -12px rgb(17 26 46 / .35); font: 500 .8125rem/1.2 var(--sans); color: var(--text); white-space: nowrap; }
-.nota::before { content: ""; position: absolute; width: .8rem; height: .8rem; margin: -.05rem; border-radius: 50%; border: 2px solid var(--accent); background: rgb(255 255 255 / .7); box-shadow: 0 0 0 4px rgb(47 79 216 / .15); }
-.nota::after { content: ""; position: absolute; height: 1.5px; background: var(--accent); }
-/* A: aponta a bochecha (≈ 55% / 27% da foto) */
-.nota-a { right: 58%; top: 20%; }
-.nota-a::after { left: 100%; top: 50%; width: 3.2rem; transform-origin: left; rotate: 22deg; }
-.nota-a::before { left: calc(100% + 2.85rem); top: calc(50% + .95rem); }
-/* B: aponta o pescoço (≈ 60% / 44%) */
-.nota-b { left: 72%; top: 46%; }
-.nota-b::after { right: 100%; top: 50%; width: 3rem; transform-origin: right; rotate: 18deg; }
-.nota-b::before { right: calc(100% + 2.7rem); top: calc(50% - 1.2rem); }
+.nota { position: absolute; z-index: 3; margin: 0; display: flex; align-items: center; pointer-events: none; }
+.nota span { display: grid; gap: .2rem; padding: 0 0 .35rem; border-bottom: 1px solid var(--accent); font: 400 1.0625rem/1.15 var(--serif); font-style: italic; color: var(--text); white-space: nowrap; }
+.nota span::before { content: attr(data-n); font: 600 .625rem/1 var(--sans); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.nota::before { content: ""; position: absolute; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgb(47 79 216 / .18); }
+.m .nota::before { animation: nota-p 2.4s ease-out infinite; }
+@keyframes nota-p { 0% { box-shadow: 0 0 0 0 rgb(47 79 216 / .35); } 100% { box-shadow: 0 0 0 14px rgb(47 79 216 / 0); } }
+.nota::after { content: ""; position: absolute; bottom: 0; height: 1px; background: var(--accent); }
+.nota-a { right: 64%; top: 30%; }
+.nota-a::after { left: 100%; width: 7.5rem; transform-origin: left; rotate: -9deg; }
+.nota-a::before { left: calc(100% + 7.15rem); bottom: .9rem; }
+.nota-b { left: 70%; top: 44%; }
+.nota-b::after { right: 100%; width: 3rem; transform-origin: right; rotate: -14deg; }
+.nota-b::before { right: calc(100% + 2.65rem); bottom: -1rem; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; grid-template-areas: "mark" "scene" "copy"; }
   .hero-scene { margin-top: -12vw; overflow: hidden; }
-    .nota span { font-size: .6875rem; padding: .4rem .65rem; }
+  .nota { display: none; }
   .nota span { white-space: normal; max-width: 7.5rem; }
   .nota-a { right: auto; left: 0; top: 16%; } .nota-a::after { width: 2.2rem; } .nota-a::before { left: calc(100% + 1.9rem); top: calc(50% + .6rem); }
   .nota-b { left: auto; right: 0; top: 46%; } .nota-b::after { width: 1.6rem; } .nota-b::before { right: calc(100% + 1.35rem); top: calc(50% - .75rem); }
@@ -494,3 +495,7 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .pausa-txt em { color: var(--light-accent); text-transform: none; }
 .pw { display: inline-block; opacity: calc(.12 + .88 * var(--o, 1)); filter: blur(calc((1 - var(--o, 1)) * 8px)); translate: 0 calc((1 - var(--o, 1)) * .25em); }
 @media (prefers-reduced-motion: reduce) { .pausa { height: auto; } .pausa-hint { display: none; } }
+
+/* Wordmark à frente da foto, com recorte circular em volta da cabeça */
+.hero-mark { position: relative; z-index: 2; }
+.hero-mark.wrap { -webkit-mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 97%, #000 100%); mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 97%, #000 100%); }
