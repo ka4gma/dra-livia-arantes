@@ -47,3 +47,4 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-21: sinais no celular: foto fechada, abre no toque (fecha a anterior, rola até o card); mouse com intenção de 250 ms; Enter/Espaço no teclado. ?v=20261221z.
 - 2026-12-22: linha sob o menu removida a pedido. ?v=20261222a.
 - 2026-12-22: círculo com escala atrás da médica removido (lia como relógio); ficam só as anotações. ?v=20261222b.
+- 2026-12-22: médica da hero deslocada ~9% para a esquerda no desktop. ?v=20261222c.

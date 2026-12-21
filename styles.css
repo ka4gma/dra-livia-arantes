@@ -434,7 +434,7 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .avs i { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-left: -.6rem; border: 2px solid var(--bg); border-radius: 50%; font: 400 1rem/1 var(--serif); font-style: normal; color: var(--tinta-noite-900); background: var(--azul-gelo-300); }
 .avs i:first-child { margin-left: 0; } .avs i:nth-child(2) { background: var(--nevoa-300); } .avs i:nth-child(3) { background: #dfe5ff; }
 .hero-scene { grid-area: scene; position: relative; align-self: end; margin-top: -15vw; display: grid; justify-items: center; }
-.hero-pessoa { position: relative; z-index: 1; margin: 0; width: min(100%, 42rem); }
+.hero-pessoa { position: relative; z-index: 1; margin: 0; width: min(100%, 42rem); translate: -9% 0; }
 .hero-pessoa img { display: block; width: 100%; height: auto; }
 .hero-pessoa .photo-tag { left: auto; right: 0; bottom: auto; top: 74%; }
 .sh { position: absolute; z-index: 0; pointer-events: none; }
@@ -458,7 +458,7 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
   .nota span { white-space: normal; max-width: 7.5rem; }
   .nota-a { right: auto; left: 0; top: 16%; } .nota-a::after { width: 2.2rem; } .nota-a::before { left: calc(100% + 1.9rem); top: calc(50% + .6rem); }
   .nota-b { left: auto; right: 0; top: 46%; } .nota-b::after { width: 1.6rem; } .nota-b::before { right: calc(100% + 1.35rem); top: calc(50% - .75rem); }
-  .hero-pessoa { width: min(86%, 26rem); }
+  .hero-pessoa { width: min(86%, 26rem); translate: none; }
   .hero-copy { padding: var(--s3) 0 var(--s5); }
 }
 
