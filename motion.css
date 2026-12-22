@@ -14,12 +14,12 @@
 .m .hm { clip-path: inset(-1em -1em -.03em); }
 .m .hm i { animation: m-letra 1s var(--ease) both; animation-delay: calc(.1s + var(--i) * 70ms); }
 @keyframes m-letra { from { translate: 0 105%; } }
-.m .hero-pessoa { animation: m-pessoa 1.2s var(--ease) .55s both; }
+.m .hero-pessoa { animation: m-pessoa .7s var(--ease) .05s both; }
 @keyframes m-pessoa { from { translate: var(--tx) 45%; } }
 /* Silhueta cobalto: a luz atravessa da esquerda para a direita e revela a foto */
-.m .lz-sil { display: block; background: linear-gradient(90deg, transparent 34%, rgb(214 224 255 / .85) 44%, var(--cobalto-600) 56%) 0 0 / 300% 100% no-repeat; animation: m-luz 1.7s cubic-bezier(.6,0,.3,1) 1.25s both; }
+.m .lz-sil { display: block; background: linear-gradient(90deg, transparent 34%, rgb(214 224 255 / .85) 44%, var(--cobalto-600) 56%) 0 0 / 300% 100% no-repeat; animation: m-luz .9s cubic-bezier(.45,0,.3,1) .35s both; }
 @keyframes m-luz { from { background-position: 100% 0; } to { background-position: 0 0; visibility: hidden; } }
-.m .exame { animation: m-surge .7s var(--ease) 2.7s both; }
+.m .exame { animation: m-surge .5s var(--ease) 1.05s both; }
 @keyframes m-surge { from { opacity: 0; } }
 .m .ex-alvo { animation: m-alvo 2.6s ease-in-out 2.2s infinite; }
 @keyframes m-alvo { 50% { scale: 1.18; } }

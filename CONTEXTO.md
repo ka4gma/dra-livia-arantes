@@ -167,3 +167,7 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Efeito colateral: saiu a única faixa azul-gelo da metade de baixo. Dos sinais até o contato, o fundo é um tom só.
 - Contato ("Sua pele merece uma consulta inteira."): aprovado pelo cliente, não mexer.
 - Cache v=20261222z.
+
+## 2026-12-22 · Hero: entrada da doutora mais rápida
+- Queixa do cliente: o efeito demorava muito. A partir da abertura da cortina, a luz termina em 1,25s (antes 2,95s) e a anotação em 1,55s (antes 3,4s).
+- Cache v=20261223a.
