@@ -110,3 +110,12 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Título: "Nenhum&nbsp;deles <span>com&nbsp;pressa.</span>"; o span impede a regra anti-órfãs de deixar "Nenhum" sozinho na linha.
 - Removido o CSS morto .steps/.step. As fotos etapa-*.webp e creme.webp não são mais usadas nesta seção.
 - Cache v=20261222r.
+
+## 2026-12-22 · Sexta seção: "Pode entrar."
+- A grade "O consultório" com quatro fotos saiu (pareciam quatro lugares diferentes e as legendas não batiam). Agora: uma foto só, a recepção branca, com a porta real da foto entre as duas palavras.
+- A rolagem abre o recorte da porta até a tela inteira. No desktop as palavras saem pelos lados; até 900px, por cima e por baixo. A tela fica presa por uma altura (.porta com 200svh).
+- As medidas do batente (P, em pixels da foto 2000 x 1334) ficam em motion.js. Trocar a foto exige medir a porta de novo.
+- No fim (.aberta) aparecem "Batel, Curitiba.", o texto e o aviso de foto ilustrativa. Até 900px, sobre um degradê na cor do fundo.
+- Sem JS ou com reduced motion: frase, foto inteira e texto, em sequência.
+- Foto: recepcao.webp, Unsplash id 1648775507324, original em docs/orig/galeria. As fotos gal-*.webp não são mais usadas.
+- Cache v=20261222s.

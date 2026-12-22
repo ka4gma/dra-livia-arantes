@@ -40,7 +40,6 @@
   if (narrow) { stagger('.empathy-photo', 0); stagger('.empathy-text > *', 0); } else stagger('.empathy-card', 0);
   stagger('.sign-list', 0);
   stagger('.mu-frase p', 0);
-  stagger('.gal-grid figure', 110);
   stagger('.ab-stage', 0);
   stagger('.abcde-result', 0);
   stagger('.proc-head p, .qx-head p, .abcde-intro p, .faq-head p', 0);
@@ -243,4 +242,50 @@
   addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
   addEventListener('resize', () => { if (live && !tick) tick = requestAnimationFrame(ler); });
   new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!tick) tick = requestAnimationFrame(ler); }, { rootMargin: '20% 0px' }).observe(ol);
+})();
+
+/* Consultório: o recorte começa na porta da foto e cresce até a tela inteira, empurrando as palavras */
+(() => {
+  const sec = document.querySelector('.porta');
+  if (!sec || !document.documentElement.classList.contains('m')) return;
+  const palco = sec.querySelector('.pt-palco'), foto = sec.querySelector('.pt-foto'), img = foto.querySelector('img');
+  const [a, b] = sec.querySelectorAll('.pt-w');
+  /* Foto 2000 x 1334: batente da porta */
+  const IW = 2000, IH = 1334, P = { x: 897, y: 522, w: 150, h: 316 };
+  const mix = (p, q, t) => p + (q - p) * t;
+  let g, tick = 0, live = false;
+  const medir = () => {
+    const W = palco.clientWidth, H = palco.clientHeight, col = W <= 900;
+    const fs = parseFloat(getComputedStyle(a).fontSize), wa = a.offsetWidth, wb = b.offsetWidth;
+    const gap = col ? fs * .1 : fs * .16;
+    /* Início: só a porta */
+    const s0 = H * (col ? .36 : .46) / P.h, dw = P.w * s0, dh = P.h * s0;
+    const x0 = col ? (W - dw) / 2 : (W - (wa + wb + dw + gap * 2)) / 2 + wa + gap, y0 = H * .54 - dh / 2;
+    /* Fim: foto cobre a tela, com a porta e a árvore no quadro */
+    const s1 = Math.max(W / IW, H / IH), vw = W / s1, vh = H / s1;
+    const l1 = Math.max(0, Math.min(IW - vw, 975 - vw * .8)), t1 = (IH - vh) * .5;
+    g = { W, H, col, fs, wa, wb, gap, s0, dw, dh, x0, y0, s1, ix0: x0 - P.x * s0, iy0: y0 - P.y * s0, ix1: -l1 * s1, iy1: -t1 * s1 };
+  };
+  const ler = () => {
+    tick = 0; if (!g) medir();
+    const t = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (sec.offsetHeight - g.H)));
+    const k = Math.min(1, t / .78), e = k * k * (3 - 2 * k);
+    const l = mix(g.x0, 0, e), r = mix(g.x0 + g.dw, g.W, e), tp = mix(g.y0, 0, e), bt = mix(g.y0 + g.dh, g.H, e);
+    foto.style.clipPath = `inset(${tp.toFixed(1)}px ${(g.W - r).toFixed(1)}px ${(g.H - bt).toFixed(1)}px ${l.toFixed(1)}px)`;
+    img.style.transform = `translate(${mix(g.ix0, g.ix1, e).toFixed(2)}px, ${mix(g.iy0, g.iy1, e).toFixed(2)}px) scale(${mix(g.s0, g.s1, e).toFixed(5)})`;
+    if (g.col) {
+      a.style.transform = `translate(${(g.W - g.wa) / 2}px, ${tp - g.gap - g.fs}px)`;
+      b.style.transform = `translate(${(g.W - g.wb) / 2}px, ${bt + g.gap * .4}px)`;
+    } else {
+      const y = g.y0 + g.dh - g.fs * .845;
+      a.style.transform = `translate(${l - g.gap - g.wa}px, ${y}px)`;
+      b.style.transform = `translate(${r + g.gap}px, ${y}px)`;
+    }
+    sec.classList.toggle('aberta', t > .74);
+  };
+  const pedir = () => { if (!tick) tick = requestAnimationFrame(ler); };
+  addEventListener('scroll', () => { if (live) pedir(); }, { passive: true });
+  new ResizeObserver(() => { g = null; pedir(); }).observe(palco);
+  document.fonts?.ready.then(() => { g = null; pedir(); });
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; pedir(); }, { rootMargin: '20% 0px' }).observe(sec);
 })();

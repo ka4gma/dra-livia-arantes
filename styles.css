@@ -427,22 +427,28 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 
 /* Pausa full-bleed (ref Bonança: imagem calma + frase central) */
 
-/* Galeria do consultório (estrutura ref Bonança) */
-.galeria { padding: var(--s6) var(--gutter); max-width: calc(96rem + 2 * var(--gutter)); margin: 0 auto; }
-.gal-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s4); align-items: end; }
-.gal-title { font-size: clamp(3rem, 9vw, 8.5rem); line-height: .88; letter-spacing: -.04em; text-transform: uppercase; }
-.gal-head p { color: var(--muted); max-width: 24rem; }
-.gal-grid { margin-top: var(--s5); display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: repeat(2, minmax(14rem, 20vw)); gap: var(--s2); }
-.gal-grid figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-card); background: var(--nevoa-200); }
-.gal-grid img { width: 100%; height: 100% !important; object-fit: cover; transition: scale 1.2s var(--ease); }
-.gal-grid figure:hover img { scale: 1.04; }
-.gal-grid figcaption { position: absolute; left: .75rem; bottom: .75rem; padding: .35em .7em; border-radius: 999px; background: rgb(255 255 255 / .88); color: var(--text); font-size: .75rem; font-weight: 600; }
-.g1 { grid-row: span 2; } .g2 { grid-row: span 2; }
-.gal-note { margin-top: var(--s2); }
+/* Consultório: a porta da foto fica entre as duas palavras e se abre com a rolagem (medidas em motion.js) */
+.porta { padding: var(--s6) 0 0; max-width: none; content-visibility: visible !important; }
+.porta h2 { margin: 0 var(--gutter) var(--s4); font-size: clamp(5rem, 16.5vw, 17rem); line-height: 1; letter-spacing: -.035em; }
+.pt-foto { margin: 0; }
+.pt-foto img { display: block; width: 100%; height: auto; }
+.pt-fim { padding: var(--s4) var(--gutter); }
+.pt-fim p { margin: 0; max-width: 24rem; color: var(--text); text-wrap: balance; }
+.pt-fim .pt-onde { font: 400 clamp(2.25rem, 3.4vw, 3.5rem)/1.05 var(--serif); letter-spacing: -.02em; }
+.pt-fim p + p { margin-top: .75rem; }
+.m .porta { height: 200vh; height: 200svh; padding: 0; }
+.m .pt-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.m .porta h2 { position: absolute; inset: 0; margin: 0; font-size: min(16.5vw, 44vh); }
+.m .pt-w { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+.m .pt-foto { position: absolute; inset: 0; will-change: clip-path; }
+.m .pt-foto img { position: absolute; left: 0; top: 0; width: 2000px; max-width: none; height: 1334px; transform-origin: 0 0; will-change: transform; }
+.m .pt-fim { position: absolute; left: 55%; bottom: 0; translate: -50% 0; width: min(27rem, 100%); padding: 0 0 clamp(2rem, 6vh, 4rem); opacity: 0; transition: opacity .6s var(--ease); }
+.m .pt-fim > * { translate: 0 18px; transition: translate .7s var(--ease); }
+.m .aberta .pt-fim { opacity: 1; }
+.m .aberta .pt-fim > * { translate: 0 0; }
 @media (max-width: 900px) {
-  .gal-head { grid-template-columns: 1fr; }
-  .gal-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 16rem 13rem 13rem; }
-  .g1 { grid-column: span 2; grid-row: auto; } .g2 { grid-row: span 2; }
+  .m .porta h2 { font-size: min(29vw, 20vh); }
+  .m .pt-fim { left: 0; translate: none; width: 100%; padding: 9rem var(--gutter) 2rem; background: linear-gradient(transparent, color-mix(in oklab, var(--bg) 92%, transparent) 42%, var(--bg)); }
 }
 
 .contact-card { grid-template-columns: repeat(3, minmax(0,1fr)) auto; align-items: end; }
