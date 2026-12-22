@@ -1,4 +1,4 @@
-/* Motion v2: entrada do hero, revelações ao rolar, contagem, profundidade, luz, poeira e botão magnético.
+/* Motion v2: entrada do hero, revelações ao rolar, contagem, profundidade, luz e botão magnético.
    Só roda com html.m (definido no <head> quando não há "reduzir movimento"). */
 (() => {
   const root = document.documentElement;
@@ -96,25 +96,6 @@
     });
     hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
 
-    /* Lente sobre ARANTES: tinta cobalto revelada sob o cursor, com atraso suave */
-    const mark = hero.querySelector('.hero-mark');
-    if (mark) {
-      const ink = document.createElement('span'); ink.className = 'mark-ink'; ink.setAttribute('aria-hidden', 'true'); ink.textContent = mark.textContent.trim(); mark.append(ink);
-      const L = { x: -999, y: -999, tx: -999, ty: -999, r: 0, tr: 0 }; let run = false;
-      const loop = () => {
-        L.x += (L.tx - L.x) * .14; L.y += (L.ty - L.y) * .14; L.r += (L.tr - L.r) * .12;
-        ink.style.setProperty('--lx', L.x.toFixed(1) + 'px'); ink.style.setProperty('--ly', L.y.toFixed(1) + 'px'); ink.style.setProperty('--lr', L.r.toFixed(1) + 'px');
-        if (Math.abs(L.tx - L.x) + Math.abs(L.ty - L.y) + Math.abs(L.tr - L.r) > .3) requestAnimationFrame(loop); else run = false;
-      };
-      const kick = () => { if (!run) { run = true; requestAnimationFrame(loop); } };
-      mark.addEventListener('pointermove', (e) => {
-        const r = mark.getBoundingClientRect(); L.tx = e.clientX - r.left; L.ty = e.clientY - r.top;
-        if (L.x < -900) { L.x = L.tx; L.y = L.ty; }
-        L.tr = Math.max(90, r.height * .42); kick();
-      });
-      mark.addEventListener('pointerleave', () => { L.tr = 0; kick(); });
-    }
-
     /* Botão magnético */
     document.querySelectorAll('.hero .btn, .abcde-result .btn, .contact-card .btn').forEach((b) => {
       b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--bx', ((e.clientX - r.left) / r.width - .5) * 10 + 'px'); b.style.setProperty('--by', ((e.clientY - r.top) / r.height - .5) * 8 + 'px'); });
@@ -122,35 +103,6 @@
     });
   }
 
-  /* Poeira azul: começa depois do carregamento, em tempo ocioso */
-  const startDust = () => {
-  /* Poeira azul (canvas, pausa fora da tela e com a aba oculta) */
-  const cv = document.createElement('canvas'); cv.className = 'hero-dust'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
-  const ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), parts = [], run = false, raf = 0;
-  const size = () => { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  const spawn = (fresh) => ({ x: Math.random() * W, y: fresh ? Math.random() * H : H + 10, r: .4 + Math.random() * 1.4, v: .12 + Math.random() * .35, a: .15 + Math.random() * .5, t: Math.random() * 6.28, s: .004 + Math.random() * .01 });
-  size(); parts = Array.from({ length: W < 700 ? 28 : 64 }, () => spawn(true));
-  addEventListener('resize', size);
-  const frame = () => {
-    ctx.clearRect(0, 0, W, H);
-    for (const p of parts) {
-      p.y -= p.v; p.t += p.s; p.x += Math.sin(p.t) * .25;
-      if (p.y < -10) Object.assign(p, spawn(false));
-      const tw = .5 + .5 * Math.sin(p.t * 3);
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
-      ctx.fillStyle = `rgba(47, 79, 216, ${p.a * tw * .5})`; ctx.fill();
-    }
-    raf = requestAnimationFrame(frame);
-  };
-  const toggle = (on) => { if (on === run) return; run = on; if (on) raf = requestAnimationFrame(frame); else cancelAnimationFrame(raf); };
-  new IntersectionObserver(([e]) => toggle(e.isIntersecting && !document.hidden)).observe(hero);
-  document.addEventListener('visibilitychange', () => toggle(!document.hidden && hero.getBoundingClientRect().bottom > 0));
-  setTimeout(() => cv.classList.add('on'), 900);
-  };
-  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
-  const later = () => setTimeout(() => idle(startDust), 1200);
-  if (document.readyState === 'complete') later(); else addEventListener('load', later);
 })();
 
 /* Preloader: sobe a cortina quando a página carregou (mín. 1,9 s, máx. 4 s) */

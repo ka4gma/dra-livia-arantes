@@ -69,3 +69,10 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Agora: "Dermatologia" na largura toda (18.7cqi, container query), retrato P&B em close à esquerda (sobre-pb-2.webp), "de perto, sem jargão" e currículo à direita, linha do tempo em 4 colunas (2 até 900px, 1 até 600px).
 - Retrato revela de baixo para cima com o clip na img, não na figure. sobre-2.webp saiu da página.
 - Depoimentos: mais respiro sob o "4,9" (a vírgula encostava na linha). Cache v=20261222m.
+
+## 2026-12-21 · Hero revisada
+- ARANTES em 31.4cqi, alinhado às duas margens; letras sobem uma a uma (HTML em <i style="--i">, kerning desligado). A médica sobe depois e nunca cobre as letras, em nenhuma largura.
+- H1 em 80px no desktop, três linhas fixas (.hl). Assinatura "Com escuta e com ciência." removida.
+- Removidos: poeira em canvas, brilho do itálico, lente cobalto sob o cursor no ARANTES, notas 01/02.
+- Novo: ponto de exame (.exame) na bochecha; hover, foco ou toque abre pele-exame.webp ao lado. Recorte de opcao-a.jpg (968,672,1208,864), tom igualado à foto da hero. Zoom mais fechado foi testado e descartado: a foto não tem resolução.
+- Rótulo dos botões com line-height 1.4 (o "g" era cortado). Cache v=20261222n.

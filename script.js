@@ -154,4 +154,15 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
   });
 })();
 
-
+/* Hero: ponto de exame. Mouse e foco abrem; toque e clique alternam; Esc fecha */
+(() => {
+  const b = document.querySelector('.exame'); if (!b) return;
+  const set = (on) => b.setAttribute('aria-expanded', on);
+  let viaToque = false;
+  b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
+  b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') set(false); });
+  b.addEventListener('pointerdown', (e) => { viaToque = e.pointerType !== 'mouse'; });
+  b.addEventListener('click', (e) => { if (viaToque || e.detail === 0) set(b.getAttribute('aria-expanded') !== 'true'); viaToque = false; });
+  b.addEventListener('blur', () => set(false));
+  b.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+})();
