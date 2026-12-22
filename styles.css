@@ -201,14 +201,21 @@ section h2 em, .hero h1 em { letter-spacing: -.01em; }
   .qx-f { order: -1; }
   .qx-f img { aspect-ratio: auto; height: 34svh; }
   .qx-w { font-size: clamp(2.6rem, 12vw, 6rem); }
-  .m .qx { --alt: calc(34svh + 9rem); grid-template-columns: 1fr; margin-inline: calc(var(--gutter) * -1); }
+  .m .qx { --foto: 46svh; --alt: calc(var(--foto) + 2rem); grid-template-columns: 1fr; margin-inline: calc(var(--gutter) * -1); }
   .m .qx-w { padding-inline: var(--gutter); }
   .m .qx-g:nth-child(1) .qx-w { grid-row: 1; } .m .qx-g:nth-child(2) .qx-w { grid-row: 2; } .m .qx-g:nth-child(3) .qx-w { grid-row: 3; } .m .qx-g:nth-child(4) .qx-w { grid-row: 4; }
-  .m .qx-g:first-child .qx-w { padding-top: calc(var(--alt) + 1rem); }
-  .m .qx-f { grid-area: 1 / 1 / -1 / 2; top: 4.25rem; height: var(--alt); }
-  .m .qx::before { content: ""; grid-area: 1 / 1 / -1 / 2; align-self: start; position: sticky; top: 4.25rem; height: var(--alt); z-index: 1; background: linear-gradient(var(--light-bg) 88%, transparent); }
+  .m .qx-g:first-child .qx-w { padding-top: calc(var(--alt) + 1.5rem); }
+  .m .qx-f { grid-area: 1 / 1 / -1 / 2; top: 4.25rem; height: var(--alt); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 1.25rem; }
+  /* Foto encosta no cabeçalho e se dissolve no fundo; --ft é a dissolução de cima enquanto ela ainda não encostou */
+  .m .qx-f img { position: absolute; inset: 0 0 auto; height: var(--foto); }
+  .m .qx-g:first-child .qx-f img { object-position: 50% 16%; }
+  .m .qx-g:nth-child(2) .qx-f img { object-position: 50% 78%; }
+  .m .qx-g.on .qx-f::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--foto) + 1px); background: linear-gradient(var(--light-bg), transparent var(--ft, 0px)), linear-gradient(transparent 38%, color-mix(in srgb, var(--light-bg) 45%, transparent) 62%, color-mix(in srgb, var(--light-bg) 86%, transparent) 80%, var(--light-bg)); }
+  .m .qx-f h3, .m .qx-f p { position: relative; z-index: 1; }
+  .m .qx-f p { color: var(--light-text); }
+  .m .qx::before { content: ""; grid-area: 1 / 1 / -1 / 2; align-self: start; position: sticky; top: 4.25rem; height: calc(var(--alt) + 1.75rem); z-index: 1; background: linear-gradient(var(--light-bg) var(--alt), transparent); }
   .m .qx-f h3, .m .qx-f p { padding-inline: var(--gutter); }
-  .m .qx-f h3 { font-size: 1.625rem; }
+  .m .qx-f h3 { margin-top: 0; font-size: clamp(1.75rem, 4.6vw, 2.5rem); }
 }
 
 /* Avaliações */

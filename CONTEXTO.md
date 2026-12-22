@@ -126,3 +126,10 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Título: o trecho em itálico começa sempre em linha própria; corpo maior até 900px.
 - Etiqueta tracejada trocada por "Foto ilustrativa." no fim do texto. pele-ombro.webp não é mais usada.
 - Cache v=20261222t.
+
+## 2026-12-22 · Tratamentos até 900px: acabamento da foto
+- Queixa do cliente: a foto parecia uma tira colada no fundo escuro. Agora ela tem 46svh, se dissolve no azul-noite embaixo e a ficha (nome e linha) fica sobre essa dissolução.
+- Em cima ela também se dissolve enquanto não encosta no cabeçalho (--ft, calculado em motion.js, de 110px a 0).
+- Recortes por foto: rosto com os olhos inteiros (50% 16%) e pinta fora da área escura (50% 78%).
+- As palavras somem antes de chegar à legenda. Desktop sem mudança.
+- Cache v=20261222u.

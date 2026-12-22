@@ -214,6 +214,7 @@
     let k = 0;
     topo.forEach((t, i) => { if (i && t < y) k = i; });
     on(k);
+    ul.style.setProperty('--ft', Math.round(Math.max(0, Math.min(110, ul.getBoundingClientRect().top - 72))) + 'px');
   };
   addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
   new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live && !tick) tick = requestAnimationFrame(ler); }).observe(ul);
