@@ -108,10 +108,31 @@ section h2 em, .hero h1 em { letter-spacing: -.01em; }
 .stars { color: var(--accent); letter-spacing: .1em; font-family: var(--sans); font-size: .8em; }
 
 /* Frase com imagens encaixadas entre as palavras */
-.statement { padding: var(--s5) var(--gutter) var(--s6); text-align: center; }
-.st-line { margin: 0; font: 400 clamp(2.5rem, 8vw, 7.5rem)/1 var(--serif); letter-spacing: -.03em; text-transform: uppercase; display: flex; justify-content: center; align-items: center; gap: .2em; flex-wrap: nowrap; white-space: nowrap; }
-.st-line img { display: inline-block; width: 1.6em; height: .82em !important; object-fit: cover; border-radius: .14em; }
-.st-sub { max-width: 34rem; margin: var(--s3) auto 0; color: var(--muted); }
+.mural { position: relative; padding: 0; max-width: none; background: var(--tinta-noite-900); color: #fff; overflow: clip; content-visibility: visible !important; }
+/* Faixas abrem com a rolagem (--o de 0 a 1); a ativa alarga */
+.mu-faixas { list-style: none; margin: 0; padding: 0; display: flex; height: 112svh; min-height: 44rem; }
+.mu-faixas li { flex: 1 1 0; min-width: 0; margin: 0; clip-path: inset(0 calc((1 - var(--o, 1)) * 49.2%)); transition: flex-grow .9s var(--ease); }
+.mu-faixas button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; overflow: hidden; }
+.mu-faixas img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mu-faixas span { position: absolute; left: 1.25rem; top: 9rem; padding: .3em .7em .4em; background: var(--tinta-noite-900); font: italic 400 1.375rem/1.1 var(--serif); white-space: nowrap; opacity: 0; translate: 0 .5rem; transition: opacity .35s, translate .6s var(--ease); }
+.mu-faixas button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) { .mu-faixas li, .mu-faixas span { transition: none; } }
+@media (hover: hover) and (min-width: 901px) { .mu-faixas li:hover, .mu-faixas li:focus-within { flex-grow: 2.3; } .mu-faixas li:hover span, .mu-faixas li:focus-within span { opacity: clamp(0, var(--o, 1) * 10 - 9, 1); translate: 0; } }
+@media (hover: none) and (min-width: 901px) { .mu-faixas li.on { flex-grow: 2.3; } .mu-faixas li.on span { opacity: clamp(0, var(--o, 1) * 10 - 9, 1); translate: 0; } }
+.mu-frase { position: absolute; inset: auto 0 0; display: grid; gap: var(--s3); padding: 16rem var(--gutter) var(--s5); background: linear-gradient(transparent, rgb(17 26 46 / .72) 42%, var(--tinta-noite-900) 88%); pointer-events: none; }
+.mural h2 { margin: 0; font-size: clamp(2.5rem, 10.4vw, 11rem); line-height: .86; letter-spacing: -.035em; text-transform: uppercase; }
+.mural h2 > span { display: block; text-align: right; }
+.mural h2 em { text-transform: none; color: var(--light-accent); }
+.mu-frase p { margin: 0; max-width: 32rem; color: var(--light-text); }
+@media (max-width: 900px) {
+  .mu-faixas { flex-wrap: wrap; height: 118svh; }
+  .mu-faixas li { flex: 1 1 26%; height: 50%; }
+  .mu-faixas li.on { flex-grow: 5; }
+  .mu-faixas li.on span { opacity: clamp(0, var(--o, 1) * 10 - 9, 1); translate: 0; }
+  .mu-faixas span { left: .6rem; top: .7rem; font-size: 1.125rem; }
+  .mu-frase { position: relative; margin-top: -9rem; padding-top: 7rem; background: linear-gradient(transparent, rgb(17 26 46 / .8) 6.5rem, var(--tinta-noite-900) 9rem); }
+  .mural h2 { font-size: clamp(2.25rem, 11.6vw, 6.5rem); }
+}
 
 /* Empatia */
 .empathy { padding: var(--s5) var(--gutter) var(--s6); }

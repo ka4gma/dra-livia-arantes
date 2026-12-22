@@ -166,3 +166,9 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
   b.addEventListener('blur', () => set(false));
   b.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
 })();
+
+/* Mural: toque escolhe a faixa em destaque */
+(() => {
+  const li = [...document.querySelectorAll('.mu-faixas li')];
+  li.forEach((x) => x.querySelector('button').addEventListener('click', () => li.forEach((y) => { y.classList.toggle('on', y === x); y.firstElementChild.setAttribute('aria-pressed', y === x); })));
+})();

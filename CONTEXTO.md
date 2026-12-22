@@ -84,3 +84,11 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Legendas do desenho só a partir de 1100px. O medidor some quando um texto passa por baixo dele.
 - Ordem das camadas fica no canvas/SVG/texto (z-index), nunca em .mg-cam: senão o vaso cobre o texto.
 - Header com fundo 97% (acinzentava sobre o azul-marinho). Cache v=20261222o.
+
+## 2026-12-21 · Terceira seção: mural de peles
+- A frase com miniaturas (.statement) saiu. Agora: seis faixas verticais de ponta a ponta (pele negra, sardas, vitiligo, pele madura, barba e pelos, mãos), com a frase gigante na base sobre degradê azul-marinho que emenda em Tratamentos.
+- As faixas começam como linhas e abrem com a rolagem (--o em motion.js). Hover ou foco alarga a faixa e mostra o nome; em tela de toque, o toque escolhe (.on). Até 900px vira 3×2.
+- Sem JS ou com reduced motion, tudo já aparece aberto.
+- Cicatriz ficou de fora: as fotos gratuitas achadas eram de sutura recente (gráfica demais) ou sem identificação clara.
+- Fotos ilustrativas, Unsplash License (grátis, sem Unsplash+): WALL KURT https://unsplash.com/photos/uoaxBxkGNBQ · Olga Thelavart https://unsplash.com/photos/k4ManxEQAnE · CHIBUIKE OKEKE https://unsplash.com/photos/pi5UJ0bPK1o · Vitaly Gariev https://unsplash.com/photos/Huieg9e6QoE e https://unsplash.com/photos/1nuwz0dIn9Y · Trương Tuyết Ly https://unsplash.com/photos/P1AGAowPnXc
+- Cache v=20261222p.

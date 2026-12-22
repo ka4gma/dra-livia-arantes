@@ -39,7 +39,7 @@
   const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, k) => { el.dataset.r = ''; el.style.setProperty('--d', narrow ? 0 : k * step); });
   if (narrow) { stagger('.empathy-photo', 0); stagger('.empathy-text > *', 0); } else stagger('.empathy-card', 0);
   stagger('.sign-list', 0);
-  stagger('.st-line, .st-sub', 140);
+  stagger('.mu-frase p', 0);
   stagger('.gal-grid figure', 110);
   stagger('.ab-stage', 0);
   stagger('.abcde-result', 0);
@@ -189,4 +189,14 @@
   [...f.children].forEach((el) => io.observe(el));
   f.addEventListener('submit', () => setTimeout(() => f.querySelector('label.bad')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30));
   f.querySelectorAll('input, select').forEach((el) => el.addEventListener('focus', () => setTimeout(() => el.closest('label').scrollIntoView({ block: 'center', behavior: 'smooth' }), 300)));
+})();
+
+/* Mural: as faixas começam como linhas e se abrem enquanto a seção sobe */
+(() => {
+  const ul = document.querySelector('.mu-faixas');
+  if (!ul || !document.documentElement.classList.contains('m')) return;
+  let tick = 0, live = false;
+  const ler = () => { tick = 0; const k = Math.min(1, Math.max(0, (innerHeight * .92 - ul.getBoundingClientRect().top) / (innerHeight * .8))); ul.style.setProperty('--o', (k * k * (3 - 2 * k)).toFixed(3)); };
+  addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!tick) tick = requestAnimationFrame(ler); }, { rootMargin: '10% 0px' }).observe(ul);
 })();
