@@ -52,14 +52,9 @@
 .m .step .step-ph { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
 .m .step.in .step-ph { clip-path: inset(0 0 0 0); }
 .step:hover .step-ph img { filter: grayscale(.4) contrast(1.1) brightness(.9); scale: 1.04; }
-/* Sobre: foto principal por cortina, detalhe sobe */
-.m .about-media .ab-main { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s var(--ease); }
-.m .about-media .ab-detail { opacity: 0; translate: 0 40px; transition: opacity .8s var(--ease) .45s, translate 1s var(--ease) .45s; }
-.m .about-media .photo-tag { opacity: 0; transition: opacity .6s .9s; }
-.m .about-media.in .ab-main { clip-path: inset(0 0 0 0); }
-.m .about-media.in .ab-detail { opacity: 1; translate: 0 0; }
-.m .about-media.in .photo-tag { opacity: 1; }
-.m .about-media .ab-main { translate: 0 calc(var(--ay, 0) * 1px); }
+/* Sobre: retrato abre de baixo para cima */
+.m .about-foto img { clip-path: inset(100% 0 0 0); scale: 1.12; transition: clip-path 1.2s var(--ease), scale 1.6s var(--ease); }
+.m .about-foto.in img { clip-path: inset(0); scale: 1; }
 /* Linha do tempo desenhada */
 .m .timeline li { background: linear-gradient(var(--light-line), var(--light-line)) 0 100% / 0 1px no-repeat; border-bottom-color: transparent; transition: background-size .9s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
 .m .timeline.in li { background-size: 100% 1px; }

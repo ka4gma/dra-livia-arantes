@@ -481,20 +481,34 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 
 /* Sobre — tipografia protagonista, fotos como palavras (ref Juste) */
 .about { padding: var(--s6) var(--gutter); max-width: 96rem; margin: 0 auto; }
-.about-big { margin: var(--s2) 0 var(--s5); font: 400 clamp(3rem, 9.6vw, 9.5rem)/.9 var(--serif); letter-spacing: -.035em; text-transform: uppercase; }
-.about-big em { font-style: italic; text-transform: none; color: var(--light-accent); letter-spacing: -.02em; }
-.ab-l { display: flex; align-items: center; gap: .18em; white-space: nowrap; }
-.ab-l:nth-child(2) { justify-content: center; } .ab-l:nth-child(3) { justify-content: flex-end; }
-.ab-in { display: inline-block; height: .82em; width: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: .1em; }
-.ab-in-b { aspect-ratio: 1.5; filter: grayscale(1); object-position: center 40%; }
-.about-row { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; gap: var(--s4); align-items: start; border-top: 1px solid color-mix(in oklab, currentColor 18%, transparent); padding-top: var(--s4); }
-.about-lead { color: var(--light-muted); font-size: 1.0625rem; }
-.about-row .facts { grid-template-columns: 1fr; gap: var(--s2); padding: 0; border: 0; }
-.about-fine { margin-top: var(--s4); }
+/* "Dermatologia" ocupa a largura toda (5,28em de largura = 18,7cqi); retrato em close embaixo, texto ao lado */
+.about-grid { container-type: inline-size; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr auto; column-gap: clamp(1.5rem, 4.5vw, 4.5rem); }
+.about-big { grid-column: 1 / -1; grid-row: 1 / 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; margin: 0; font-family: var(--serif); font-weight: 400; }
+.ab-l { display: block; }
+.ab-full { grid-column: 1 / -1; font-size: 18.7cqi; line-height: .86; letter-spacing: -.035em; margin-left: -.02em; text-transform: uppercase; white-space: nowrap; }
+.ab-side { grid-column: 2; grid-row: 2; margin-top: clamp(1.25rem, 3.4cqi, 3rem); font-size: clamp(2.5rem, 8.6cqi, 7.5rem); line-height: .95; letter-spacing: -.025em; }
+.ab-side em { display: block; font-style: italic; color: var(--light-accent); }
+.about-foto { grid-column: 1; grid-row: 2 / 4; margin: clamp(1.25rem, 3.4cqi, 3rem) 0 0; overflow: hidden; }
+.about-foto img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 4%; }
+.about-body { grid-column: 2; grid-row: 3; align-self: end; display: grid; gap: var(--s3); padding-top: var(--s4); }
+.about-lead { color: var(--light-muted); font-size: 1.0625rem; max-width: 34rem; }
+.about .facts { padding: var(--s3) 0 0; border-bottom: 0; }
+.about .timeline { grid-column: 1 / -1; grid-row: 4; margin-top: var(--s5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s3); }
+.about .timeline li { grid-template-columns: 1fr; gap: .4rem; align-content: start; }
+.about-fine { margin-top: var(--s3); }
 @media (max-width: 900px) {
-  .about-big { font-size: clamp(2.25rem, 11vw, 4rem); }
-  .ab-l { white-space: normal; flex-wrap: wrap; justify-content: flex-start !important; }
-  .about-row { grid-template-columns: 1fr; }
+  .about .timeline { grid-template-columns: 1fr 1fr; }
+  .about .facts { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .about-big { grid-row: 1; grid-template-rows: none; }
+  .ab-side, .about-body, .about-foto { grid-column: 1; }
+  .ab-side { font-size: 15.5cqi; margin-top: .3em; }
+  .about-foto { grid-row: 2; }
+  .about .timeline { grid-template-columns: 1fr; margin-top: var(--s4); }
+  .about .timeline li { grid-template-columns: 4rem 1fr; }
 }
 
 /* Consulta — quatro tempos em tipografia gigante, foto encaixada na palavra */
@@ -522,8 +536,8 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 
 /* Depoimentos editoriais (ref Juste): nota gigante em linha, citações como manchetes numeradas */
 .reviews { grid-template-columns: 1fr !important; gap: 0; }
-.rev-score { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s4); align-items: end; padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
-.rev-score .rev-k { grid-column: 1 / -1; }
+.rev-score { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--s4); align-items: end; padding-bottom: calc(var(--s4) + 2vw); border-bottom: 1px solid var(--line); }
+.rev-score .rev-k { grid-column: 1 / -1; margin-bottom: var(--s2); }
 .rev-score .score { grid-row: 2 / span 3; margin: 0; font-size: clamp(8rem, 22vw, 20rem); line-height: .74; }
 .rev-score .stars, .rev-score .score-sub { grid-column: 2; }
 .rev-score .dist { grid-column: 3; grid-row: 2 / span 3; align-self: end; margin: 0; width: 16rem; }
@@ -545,3 +559,4 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
   .rv-n { display: flex; gap: .75rem; align-items: baseline; }
   .rv:nth-child(even) .rv-q, .rv-who { text-align: left; }
 }
+.about-k span { white-space: nowrap; }

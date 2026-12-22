@@ -46,13 +46,13 @@
   stagger('.proc-head p, .treat-head p, .abcde-intro p, .faq-head p', 0);
   stagger('.tp', 90);
   stagger('.treat-list li', 80);
-  stagger('.about-text > *', 60);
+  stagger('.about-body > *', 60);
   stagger('.rv', 120);
   stagger('.qz', 70);
   stagger(".c-card, .contact-card", 110);
   document.querySelectorAll('.timeline li').forEach((li, k) => li.style.setProperty('--d', 200 + k * 120));
   const tl = document.querySelector('.timeline'); if (tl) tl.dataset.r = '';
-  const col = document.querySelector('.about-media'); if (col) col.dataset.r = '';
+  const col = document.querySelector('.about-foto'); if (col) col.dataset.r = '';
   const score = document.querySelector('.rev-score'); if (score) score.dataset.r = '';
   const giant = document.querySelector('.f-giant'); if (giant) giant.dataset.r = '', giant.style.opacity = 1;
   if (tl) tl.style.opacity = 1, tl.style.translate = 'none';

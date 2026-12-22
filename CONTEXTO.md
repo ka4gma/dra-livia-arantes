@@ -63,3 +63,9 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 ## 2026-12-21 · Depoimentos conceituais
 - Carrossel com seletor removido (HTML + IIFE do script.js). Agora: nota 4,9 gigante em linha com distribuição; 3 citações como manchetes serifadas numeradas (01–03), trecho-chave em itálico accent, linhas pares alinhadas à direita, autor à direita.
 - motion.js: stagger(.rv, 120). Cache v=20261222l.
+
+## 2026-12-21 · Sobre refeito
+- Problema: miniaturas dentro do título ficavam pequenas demais e, abaixo de 900px, o título ocupava só metade da largura.
+- Agora: "Dermatologia" na largura toda (18.7cqi, container query), retrato P&B em close à esquerda (sobre-pb-2.webp), "de perto, sem jargão" e currículo à direita, linha do tempo em 4 colunas (2 até 900px, 1 até 600px).
+- Retrato revela de baixo para cima com o clip na img, não na figure. sobre-2.webp saiu da página.
+- Depoimentos: mais respiro sob o "4,9" (a vírgula encostava na linha). Cache v=20261222m.
