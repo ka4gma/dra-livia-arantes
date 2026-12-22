@@ -47,7 +47,7 @@
   stagger('.tp', 90);
   stagger('.treat-list li', 80);
   stagger('.about-text > *', 60);
-  stagger('.rev-stage', 0);
+  stagger('.rv', 120);
   stagger('.qz', 70);
   stagger(".c-card, .contact-card", 110);
   document.querySelectorAll('.timeline li').forEach((li, k) => li.style.setProperty('--d', 200 + k * 120));

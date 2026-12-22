@@ -12,9 +12,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23111a2e%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22serif%22 font-size=%2217%22 fill=%22%23a9bbff%22 text-anchor=%22middle%22%3ELA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261222k">
+<link rel="stylesheet" href="styles.css?v=20261222l">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m");if(!sessionStorage.getItem("pl"))document.documentElement.classList.add("pl")}</script>
-<link rel="stylesheet" href="motion.css?v=20261222k">
+<link rel="stylesheet" href="motion.css?v=20261222l">
 </head>
 <body>
 <div class="preloader" aria-hidden="true">
@@ -232,19 +232,12 @@
         <li><span>1</span><i style="--w:.5%"></i><b>1</b></li>
       </ul>
     </div>
-    <div class="rev-stage">
-      <div class="rev-quotes">
-        <figure class="review is-on" id="rv1"><span class="rev-tag">Mapeamento de pintas</span><blockquote>Ela examinou todas as minhas pintas com calma e explicou cada uma. Saí sem medo e com data para o próximo mapeamento.</blockquote></figure>
-        <figure class="review" id="rv2" hidden><span class="rev-tag">Acne adulta</span><blockquote>Tratei acne por anos sem resultado. Com o plano que ela montou, em quatro meses minha pele estava outra.</blockquote></figure>
-        <figure class="review" id="rv3" hidden><span class="rev-tag">Melasma</span><blockquote>Fui pedir um procedimento e ela me mostrou que eu precisava primeiro tratar o melasma. Foi a decisão certa.</blockquote></figure>
-      </div>
-      <div class="rev-pick" role="group" aria-label="Escolher depoimento">
-        <button type="button" class="rp is-on" aria-controls="rv1" aria-pressed="true"><span class="av" aria-hidden="true">CB</span><span><b>Camila B.</b>34 anos</span><i class="rp-bar" aria-hidden="true"></i></button>
-        <button type="button" class="rp" aria-controls="rv2" aria-pressed="false"><span class="av" aria-hidden="true">GM</span><span><b>Gustavo M.</b>27 anos</span><i class="rp-bar" aria-hidden="true"></i></button>
-        <button type="button" class="rp" aria-controls="rv3" aria-pressed="false"><span class="av" aria-hidden="true">RF</span><span><b>Renata F.</b>41 anos</span><i class="rp-bar" aria-hidden="true"></i></button>
-      </div>
-      <p class="fine">Nomes, idades, notas e depoimentos fictícios, usados para composição visual deste estudo.</p>
-    </div>
+    <ol class="rv-list">
+      <li class="rv"><p class="rv-n">01<span>Mapeamento de pintas</span></p><blockquote class="rv-q">Ela examinou todas as minhas pintas com calma e explicou cada uma. <em>Saí sem medo</em> e com data para o próximo mapeamento.</blockquote><p class="rv-who"><b>Camila B.</b>34 anos</p></li>
+      <li class="rv"><p class="rv-n">02<span>Acne adulta</span></p><blockquote class="rv-q">Tratei acne por anos sem resultado. Com o plano que ela montou, <em>em quatro meses minha pele estava outra.</em></blockquote><p class="rv-who"><b>Gustavo M.</b>27 anos</p></li>
+      <li class="rv"><p class="rv-n">03<span>Melasma</span></p><blockquote class="rv-q">Fui pedir um procedimento e ela me mostrou que eu precisava primeiro tratar o melasma. <em>Foi a decisão certa.</em></blockquote><p class="rv-who"><b>Renata F.</b>41 anos</p></li>
+    </ol>
+    <p class="fine rv-fine">Nomes, idades, notas e depoimentos fictícios, usados para composição visual deste estudo.</p>
   </section>
 
   <section class="faq" id="duvidas" aria-labelledby="faq-t">
@@ -320,8 +313,8 @@
   <p class="f-note">Projeto conceitual: nome, registro, endereço, telefone, valores, avaliações e depoimentos são fictícios. Fotos do Unsplash. Conteúdo informativo, não substitui consulta médica.</p>
 </footer>
 
-<script src="script.js?v=20261222k" defer></script>
-<script src="motion.js?v=20261222k" defer></script>
-<script src="pausa.js?v=20261222k" defer></script>
+<script src="script.js?v=20261222l" defer></script>
+<script src="motion.js?v=20261222l" defer></script>
+<script src="pausa.js?v=20261222l" defer></script>
 </body>
 </html>

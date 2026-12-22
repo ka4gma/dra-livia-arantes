@@ -59,3 +59,7 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - 2026-12-21: Consulta virou 4 linhas tipográficas gigantes (ESCUTA/EXAME/PLANO/RETORNO) com foto encaixada que abre no hover.
 - 2026-12-21: fundos unificados — creme contínuo; navy só em Pausa, preloader e rodapé; Tratamentos e Sobre viraram claros; bordas entre seções removidas.
 - 2026-12-21: ritmo de cor restaurado — Tratamentos navy de novo, ABCDE em faixa azul-gelo #dfe5f7. LH mobile 1/1 (1ª rodada 0.93 oscilação), desktop 1; 375 sem overflow.
+
+## 2026-12-21 · Depoimentos conceituais
+- Carrossel com seletor removido (HTML + IIFE do script.js). Agora: nota 4,9 gigante em linha com distribuição; 3 citações como manchetes serifadas numeradas (01–03), trecho-chave em itálico accent, linhas pares alinhadas à direita, autor à direita.
+- motion.js: stagger(.rv, 120). Cache v=20261222l.
