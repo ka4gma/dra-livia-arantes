@@ -101,3 +101,12 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Fecho "Não achou a sua queixa? Conte na consulta." com link para #contato.
 - Fresta clara entre seções escuras: margin-top -1px em .mural e .queixas, 3px de fundo sob as fotos do mural.
 - Cache v=20261222q.
+
+## 2026-12-22 · Quinta seção: Consulta, a palavra faz o que diz
+- A tabela com número, palavra e fotinha saiu. Agora são quatro palavras quase da largura da tela, só tipografia: descanso entre duas seções de fotos. Sem trecho preso.
+- Movimento ligado à rolagem (--p em motion.js, 0 a 1): Escuta acende letra por letra; Exame cresce de 22% a 100%; Plano desenha o contorno e preenche; Retorno sai pela direita e volta (--x).
+- PLANO é SVG com os contornos da Instrument Serif (licença OFL); as outras são texto. O nome de cada etapa está em .sr-only e a palavra visual é aria-hidden.
+- Sem JS ou com reduced motion: as quatro palavras aparecem prontas.
+- Título: "Nenhum&nbsp;deles <span>com&nbsp;pressa.</span>"; o span impede a regra anti-órfãs de deixar "Nenhum" sozinho na linha.
+- Removido o CSS morto .steps/.step. As fotos etapa-*.webp e creme.webp não são mais usadas nesta seção.
+- Cache v=20261222r.

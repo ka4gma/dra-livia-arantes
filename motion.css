@@ -46,10 +46,6 @@
 .m h2[data-t] .ln > span { display: inline-block; translate: 0 105%; transition: translate .7s var(--ease); }
 .m h2[data-t] em .ln > span { transition-delay: .12s; }
 .m h2[data-t].in .ln > span { translate: 0 0; }
-/* Fotos das etapas revelam de baixo para cima */
-.m .step .step-ph { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
-.m .step.in .step-ph { clip-path: inset(0 0 0 0); }
-.step:hover .step-ph img { filter: grayscale(.4) contrast(1.1) brightness(.9); scale: 1.04; }
 /* Sobre: retrato abre de baixo para cima */
 .m .about-foto img { clip-path: inset(100% 0 0 0); scale: 1.12; transition: clip-path 1.2s var(--ease), scale 1.6s var(--ease); }
 .m .about-foto.in img { clip-path: inset(0); scale: 1; }
@@ -98,7 +94,6 @@
 @media (max-width: 900px) {
   .m h2[data-t] .ln { padding-bottom: .16em; margin-bottom: -.08em; }
   .m h2[data-t] .ln > span { transition-duration: .55s; }
-  .m .step .step-ph { transition-duration: .7s; }
   .m .timeline li { transition-duration: .6s; }
 }
 

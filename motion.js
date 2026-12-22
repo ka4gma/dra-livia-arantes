@@ -44,7 +44,7 @@
   stagger('.ab-stage', 0);
   stagger('.abcde-result', 0);
   stagger('.proc-head p, .qx-head p, .abcde-intro p, .faq-head p', 0);
-  stagger('.tp', 90);
+  stagger('.tp-d', 0);
   stagger('.mg-nome, .mg-fecho', 0);
   stagger('.qx-fim', 0);
   stagger('.about-body > *', 60);
@@ -221,4 +221,26 @@
   const pick = (e) => { const p = e.target.closest('.qx-w span')?.parentNode; if (p) on(w.indexOf(p)); };
   ul.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || (e.clientX === mx && e.clientY === my)) return; mx = e.clientX; my = e.clientY; pick(e); });
   ul.addEventListener('click', pick);
+})();
+
+/* Consulta: --p vai de 0 (palavra entrando por baixo) a 1 (palavra na altura de leitura) */
+(() => {
+  const ol = document.querySelector('.tempos');
+  if (!ol || !document.documentElement.classList.contains('m')) return;
+  const w = [...ol.querySelectorAll('.tp-w')];
+  let tick = 0, live = false;
+  const ler = () => {
+    tick = 0;
+    const vh = innerHeight;
+    w.map((el) => { const r = el.getBoundingClientRect(); return [r.top, r.height]; }).forEach(([top, h], k) => {
+      const ini = vh * .96, fim = Math.max(vh * .12, vh * .46 - h / 2);
+      const p = Math.min(1, Math.max(0, (ini - top) / (ini - fim)));
+      w[k].style.setProperty('--p', p.toFixed(3));
+      /* Retorno: parte logo depois de aparecer, some pela direita e volta */
+      if (k === 3) { const q = Math.min(1, Math.max(0, (p - .2) / .8)); w[k].style.setProperty('--x', Math.sin(Math.PI * q).toFixed(4)); }
+    });
+  };
+  addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
+  addEventListener('resize', () => { if (live && !tick) tick = requestAnimationFrame(ler); });
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!tick) tick = requestAnimationFrame(ler); }, { rootMargin: '20% 0px' }).observe(ol);
 })();
