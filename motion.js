@@ -43,7 +43,6 @@
   stagger('.ab-stage', 0);
   stagger('.abcde-result', 0);
   stagger('.proc-head p, .qx-head p, .abcde-intro p, .faq-head p', 0);
-  stagger('.tp-d', 0);
   stagger('.mg-nome, .mg-fecho', 0);
   stagger('.qx-fim', 0);
   stagger('.about-body > *', 60);
@@ -223,26 +222,26 @@
   ul.addEventListener('click', pick);
 })();
 
-/* Consulta: --p vai de 0 (palavra entrando por baixo) a 1 (palavra na altura de leitura) */
+/* Consulta: a rolagem desenha a linha das etapas (--l) e depois a volta do Retorno ao Exame (--v) */
 (() => {
-  const ol = document.querySelector('.tempos');
-  if (!ol || !document.documentElement.classList.contains('m')) return;
-  const w = [...ol.querySelectorAll('.tp-w')];
+  const box = document.querySelector('.tempos');
+  if (!box || !document.documentElement.classList.contains('m')) return;
+  const tp = [...box.querySelectorAll('.tp')];
   let tick = 0, live = false;
+  const lim = (n) => Math.min(1, Math.max(0, n));
   const ler = () => {
     tick = 0;
-    const vh = innerHeight;
-    w.map((el) => { const r = el.getBoundingClientRect(); return [r.top, r.height]; }).forEach(([top, h], k) => {
-      const ini = vh * .96, fim = Math.max(vh * .12, vh * .46 - h / 2);
-      const p = Math.min(1, Math.max(0, (ini - top) / (ini - fim)));
-      w[k].style.setProperty('--p', p.toFixed(3));
-      /* Retorno: parte logo depois de aparecer, some pela direita e volta */
-      if (k === 3) { const q = Math.min(1, Math.max(0, (p - .2) / .8)); w[k].style.setProperty('--x', Math.sin(Math.PI * q).toFixed(4)); }
-    });
+    const vh = innerHeight, { top, height } = box.getBoundingClientRect();
+    const ini = vh * .88, fim = Math.max(vh * .12, vh * .62 - height / 2);
+    const p = lim((ini - top) / (ini - fim)), l = lim(p / .68);
+    box.style.setProperty('--l', l.toFixed(4));
+    box.style.setProperty('--v', lim((p - .7) / .3).toFixed(4));
+    tp.forEach((x, k) => x.classList.toggle('on', p > 0 && l * 3 >= k - .02));
   };
-  addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
-  addEventListener('resize', () => { if (live && !tick) tick = requestAnimationFrame(ler); });
-  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!tick) tick = requestAnimationFrame(ler); }, { rootMargin: '20% 0px' }).observe(ol);
+  const pede = () => { if (live && !tick) tick = requestAnimationFrame(ler); };
+  addEventListener('scroll', pede, { passive: true });
+  addEventListener('resize', pede);
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!tick) tick = requestAnimationFrame(ler); }, { rootMargin: '20% 0px' }).observe(box);
 })();
 
 /* Consultório: o recorte começa na porta da foto e cresce até a tela inteira, empurrando as palavras */

@@ -147,7 +147,7 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
   let timer = 0;
   cards.forEach((c) => {
     c.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(timer); timer = setTimeout(() => on(c), 250); });
-    c.addEventListener('click', () => { if (c.classList.contains('is-on')) return; on(c); if (matchMedia('(max-width: 900px)').matches) setTimeout(() => c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 620); }); /* toque no celular abre o card */
+    c.addEventListener('click', () => { if (c.classList.contains('is-on')) return; on(c); if (matchMedia('(max-width: 1100px)').matches) setTimeout(() => c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 620); }); /* toque no celular abre o card */
     c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on(c); } });
     c.addEventListener('pointerleave', () => clearTimeout(timer));
     c.addEventListener('focus', () => on(c));

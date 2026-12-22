@@ -133,3 +133,13 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Recortes por foto: rosto com os olhos inteiros (50% 16%) e pinta fora da área escura (50% 78%).
 - As palavras somem antes de chegar à legenda. Desktop sem mudança.
 - Cache v=20261222u.
+
+## 2026-12-22 · Consulta refeita: quatro etapas numa linha
+- As palavras gigantes com efeito próprio saíram: o cliente achou a seção sem sentido. Agora Escuta, Exame, Plano e Retorno cabem numa tela, ligadas por uma linha; do Retorno sai um arco que volta ao Exame.
+- motion.js calcula --l (linha) e --v (arco) pela rolagem e liga .on em cada etapa. Sem JS ou com reduced motion, tudo aparece desenhado. Até 900px a linha é vertical, com o arco à esquerda.
+
+## 2026-12-22 · Oitava seção: "Quando vale marcar uma consulta?" (correções)
+- As fotos estavam trocadas (acne mostrava sardas). Agora: sinal-pinta.webp e sinal-acne.webp (closes de docs/orig/pinta.jpg e acne.jpg) e sinal-mancha.webp (docs/orig/olho.jpg).
+- Cartões mais baixos e títulos maiores, para diminuir o vazio nos fechados. Empilham a partir de 1100px (antes 900px): entre as duas larguras o texto não cabia no cartão fechado.
+- Respiro entre foto e número no empilhado. Link "Agendar minha consulta" no fim.
+- Cache v=20261222v.
