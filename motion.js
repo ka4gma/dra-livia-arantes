@@ -43,10 +43,10 @@
   stagger('.gal-grid figure', 110);
   stagger('.ab-stage', 0);
   stagger('.abcde-result', 0);
-  stagger('.proc-head p, .treat-head p, .abcde-intro p, .faq-head p', 0);
+  stagger('.proc-head p, .qx-head p, .abcde-intro p, .faq-head p', 0);
   stagger('.tp', 90);
   stagger('.mg-nome, .mg-fecho', 0);
-  stagger('.treat-list li', 80);
+  stagger('.qx-fim', 0);
   stagger('.about-body > *', 60);
   stagger('.rv', 120);
   stagger('.qz', 70);
@@ -199,4 +199,26 @@
   const ler = () => { tick = 0; const k = Math.min(1, Math.max(0, (innerHeight * .92 - ul.getBoundingClientRect().top) / (innerHeight * .8))); ul.style.setProperty('--o', (k * k * (3 - 2 * k)).toFixed(3)); };
   addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
   new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!tick) tick = requestAnimationFrame(ler); }, { rootMargin: '10% 0px' }).observe(ul);
+})();
+
+/* Queixas: acende o grupo que passa pela altura de leitura; mouse ou toque numa palavra escolhe outro */
+(() => {
+  const ul = document.querySelector('.qx');
+  if (!ul || !document.documentElement.classList.contains('m')) return;
+  const li = [...ul.children], w = li.map((x) => x.querySelector('.qx-w'));
+  const on = (k) => li.forEach((x, i) => x.classList.toggle('on', i === k));
+  let tick = 0, live = false, mx = -1, my = -1;
+  const ler = () => {
+    tick = 0;
+    const y = innerHeight * (innerWidth > 900 ? .5 : .72);
+    const topo = w.map((p) => p.getBoundingClientRect().top);
+    let k = 0;
+    topo.forEach((t, i) => { if (i && t < y) k = i; });
+    on(k);
+  };
+  addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live && !tick) tick = requestAnimationFrame(ler); }).observe(ul);
+  const pick = (e) => { const p = e.target.closest('.qx-w span')?.parentNode; if (p) on(w.indexOf(p)); };
+  ul.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || (e.clientX === mx && e.clientY === my)) return; mx = e.clientX; my = e.clientY; pick(e); });
+  ul.addEventListener('click', pick);
 })();

@@ -92,3 +92,12 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Cicatriz ficou de fora: as fotos gratuitas achadas eram de sutura recente (gráfica demais) ou sem identificação clara.
 - Fotos ilustrativas, Unsplash License (grátis, sem Unsplash+): WALL KURT https://unsplash.com/photos/uoaxBxkGNBQ · Olga Thelavart https://unsplash.com/photos/k4ManxEQAnE · CHIBUIKE OKEKE https://unsplash.com/photos/pi5UJ0bPK1o · Vitaly Gariev https://unsplash.com/photos/Huieg9e6QoE e https://unsplash.com/photos/1nuwz0dIn9Y · Trương Tuyết Ly https://unsplash.com/photos/P1AGAowPnXc
 - Cache v=20261222p.
+
+## 2026-12-21 · Quarta seção: "O que a sua pele está dizendo?"
+- A lista de quatro serviços com miniaturas saiu. Agora: parágrafo gigante com as queixas e os procedimentos, em quatro grupos; o grupo na altura de leitura acende e a ficha (foto, frente, uma linha) troca ao lado, presa na tela.
+- Rolagem nativa. Movimento do mouse ou toque numa palavra acende o grupo dela; a próxima rolagem devolve o controle à posição.
+- Até 900px a ficha fica presa em cima, na largura toda, e as palavras passam por baixo. As linhas do grid das palavras são explícitas (senão o grid joga o texto para linhas extras e abre um vazio).
+- Sem JS ou com reduced motion: cada grupo com a sua ficha, tudo aceso.
+- Fecho "Não achou a sua queixa? Conte na consulta." com link para #contato.
+- Fresta clara entre seções escuras: margin-top -1px em .mural e .queixas, 3px de fundo sob as fotos do mural.
+- Cache v=20261222q.

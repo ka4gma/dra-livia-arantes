@@ -12,9 +12,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23111a2e%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22serif%22 font-size=%2217%22 fill=%22%23a9bbff%22 text-anchor=%22middle%22%3ELA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261222p">
+<link rel="stylesheet" href="styles.css?v=20261222q">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m");if(!sessionStorage.getItem("pl"))document.documentElement.classList.add("pl")}</script>
-<link rel="stylesheet" href="motion.css?v=20261222p">
+<link rel="stylesheet" href="motion.css?v=20261222q">
 </head>
 <body>
 <div class="preloader" aria-hidden="true">
@@ -121,18 +121,34 @@
     </div>
   </section>
 
-  <section class="treatments light-sec" id="tratamentos" aria-labelledby="trat-t">
-    <div class="treat-head">
-      <h2 id="trat-t">Saúde primeiro. <em>Estética com&nbsp;indicação.</em></h2>
-      <p>Quatro frentes de atendimento, sempre a partir do diagnóstico.</p>
+  <section class="queixas light-sec" id="tratamentos" aria-labelledby="trat-t">
+    <div class="qx-head">
+      <h2 id="trat-t">O que a sua pele <em>está dizendo?</em></h2>
+      <p>Saúde primeiro. Quatro frentes de atendimento, sempre a partir do diagnóstico.</p>
     </div>
-    <ul class="treat-list">
-      <li class="treat"><span class="t-n">01</span><div class="t-body"><h3>Dermatologia clínica</h3><p>Acne, rosácea, melasma, dermatites, psoríase, queda de cabelo e unhas.</p></div><img class="t-img" src="assets/img/trat-clinica.webp" alt="Rosto com acne e vermelhidão nas bochechas" width="800" height="800" loading="lazy" decoding="async"></li>
-      <li class="treat"><span class="t-n">02</span><div class="t-body"><h3>Pintas e cirurgia dermatológica</h3><p>Mapeamento de sinais, biópsia e retirada de lesões com análise do material.</p></div><img class="t-img" src="assets/img/pinta.webp" alt="Pescoço com uma pinta, a mão apoiada no queixo" width="900" height="1350" loading="lazy" decoding="async"></li>
-      <li class="treat"><span class="t-n">03</span><div class="t-body"><h3>Estética com indicação</h3><p>Toxina, bioestimuladores, peelings e microagulhamento, quando fazem sentido para o seu caso.</p></div><img class="t-img" src="assets/img/trat-estetica.webp" alt="Microagulhamento no rosto de uma paciente" width="800" height="666" loading="lazy" decoding="async"></li>
-      <li class="treat"><span class="t-n">04</span><div class="t-body"><h3>Laser e tecnologias</h3><p>Manchas, vasinhos, cicatrizes de acne e textura, com protocolo e intervalo definidos.</p></div><img class="t-img" src="assets/img/trat-laser.webp" alt="Aplicação de laser no braço de uma paciente" width="800" height="1250" loading="lazy" decoding="async"></li>
+    <ul class="qx">
+      <li class="qx-g on">
+        <p class="qx-w"><span>Acne,</span> <span>rosácea,</span> <span>melasma,</span> <span>dermatites,</span> <span>psoríase,</span> <span>queda de cabelo,</span> <span>unhas,</span></p>
+        <div class="qx-f"><img src="assets/img/trat-clinica.webp" alt="Rosto com acne e vermelhidão nas bochechas" width="800" height="800" loading="lazy" decoding="async"><h3>Dermatologia clínica</h3><p>Do exame ao plano de tratamento.</p></div>
+      </li>
+      <li class="qx-g">
+        <p class="qx-w"><span>pintas,</span> <span>sinais,</span> <span>biópsia,</span> <span>retirada de lesões,</span></p>
+        <div class="qx-f"><img src="assets/img/pinta.webp" alt="Pescoço com uma pinta, a mão apoiada no queixo" width="900" height="1350" loading="lazy" decoding="async"><h3>Pintas e cirurgia dermatológica</h3><p>Mapeamento, biópsia e retirada, com análise do material.</p></div>
+      </li>
+      <li class="qx-g">
+        <p class="qx-w"><span>toxina,</span> <span>peelings,</span> <span>bioestimuladores,</span> <span>microagulhamento,</span></p>
+        <div class="qx-f"><img src="assets/img/trat-estetica.webp" alt="Microagulhamento no rosto de uma paciente" width="800" height="666" loading="lazy" decoding="async"><h3>Estética com indicação</h3><p>Só quando faz sentido para o seu caso.</p></div>
+      </li>
+      <li class="qx-g">
+        <p class="qx-w"><span>manchas,</span> <span>vasinhos,</span> <span>textura,</span> <span>cicatrizes de acne.</span></p>
+        <div class="qx-f"><img src="assets/img/trat-laser.webp" alt="Aplicação de laser no braço de uma paciente" width="800" height="1250" loading="lazy" decoding="async"><h3>Laser e tecnologias</h3><p>Com protocolo e intervalo definidos.</p></div>
+      </li>
     </ul>
-    <p class="fine treat-note">Fotos ilustrativas de banco de imagens.</p>
+    <div class="qx-fim">
+      <p>Não achou a sua queixa? <em>Conte na&nbsp;consulta.</em></p>
+      <a class="link" href="#contato">Agendar minha consulta</a>
+    </div>
+    <p class="fine">Fotos ilustrativas de banco de imagens.</p>
   </section>
 
   <section class="process" id="consulta" aria-labelledby="proc-t">
@@ -354,8 +370,8 @@
   <p class="f-note">Projeto conceitual: nome, registro, endereço, telefone, valores, avaliações e depoimentos são fictícios. Fotos do Unsplash. Conteúdo informativo, não substitui consulta médica.</p>
 </footer>
 
-<script src="script.js?v=20261222p" defer></script>
-<script src="motion.js?v=20261222p" defer></script>
-<script src="pausa.js?v=20261222p" defer></script>
+<script src="script.js?v=20261222q" defer></script>
+<script src="motion.js?v=20261222q" defer></script>
+<script src="pausa.js?v=20261222q" defer></script>
 </body>
 </html>
