@@ -76,3 +76,11 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Removidos: poeira em canvas, brilho do itálico, lente cobalto sob o cursor no ARANTES, notas 01/02.
 - Novo: ponto de exame (.exame) na bochecha; hover, foco ou toque abre pele-exame.webp ao lado. Recorte de opcao-a.jpg (968,672,1208,864), tom igualado à foto da hero. Zoom mais fechado foi testado e descartado: a foto não tem resolução.
 - Rótulo dos botões com line-height 1.4 (o "g" era cortado). Cache v=20261222n.
+
+## 2026-12-21 · Segunda seção: mergulho na pele
+- Faixas onduladas (pareciam mar) trocadas por três camadas, cada uma mais alta que a tela, com nome gigante preso: Epiderme, Derme, Hipoderme. Rolagem nativa, sem trecho parado. Fecho "Só então, o tratamento." com link para #tratamentos.
+- pausa.js refeito: três canvas desenhados uma única vez (células em favo, colágeno, gordura), SVG com pelo, glândula e vaso, medidor em mm. Nada é redesenhado na rolagem.
+- Começa a desenhar na primeira rolagem. Com reduced motion, só o sangue no vaso deixa de correr.
+- Legendas do desenho só a partir de 1100px. O medidor some quando um texto passa por baixo dele.
+- Ordem das camadas fica no canvas/SVG/texto (z-index), nunca em .mg-cam: senão o vaso cobre o texto.
+- Header com fundo 97% (acinzentava sobre o azul-marinho). Cache v=20261222o.

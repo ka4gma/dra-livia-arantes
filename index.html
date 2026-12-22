@@ -12,9 +12,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23111a2e%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22serif%22 font-size=%2217%22 fill=%22%23a9bbff%22 text-anchor=%22middle%22%3ELA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261222n">
+<link rel="stylesheet" href="styles.css?v=20261222o">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m");if(!sessionStorage.getItem("pl"))document.documentElement.classList.add("pl")}</script>
-<link rel="stylesheet" href="motion.css?v=20261222n">
+<link rel="stylesheet" href="motion.css?v=20261222o">
 </head>
 <body>
 <div class="preloader" aria-hidden="true">
@@ -67,13 +67,43 @@
     </div>
   </section>
 
-  <section class="pausa" aria-label="Antes de tratar, entender.">
-    <div class="pausa-sticky">
-      <canvas class="pausa-cv" aria-hidden="true"></canvas>
+  <section class="pausa" aria-labelledby="pausa-t">
+    <div class="mg-abre">
       <p class="pausa-k">Um corte da pele</p>
-      <p class="pausa-txt"><span class="pw">Antes</span> <span class="pw">de</span> <span class="pw">tratar,</span> <em><span class="pw">entender.</span></em></p>
-      <p class="pausa-hint">Role para ver a pele, camada por camada.</p>
+      <h2 class="pausa-txt" id="pausa-t">Antes de tratar, <em>entender.</em></h2>
+      <p class="pausa-hint">Role para descer, camada por camada.</p>
     </div>
+    <div class="mg-cam mg-epi">
+      <canvas aria-hidden="true"></canvas>
+      <div class="mg-txt">
+        <h3 class="mg-nome"><span>Epiderme</span></h3>
+        <p class="mg-mm">até 0,1 mm</p>
+        <p class="mg-que">A superfície que vemos. É onde a mancha aparece e onde a pinta costuma começar.</p>
+      </div>
+    </div>
+    <div class="mg-cam mg-der">
+      <canvas aria-hidden="true"></canvas>
+      <div class="mg-txt">
+        <h3 class="mg-nome"><span>Derme</span></h3>
+        <p class="mg-mm">até 4 mm</p>
+        <p class="mg-que">Colágeno, vasos e a raiz dos pelos. É onde a acne inflama e onde a cicatriz se forma.</p>
+      </div>
+    </div>
+    <div class="mg-cam mg-hip">
+      <canvas aria-hidden="true"></canvas>
+      <div class="mg-txt">
+        <h3 class="mg-nome"><span>Hipoderme</span></h3>
+        <p class="mg-mm">abaixo de 4 mm</p>
+        <p class="mg-que">A gordura que amortece e protege. Nódulos que se sentem com o dedo podem estar aqui.</p>
+      </div>
+    </div>
+    <div class="mg-fim">
+      <p class="mg-fecho">Só então, <em>o tratamento.</em></p>
+      <a class="link" href="#tratamentos">Ver os tratamentos</a>
+      <p class="mg-nota">Profundidades aproximadas: variam conforme a região do corpo.</p>
+    </div>
+    <svg class="mg-svg" aria-hidden="true"></svg>
+    <div class="mg-trilho" aria-hidden="true"><div class="mg-prof"><b>0,00</b><span>mm</span><i></i></div></div>
   </section>
 
   <section class="statement" aria-label="Um cuidado pensado para cada pele">
@@ -315,8 +345,8 @@
   <p class="f-note">Projeto conceitual: nome, registro, endereço, telefone, valores, avaliações e depoimentos são fictícios. Fotos do Unsplash. Conteúdo informativo, não substitui consulta médica.</p>
 </footer>
 
-<script src="script.js?v=20261222n" defer></script>
-<script src="motion.js?v=20261222n" defer></script>
-<script src="pausa.js?v=20261222n" defer></script>
+<script src="script.js?v=20261222o" defer></script>
+<script src="motion.js?v=20261222o" defer></script>
+<script src="pausa.js?v=20261222o" defer></script>
 </body>
 </html>

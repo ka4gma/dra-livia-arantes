@@ -45,6 +45,7 @@
   stagger('.abcde-result', 0);
   stagger('.proc-head p, .treat-head p, .abcde-intro p, .faq-head p', 0);
   stagger('.tp', 90);
+  stagger('.mg-nome, .mg-fecho', 0);
   stagger('.treat-list li', 80);
   stagger('.about-body > *', 60);
   stagger('.rv', 120);
