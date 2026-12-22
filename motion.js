@@ -222,26 +222,47 @@
   ul.addEventListener('click', pick);
 })();
 
-/* Consulta: a rolagem desenha a linha das etapas (--l) e depois a volta do Retorno ao Exame (--v) */
+/* Consulta: a linha das etapas (--l) e a volta do Retorno ao Exame (--v).
+   Desktop: a tela fica presa e a linha anda de etapa em etapa, com pausa em cada uma.
+   Até 900px: a ponta da linha acompanha a altura de leitura. Tela larga e baixa: tudo desenhado. */
 (() => {
-  const box = document.querySelector('.tempos');
+  const box = document.querySelector('.tempos'), sec = box?.closest('.process');
   if (!box || !document.documentElement.classList.contains('m')) return;
-  const tp = [...box.querySelectorAll('.tp')];
-  let tick = 0, live = false;
+  const tp = [...box.querySelectorAll('.tp')], fio = box.querySelector('.tp-linha');
+  const presa = matchMedia('(min-width: 901px) and (min-height: 620px)'), pe = matchMedia('(max-width: 900px)');
   const lim = (n) => Math.min(1, Math.max(0, n));
-  const ler = () => {
-    tick = 0;
-    const vh = innerHeight, { top, height } = box.getBoundingClientRect();
-    const ini = vh * .88, fim = Math.max(vh * .12, vh * .62 - height / 2);
-    const p = lim((ini - top) / (ini - fim)), l = lim(p / .68);
-    box.style.setProperty('--l', l.toFixed(4));
-    box.style.setProperty('--v', lim((p - .7) / .3).toFixed(4));
-    tp.forEach((x, k) => x.classList.toggle('on', p > 0 && l * 3 >= k - .02));
+  let raf = 0, live = false, l = 0, v = 0, antes = 0;
+  const alvo = () => {
+    const vh = innerHeight;
+    if (presa.matches) {
+      const p = lim(-sec.getBoundingClientRect().top / (sec.offsetHeight - vh));
+      let a = 0;
+      for (let k = 0; k < 3; k++) a += lim((p - .06 - k * .22) / .15) / 3;
+      return [a, lim((p - .73) / .13)];
+    }
+    if (pe.matches) {
+      const f = fio.getBoundingClientRect(), y = vh * .72;
+      return [lim((y - f.top) / f.height), lim((y - f.bottom - 20) / (vh * .1))];
+    }
+    return [1, 1];
   };
-  const pede = () => { if (live && !tick) tick = requestAnimationFrame(ler); };
+  const passo = (t) => {
+    raf = 0;
+    const [al, bruto] = alvo(), av = l > .985 || bruto < v ? bruto : v, k = 1 - Math.exp(-Math.min(50, antes ? t - antes : 16) / 160);
+    antes = t;
+    l += (al - l) * k; v += (av - v) * k;
+    if (Math.abs(al - l) < .001) l = al;
+    if (Math.abs(av - v) < .001) v = av;
+    box.style.setProperty('--l', l.toFixed(4));
+    box.style.setProperty('--v', v.toFixed(4));
+    const ini = presa.matches ? sec.getBoundingClientRect().top < innerHeight * .25 : box.getBoundingClientRect().top < innerHeight * .72;
+    tp.forEach((x, n) => x.classList.toggle('on', n ? l * 3 >= n - .03 : ini || l > 0));
+    if (live && (l !== al || v !== bruto)) raf = requestAnimationFrame(passo);
+  };
+  const pede = () => { if (live && !raf) { antes = 0; raf = requestAnimationFrame(passo); } };
   addEventListener('scroll', pede, { passive: true });
   addEventListener('resize', pede);
-  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!tick) tick = requestAnimationFrame(ler); }, { rootMargin: '20% 0px' }).observe(box);
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; pede(); }, { rootMargin: '10% 0px' }).observe(sec);
 })();
 
 /* Consultório: o recorte começa na porta da foto e cresce até a tela inteira, empurrando as palavras */

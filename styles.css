@@ -581,7 +581,7 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 
 /* Consulta: quatro etapas numa linha só; do Retorno a linha volta ao Exame (--l e --v vêm de motion.js) */
 .process { padding: var(--s6) var(--gutter); max-width: none; content-visibility: visible !important; }
-.proc-head { max-width: none; grid-template-columns: 1fr 1fr; }
+.proc-head { max-width: none; margin: 0; grid-template-columns: 1fr 1fr; }
 .proc-head h2 { grid-column: 1 / -1; max-width: none; }
 .proc-head h2 em { display: block; }
 .proc-head p { grid-column: 1; }
@@ -600,6 +600,16 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .tp-volta::after { content: ""; position: absolute; left: 0; bottom: 0; box-sizing: border-box; width: .75rem; height: .75rem; border: solid var(--accent); border-width: 0 2px 2px 0; translate: -50% 0; rotate: 45deg; opacity: clamp(0, var(--v, 1) * 20 - 19, 1); }
 .m .tp:not(.on)::before { background: var(--bg); border-color: #8d99b5; }
 .m .tp:not(.on) h3 { color: #6b7690; }
+.m .tp p { transition: opacity .6s .1s, translate .7s .1s var(--ease); }
+.m .tp:not(.on) p { opacity: 0; translate: 0 14px; }
+/* Tela presa: a linha só anda com as quatro etapas à vista */
+@media (min-width: 901px) and (min-height: 620px) {
+  .m .process { height: 320svh; padding-block: 0; }
+  .m .proc-palco { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 4.25rem; box-sizing: border-box; }
+  .m .process h2 { font-size: min(5.25rem, 5.8vw, 10.5svh); }
+  .m .proc-head { row-gap: clamp(1rem, 3.5svh, 2.5rem); }
+  .m .tempos { grid-template-rows: clamp(4rem, 13svh, 10rem) auto; margin-top: clamp(1rem, 4svh, 2.5rem); }
+}
 @media (max-width: 900px) {
   .proc-head { grid-template-columns: 1fr; }
   .tempos { grid-template: repeat(4, auto) / 2.75rem 1fr; }

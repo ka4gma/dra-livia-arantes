@@ -143,3 +143,10 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Cartões mais baixos e títulos maiores, para diminuir o vazio nos fechados. Empilham a partir de 1100px (antes 900px): entre as duas larguras o texto não cabia no cartão fechado.
 - Respiro entre foto e número no empilhado. Link "Agendar minha consulta" no fim.
 - Cache v=20261222v.
+
+## 2026-12-22 · Consulta: ritmo da linha
+- Queixa do cliente: o desenho terminava antes de a pessoa chegar às etapas. Agora, em telas a partir de 901 x 620, a seção tem 320svh e a tela fica presa (.proc-palco); a linha anda de etapa em etapa, com pausa em cada uma, e o texto surge quando ela chega.
+- Até 900px não prende: a ponta da linha acompanha a altura de leitura (72% da tela). Tela larga e com menos de 620px de altura: tudo desenhado.
+- O arco do Retorno só começa depois que a linha termina. O movimento é suavizado, então uma rolagem brusca não faz a linha saltar.
+- Testar ritmo com Chrome real (puppeteer e roda do mouse): o navegador embutido quase não gera quadros em segundo plano.
+- Cache v=20261222x.
