@@ -40,9 +40,7 @@
   if (narrow) { stagger('.empathy-photo', 0); stagger('.empathy-text > *', 0); } else stagger('.empathy-card', 0);
   stagger('.sign-list', 0);
   stagger('.mu-frase p', 0);
-  stagger('.ab-stage', 0);
-  stagger('.abcde-result', 0);
-  stagger('.proc-head p, .qx-head p, .abcde-intro p, .faq-head p', 0);
+  stagger('.proc-head p, .qx-head p, .faq-head p', 0);
   stagger('.mg-nome, .mg-fecho', 0);
   stagger('.qx-fim', 0);
   stagger('.about-body > *', 60);
@@ -96,7 +94,7 @@
     hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
 
     /* Botão magnético */
-    document.querySelectorAll('.hero .btn, .abcde-result .btn, .contact-card .btn').forEach((b) => {
+    document.querySelectorAll('.hero .btn, .contact-card .btn').forEach((b) => {
       b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--bx', ((e.clientX - r.left) / r.width - .5) * 10 + 'px'); b.style.setProperty('--by', ((e.clientY - r.top) / r.height - .5) * 8 + 'px'); });
       b.addEventListener('pointerleave', () => { b.style.setProperty('--bx', 0); b.style.setProperty('--by', 0); });
     });

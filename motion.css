@@ -165,10 +165,6 @@
 
 /* ---------- Extras deste site ---------- */
 @keyframes m-note { to { opacity: 1; translate: 0 0; } }
-/* Resultado do autoexame pulsa ao mudar */
-.m .abcde-result .res-title { transition: color .3s; }
-.m .abcde-result.bump .res-title { animation: m-bump .5s var(--ease); }
-@keyframes m-bump { from { opacity: 0; translate: 0 8px; } }
 /* Nome gigante do rodapé sobe em linha mascarada */
 .m .f-giant { clip-path: inset(0 0 100% 0); translate: 0 30%; transition: clip-path 1.2s var(--ease), translate 1.2s var(--ease); }
 .m .f-giant.in { clip-path: inset(-10% 0 -10% 0); translate: 0 0; }

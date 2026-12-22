@@ -160,3 +160,10 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - A etiqueta tracejada virou o texto discreto .hero-nota ("foto ilustrativa").
 - Sem JS ou com reduced motion: foto já iluminada, sem silhueta.
 - Cache v=20261222y.
+
+## 2026-12-22 · Autoexame ABCDE retirado
+- Decisão do cliente: a seção saiu inteira (HTML, CSS, JS e o link "Autoexame" do menu). Depois de "Quando vale marcar uma consulta?" vem direto o Sobre. Para recuperar: commit 34a2667.
+- As classes .ab-l, .ab-full e .ab-side continuam: são do título do Sobre.
+- Efeito colateral: saiu a única faixa azul-gelo da metade de baixo. Dos sinais até o contato, o fundo é um tom só.
+- Contato ("Sua pele merece uma consulta inteira."): aprovado pelo cliente, não mexer.
+- Cache v=20261222z.
