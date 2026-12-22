@@ -16,6 +16,11 @@
 @keyframes m-letra { from { translate: 0 105%; } }
 .m .hero-pessoa { animation: m-pessoa 1.2s var(--ease) .55s both; }
 @keyframes m-pessoa { from { translate: var(--tx) 45%; } }
+/* Silhueta cobalto: a luz atravessa da esquerda para a direita e revela a foto */
+.m .lz-sil { display: block; background: linear-gradient(90deg, transparent 34%, rgb(214 224 255 / .85) 44%, var(--cobalto-600) 56%) 0 0 / 300% 100% no-repeat; animation: m-luz 1.7s cubic-bezier(.6,0,.3,1) 1.25s both; }
+@keyframes m-luz { from { background-position: 100% 0; } to { background-position: 0 0; visibility: hidden; } }
+.m .exame { animation: m-surge .7s var(--ease) 2.7s both; }
+@keyframes m-surge { from { opacity: 0; } }
 .m .ex-alvo { animation: m-alvo 2.6s ease-in-out 2.2s infinite; }
 @keyframes m-alvo { 50% { scale: 1.18; } }
 .m .exame[aria-expanded="true"] .ex-alvo { animation: none; }

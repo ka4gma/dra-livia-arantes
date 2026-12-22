@@ -150,3 +150,13 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - O arco do Retorno só começa depois que a linha termina. O movimento é suavizado, então uma rolagem brusca não faz a linha saltar.
 - Testar ritmo com Chrome real (puppeteer e roda do mouse): o navegador embutido quase não gera quadros em segundo plano.
 - Cache v=20261222x.
+
+
+## 2026-12-22 · Hero: a luz é da doutora
+- Pedido do cliente: faltava impacto na doutora. Ela entra como silhueta cobalto e uma luz lateral, da esquerda para a direita, revela a foto (.lz-sil, animação m-luz em motion.css). A anotação "a pele lida de perto" só aparece depois.
+- Depois da entrada: luz azul-gelo no cabelo e nos ombros (.lz-e e .lz-d) e sombra azulada no jaleco. Com mouse, --px clareia o lado do cursor e escurece o oposto. No celular a luz fica fixa. O rosto mantém a cor natural.
+- Imagens: hero-medica-3.webp, hero-medica-m-3.webp, hero-luz-e.webp e hero-luz-d.webp, geradas por docs/hero-luz.py.
+- A sombra de .lz::after fica em .15 de opacidade: com .34 o jaleco parecia cinza.
+- A etiqueta tracejada virou o texto discreto .hero-nota ("foto ilustrativa").
+- Sem JS ou com reduced motion: foto já iluminada, sem silhueta.
+- Cache v=20261222y.

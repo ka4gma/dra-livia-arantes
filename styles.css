@@ -481,7 +481,18 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 .hero-scene { grid-area: scene; position: relative; align-self: end; margin-top: -2.5vw; display: grid; justify-items: center; }
 .hero-pessoa { position: relative; margin: 0 0 -1px; width: min(100%, 50rem); --tx: -6%; translate: var(--tx) 0; }
 .hero-pessoa img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
-.hero-pessoa .photo-tag { left: auto; right: 0; bottom: auto; top: 74%; z-index: 4; }
+.hero-nota { position: absolute; z-index: 4; left: 90%; bottom: 1rem; width: min-content; font-size: .75rem; line-height: 1.25; color: var(--muted); }
+.hide-tags .hero-nota { display: none; }
+/* Luz do exame: cada grupo é um lado aceso (brilho em cima, sombra no lado oposto); --px vem do cursor */
+.lz, .lz::after, .lz-sil { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.lz { background: 0 0 / 100% 100% no-repeat; transition: opacity .5s; }
+.lz-e { background-image: url(assets/img/hero-luz-e.webp); opacity: clamp(0, .85 - var(--px, 0) * 1.5, 1); }
+.lz-d { background-image: url(assets/img/hero-luz-d.webp); opacity: clamp(0, .35 + var(--px, 0) * 1.5, 1); }
+.lz::after, .lz-sil { --foto: url(assets/img/hero-medica-3.webp); -webkit-mask: var(--foto) 0 0 / 100% 100% no-repeat; mask: var(--foto) 0 0 / 100% 100% no-repeat; }
+.lz::after { content: ""; background: linear-gradient(var(--to, 270deg), rgb(38 60 140 / .15) 12%, transparent 58%); clip-path: inset(45% 0 0); }
+.lz-d::after { --to: 90deg; }
+.lz-sil { display: none; }
+@media (max-width: 700px) { .lz::after, .lz-sil { --foto: url(assets/img/hero-medica-m-3.webp); } }
 .sh { position: absolute; z-index: 0; pointer-events: none; }
 /* Ponto de exame: alvo na bochecha; abre o detalhe ampliado ao lado (hover, foco ou toque) */
 .exame { position: absolute; z-index: 3; left: 60.3%; top: 27.5%; width: 44%; height: 12%; margin: 0; padding: 0; background: none; border: 0; text-align: left; color: var(--text); cursor: pointer; }
@@ -502,7 +513,6 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
   .hero h1 { font-size: clamp(2.4rem, 12.4vw, 5rem); }
   .ex-leg { font-size: clamp(.9375rem, 2.2vw, 1.1875rem); }
   .hero-pessoa { width: min(86%, 34rem); --tx: -6%; }
-  .hero-pessoa .photo-tag { top: auto; bottom: .75rem; }
   .ex-alvo { width: 1.6rem; height: 1.6rem; }
   .hero-copy { padding: var(--s2) 0 var(--s5); }
 }
