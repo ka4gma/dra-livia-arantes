@@ -119,3 +119,10 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Sem JS ou com reduced motion: frase, foto inteira e texto, em sequência.
 - Foto: recepcao.webp, Unsplash id 1648775507324, original em docs/orig/galeria. As fotos gal-*.webp não são mais usadas.
 - Cache v=20261222s.
+
+## 2026-12-22 · Sétima seção: "A pele avisa antes" (só correções)
+- A proposta de "avisa" crescendo sobre as pintas foi recusada pelo cliente. Mantidos o layout foto + texto e os textos.
+- O cartão arredondado com sombra virou faixa de borda a borda. Foto com pouco mais da metade da largura, recortada de novo sem o queixo (ombro.webp e ombro-m.webp, de docs/orig/ombro-sardas.jpg).
+- Título: o trecho em itálico começa sempre em linha própria; corpo maior até 900px.
+- Etiqueta tracejada trocada por "Foto ilustrativa." no fim do texto. pele-ombro.webp não é mais usada.
+- Cache v=20261222t.

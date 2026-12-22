@@ -63,7 +63,7 @@ em { font-style: italic; color: var(--accent); }
 .preview-bar { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: center; justify-content: center; padding: .5rem var(--gutter); background: var(--surface-2); color: var(--muted); font-size: .8125rem; text-align: center; }
 .preview-toggle { font: 600 .75rem/1 var(--sans); color: var(--text); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0 .8rem; min-height: 2.75rem; cursor: pointer; }
 .tag { display: inline-block; vertical-align: .15em; margin-left: .35em; padding: .3em .5em; font: 600 .6875rem/1 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); border: 1px dashed currentColor; border-radius: 4px; white-space: nowrap; }
-.light-sec .tag, .empathy-card .tag { color: var(--light-accent); }
+.light-sec .tag { color: var(--light-accent); }
 .photo-tag { position: absolute; left: .75rem; bottom: .75rem; margin: 0; background: rgb(255 255 255 / .9); color: var(--cobalto-600) !important; border-color: currentColor; }
 .hide-tags .tag { display: none; }
 
@@ -135,12 +135,14 @@ section h2 em, .hero h1 em { letter-spacing: -.01em; }
 }
 
 /* Empatia */
-.empathy { padding: var(--s5) var(--gutter) var(--s6); }
-.empathy-card { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: .8fr 1.2fr; background: var(--light-bg); color: var(--light-text); border-radius: var(--r-card); overflow: hidden; box-shadow: 0 30px 60px -30px rgb(17 26 46 / .4); }
-.empathy-photo { position: relative; margin: 0; min-height: 26rem; }
+.empathy { padding: var(--s5) 0 var(--s6); max-width: none; }
+.empathy-card { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--light-bg); color: var(--light-text); }
+.empathy h2 em { display: block; }
+.empathy-photo { position: relative; margin: 0; min-height: min(46rem, 80vh); }
 .empathy-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .empathy-text { display: grid; gap: var(--s3); align-content: center; padding: var(--s5) clamp(1.5rem, 5vw, 5rem); }
 .empathy-text p { color: var(--light-muted); max-width: 36rem; }
+.empathy-text .empathy-nota { font-size: .8125rem; }
 
 /* Sinais */
 .signs { padding: 0 var(--gutter) var(--s6); max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; }
@@ -390,8 +392,8 @@ section h2 em, .hero h1 em { letter-spacing: -.01em; }
   .hero { grid-template-columns: 1fr; grid-template-areas: "mark" "pessoa" "copy" "creds"; }
   .empathy-card { grid-template-columns: 1fr; }
   .empathy-photo { min-height: 0; aspect-ratio: 4 / 3; }
-  .empathy-photo img { object-position: center 30%; }
-  .empathy-text { padding: var(--s4) var(--s3); }
+  .empathy h2 { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+  .empathy-text { padding: var(--s4) var(--gutter) var(--s5); }
   .sign-list { flex-direction: column; height: auto; }
   .sign-list li, .sign-list li.is-on { flex: none; flex-direction: column-reverse; gap: var(--s2); }
   .sg-txt { flex-basis: auto; gap: var(--s3); }
