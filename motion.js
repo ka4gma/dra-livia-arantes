@@ -40,11 +40,12 @@
   if (narrow) { stagger('.empathy-photo', 0); stagger('.empathy-text > *', 0); } else stagger('.empathy-card', 0);
   stagger('.sign-list', 0);
   stagger('.mu-frase p', 0);
-  stagger('.proc-head p, .qx-head p, .faq-head p', 0);
+  stagger('.proc-head p, .fl-head p, .faq-head p', 0);
   stagger('.mg-nome, .mg-fecho', 0);
-  stagger('.qx-fim', 0);
+  stagger('.fl-fim, .fl-fala, .fl-resp', 0);
+  document.querySelectorAll('.fl-foto').forEach((f) => { f.dataset.r = ''; f.style.opacity = 1; f.style.translate = 'none'; });
   stagger('.about-body > *', 60);
-  stagger('.rv', 120);
+  stagger('.review', 100);
   stagger('.qz', 70);
   stagger(".c-card, .contact-card", 110);
   document.querySelectorAll('.timeline li').forEach((li, k) => li.style.setProperty('--d', 200 + k * 120));
@@ -187,7 +188,7 @@
   f.querySelectorAll('input, select').forEach((el) => el.addEventListener('focus', () => setTimeout(() => el.closest('label').scrollIntoView({ block: 'center', behavior: 'smooth' }), 300)));
 })();
 
-/* Mural: as faixas começam como linhas e se abrem enquanto a seção sobe */
+/* Mural: as faixas sobem em alturas diferentes e assentam com os olhos na mesma linha */
 (() => {
   const ul = document.querySelector('.mu-faixas');
   if (!ul || !document.documentElement.classList.contains('m')) return;
@@ -195,29 +196,6 @@
   const ler = () => { tick = 0; const k = Math.min(1, Math.max(0, (innerHeight * .92 - ul.getBoundingClientRect().top) / (innerHeight * .8))); ul.style.setProperty('--o', (k * k * (3 - 2 * k)).toFixed(3)); };
   addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
   new IntersectionObserver(([e]) => { live = e.isIntersecting; if (!tick) tick = requestAnimationFrame(ler); }, { rootMargin: '10% 0px' }).observe(ul);
-})();
-
-/* Queixas: acende o grupo que passa pela altura de leitura; mouse ou toque numa palavra escolhe outro */
-(() => {
-  const ul = document.querySelector('.qx');
-  if (!ul || !document.documentElement.classList.contains('m')) return;
-  const li = [...ul.children], w = li.map((x) => x.querySelector('.qx-w'));
-  const on = (k) => li.forEach((x, i) => x.classList.toggle('on', i === k));
-  let tick = 0, live = false, mx = -1, my = -1;
-  const ler = () => {
-    tick = 0;
-    const y = innerHeight * (innerWidth > 900 ? .5 : .72);
-    const topo = w.map((p) => p.getBoundingClientRect().top);
-    let k = 0;
-    topo.forEach((t, i) => { if (i && t < y) k = i; });
-    on(k);
-    ul.style.setProperty('--ft', Math.round(Math.max(0, Math.min(110, ul.getBoundingClientRect().top - 72))) + 'px');
-  };
-  addEventListener('scroll', () => { if (live && !tick) tick = requestAnimationFrame(ler); }, { passive: true });
-  new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live && !tick) tick = requestAnimationFrame(ler); }).observe(ul);
-  const pick = (e) => { const p = e.target.closest('.qx-w span')?.parentNode; if (p) on(w.indexOf(p)); };
-  ul.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || (e.clientX === mx && e.clientY === my)) return; mx = e.clientX; my = e.clientY; pick(e); });
-  ul.addEventListener('click', pick);
 })();
 
 /* Consulta: a linha das etapas (--l) e a volta do Retorno ao Exame (--v).

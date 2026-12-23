@@ -194,3 +194,11 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Resposta abre com altura animada (450 ms); com reduced motion, direto.
 - Saiu "pele desidratada pode até produzir mais oleosidade": afirmação médica sem fonte.
 - Cache v=20261223d.
+
+## 2026-12-23 · Hero, mural e tratamentos refeitos; Sobre e Depoimentos voltam atrás
+- Hero: cenário cobalto de ponta a ponta, nome em azul-gelo, médica maior e cortada pela base (height 130% da linha). A cabeça começa abaixo do nome, sem sobrepor letra. Saiu o ponto de exame. Cabeçalho transparente e branco (.topo) enquanto a hero está na tela.
+- Mural: faixas sem vão, sobem em alturas diferentes (--d) e assentam com os olhos na mesma linha, a 26% da altura (--h, --y e --x por foto).
+- Tratamentos (.falas): a pele fala em primeira pessoa. Quatro painéis de cores diferentes, sticky, um cobre o outro; abaixo de 640px de altura rolam normais. Imagens fala-*.webp geradas de docs/orig.
+- Sobre: a lista de termos médicos foi recusada ("sem sentido"); voltou a versão do commit 303ba5b.
+- Depoimentos: a nota em pontos foi recusada; voltou a primeira versão (commit f5d107b: nota e três cartões), com a contagem corrigida para 4,9 e a frase do Gustavo sem promessa de resultado.
+- Cache v=20261223e.

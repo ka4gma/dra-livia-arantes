@@ -12,9 +12,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23111a2e%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22serif%22 font-size=%2217%22 fill=%22%23a9bbff%22 text-anchor=%22middle%22%3ELA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223d">
+<link rel="stylesheet" href="styles.css?v=20261223e">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m");if(!sessionStorage.getItem("pl"))document.documentElement.classList.add("pl")}</script>
-<link rel="stylesheet" href="motion.css?v=20261223d">
+<link rel="stylesheet" href="motion.css?v=20261223e">
 </head>
 <body>
 <div class="preloader" aria-hidden="true">
@@ -48,6 +48,7 @@
   </nav>
   <a class="btn btn-small" href="#contato">Agendar<span class="hide-sm"> consulta</span></a>
 </header>
+<script>document.querySelector(".site-header").classList.add("topo")</script>
 
 <main id="conteudo">
 
@@ -57,11 +58,10 @@
       <h1><span class="hl">Cuidar da pele</span> <span class="hl">começa por</span> <em class="hl">saber&nbsp;lê-la.</em></h1>
       <p class="lead">Dermatologista em Curitiba. Consulta sem pressa, dermatoscopia e um plano feito para a sua pele, antes de qualquer procedimento.</p>
       <div class="actions"><a class="btn btn-pill" href="#contato">Agendar minha consulta</a></div>
+      <p class="hero-nota">Foto ilustrativa.</p>
     </div>
     <div class="hero-scene">
-      <figure class="hero-pessoa"><picture><source media="(max-width: 700px)" srcset="assets/img/hero-medica-m-3.webp"><img src="assets/img/hero-medica-3.webp" alt="Médica de jaleco branco sorrindo, com a mão na cintura" width="900" height="818" fetchpriority="high" decoding="async"></picture><span class="lz lz-e" aria-hidden="true"></span><span class="lz lz-d" aria-hidden="true"></span><span class="lz-sil" aria-hidden="true"></span><span class="hero-nota">foto ilustrativa</span>
-        <button type="button" class="exame" aria-expanded="false" aria-controls="exame-pele"><span class="ex-alvo" aria-hidden="true"></span><span class="ex-leg">a pele lida de perto</span></button>
-        <span class="ex-foto" id="exame-pele"><img src="assets/img/pele-exame.webp?v=2" alt="Detalhe ampliado do rosto: olho e bochecha" width="480" height="384" loading="lazy" decoding="async"></span>
+      <figure class="hero-pessoa"><picture><source media="(max-width: 700px)" srcset="assets/img/hero-medica-m-3.webp"><img src="assets/img/hero-medica-3.webp" alt="Médica de jaleco branco sorrindo, com a mão na cintura" width="900" height="818" fetchpriority="high" decoding="async"></picture><span class="lz lz-e" aria-hidden="true"></span><span class="lz lz-d" aria-hidden="true"></span><span class="lz-sil" aria-hidden="true"></span>
       </figure>
     </div>
   </section>
@@ -120,30 +120,42 @@
     </div>
   </section>
 
-  <section class="queixas light-sec" id="tratamentos" aria-labelledby="trat-t">
-    <div class="qx-head">
+  <section class="falas light-sec" id="tratamentos" aria-labelledby="trat-t">
+    <div class="fl-head">
       <h2 id="trat-t">O que a sua pele <em>está dizendo?</em></h2>
       <p>Saúde primeiro. Quatro frentes de atendimento, sempre a partir do diagnóstico.</p>
     </div>
-    <ul class="qx">
-      <li class="qx-g on">
-        <p class="qx-w"><span>Acne,</span> <span>rosácea,</span> <span>melasma,</span> <span>dermatites,</span> <span>psoríase,</span> <span>queda de cabelo,</span> <span>unhas,</span></p>
-        <div class="qx-f"><img src="assets/img/trat-clinica.webp" alt="Rosto com acne e vermelhidão nas bochechas" width="800" height="800" loading="lazy" decoding="async"><h3>Dermatologia clínica</h3><p>Do exame ao plano de tratamento.</p></div>
+    <ol class="fl">
+      <li class="fl-p fl-inflamada">
+        <div class="fl-foto"><img src="assets/img/fala-inflamada.webp" srcset="assets/img/fala-inflamada-m.webp 760w, assets/img/fala-inflamada.webp 1300w" sizes="(max-width: 900px) 100vw, 45vw" alt="Rosto com acne e vermelhidão nas bochechas" width="1300" height="1300" loading="lazy" decoding="async"></div>
+        <div class="fl-txt">
+          <p class="fl-fala">Estou <em>inflamada.</em></p>
+          <div class="fl-resp"><h3>Dermatologia clínica</h3><p>Acne, rosácea, melasma, dermatites, psoríase, queda de cabelo e&nbsp;unhas.</p></div>
+        </div>
       </li>
-      <li class="qx-g">
-        <p class="qx-w"><span>pintas,</span> <span>sinais,</span> <span>biópsia,</span> <span>retirada de lesões,</span></p>
-        <div class="qx-f"><img src="assets/img/pinta.webp" alt="Pescoço com uma pinta, a mão apoiada no queixo" width="900" height="1350" loading="lazy" decoding="async"><h3>Pintas e cirurgia dermatológica</h3><p>Mapeamento, biópsia e retirada, com análise do material.</p></div>
+      <li class="fl-p fl-pinta">
+        <div class="fl-foto"><img src="assets/img/fala-pinta.webp" srcset="assets/img/fala-pinta-m.webp 650w, assets/img/fala-pinta.webp 1111w" sizes="(max-width: 900px) 100vw, 45vw" alt="Pescoço com uma pinta, a mão apoiada no queixo" width="1111" height="1300" loading="lazy" decoding="async"></div>
+        <div class="fl-txt">
+          <p class="fl-fala">Essa pinta <em>mudou.</em></p>
+          <div class="fl-resp"><h3>Pintas e cirurgia dermatológica</h3><p>Mapeamento de pintas e sinais, biópsia e retirada de lesões, com análise do&nbsp;material.</p></div>
+        </div>
       </li>
-      <li class="qx-g">
-        <p class="qx-w"><span>toxina,</span> <span>peelings,</span> <span>bioestimuladores,</span> <span>microagulhamento,</span></p>
-        <div class="qx-f"><img src="assets/img/trat-estetica.webp" alt="Microagulhamento no rosto de uma paciente" width="800" height="666" loading="lazy" decoding="async"><h3>Estética com indicação</h3><p>Só quando faz sentido para o seu caso.</p></div>
+      <li class="fl-p fl-cansada">
+        <div class="fl-foto"><img src="assets/img/fala-cansada.webp" srcset="assets/img/fala-cansada-m.webp 1140w, assets/img/fala-cansada.webp 1950w" sizes="(max-width: 900px) 100vw, 45vw" alt="Microagulhamento no rosto de uma paciente" width="1950" height="1300" loading="lazy" decoding="async"></div>
+        <div class="fl-txt">
+          <p class="fl-fala">Estou <em>cansada.</em></p>
+          <div class="fl-resp"><h3>Estética com indicação</h3><p>Toxina, peelings, bioestimuladores e microagulhamento, só quando faz sentido para o seu&nbsp;caso.</p></div>
+        </div>
       </li>
-      <li class="qx-g">
-        <p class="qx-w"><span>manchas,</span> <span>vasinhos,</span> <span>textura,</span> <span>cicatrizes de acne.</span></p>
-        <div class="qx-f"><img src="assets/img/trat-laser.webp" alt="Aplicação de laser no braço de uma paciente" width="800" height="1250" loading="lazy" decoding="async"><h3>Laser e tecnologias</h3><p>Com protocolo e intervalo definidos.</p></div>
+      <li class="fl-p fl-marcas">
+        <div class="fl-foto"><img src="assets/img/fala-marcas.webp" srcset="assets/img/fala-marcas-m.webp 608w, assets/img/fala-marcas.webp 1040w" sizes="(max-width: 900px) 100vw, 45vw" alt="Aplicação de laser no braço de uma paciente" width="1040" height="1300" loading="lazy" decoding="async"></div>
+        <div class="fl-txt">
+          <p class="fl-fala">Fiquei com <em>marcas.</em></p>
+          <div class="fl-resp"><h3>Laser e tecnologias</h3><p>Manchas, vasinhos, textura e cicatrizes de acne, com protocolo e intervalo&nbsp;definidos.</p></div>
+        </div>
       </li>
-    </ul>
-    <div class="qx-fim">
+    </ol>
+    <div class="fl-fim">
       <p>Não achou a sua queixa? <em>Conte na&nbsp;consulta.</em></p>
       <a class="link" href="#contato">Agendar minha consulta</a>
     </div>
@@ -228,25 +240,17 @@
 
   <section class="reviews" aria-labelledby="rev-t">
     <div class="rev-score">
-      <p class="rev-k">Quem já passou pela consulta</p>
       <h2 id="rev-t" class="sr-only">Avaliações de pacientes</h2>
-      <p class="score" data-to="4,9">4,9</p>
-      <p class="stars" aria-label="Nota 4,9 de 5">★★★★★</p>
-      <p class="score-sub">212 avaliações no Google</p>
-      <ul class="dist" aria-label="Distribuição das avaliações">
-        <li><span>5</span><i style="--w:93%"></i><b>197</b></li>
-        <li><span>4</span><i style="--w:5%"></i><b>11</b></li>
-        <li><span>3</span><i style="--w:1.5%"></i><b>3</b></li>
-        <li><span>2</span><i style="--w:0%"></i><b>0</b></li>
-        <li><span>1</span><i style="--w:.5%"></i><b>1</b></li>
-      </ul>
+      <p class="stars" aria-hidden="true">★★★★★</p>
+      <p class="score" data-to="4,9">4,9<span>no Google</span></p>
+      <p class="score-sub">212 avaliações de pacientes&nbsp;atendidos.</p>
     </div>
-    <ol class="rv-list">
-      <li class="rv"><p class="rv-n">01<span>Mapeamento de pintas</span></p><blockquote class="rv-q">Ela examinou todas as minhas pintas com calma e explicou cada uma. <em>Saí sem medo</em> e com data para o próximo mapeamento.</blockquote><p class="rv-who"><b>Camila B.</b>34 anos</p></li>
-      <li class="rv"><p class="rv-n">02<span>Acne adulta</span></p><blockquote class="rv-q">Tratei acne por anos sem resultado. Com o plano que ela montou, <em>em quatro meses minha pele estava outra.</em></blockquote><p class="rv-who"><b>Gustavo M.</b>27 anos</p></li>
-      <li class="rv"><p class="rv-n">03<span>Melasma</span></p><blockquote class="rv-q">Fui pedir um procedimento e ela me mostrou que eu precisava primeiro tratar o melasma. <em>Foi a decisão certa.</em></blockquote><p class="rv-who"><b>Renata F.</b>41 anos</p></li>
-    </ol>
-    <p class="fine rv-fine">Nomes, idades, notas e depoimentos fictícios, usados para composição visual deste estudo.</p>
+    <div class="rev-list">
+      <figure class="review"><blockquote>Ela examinou todas as minhas pintas com calma e explicou cada uma. Saí sem medo e com data para o próximo mapeamento.</blockquote><figcaption><span class="av" aria-hidden="true">CB</span><span><b>Camila B.</b>Mapeamento de pintas</span></figcaption></figure>
+      <figure class="review"><blockquote>Tratei acne por anos sem saber por quê. Com o plano que ela montou, finalmente entendi o que usar.</blockquote><figcaption><span class="av" aria-hidden="true">GM</span><span><b>Gustavo M.</b>Acne adulta</span></figcaption></figure>
+      <figure class="review"><blockquote>Fui pedir um procedimento e ela me mostrou que eu precisava primeiro tratar o melasma. Foi a decisão certa.</blockquote><figcaption><span class="av" aria-hidden="true">RF</span><span><b>Renata F.</b>Melasma</span></figcaption></figure>
+      <p class="fine">Nomes, notas e depoimentos fictícios, usados para composição visual deste estudo.</p>
+    </div>
   </section>
 
   <section class="faq" id="duvidas" aria-labelledby="faq-t">
@@ -322,8 +326,8 @@
   <p class="f-note">Projeto conceitual: nome, registro, endereço, telefone, valores, avaliações e depoimentos são fictícios. Fotos do Unsplash. Conteúdo informativo, não substitui consulta médica.</p>
 </footer>
 
-<script src="script.js?v=20261223d" defer></script>
-<script src="motion.js?v=20261223d" defer></script>
-<script src="pausa.js?v=20261223d" defer></script>
+<script src="script.js?v=20261223e" defer></script>
+<script src="motion.js?v=20261223e" defer></script>
+<script src="pausa.js?v=20261223e" defer></script>
 </body>
 </html>

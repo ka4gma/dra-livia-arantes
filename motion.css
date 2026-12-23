@@ -19,11 +19,6 @@
 /* Silhueta cobalto: a luz atravessa da esquerda para a direita e revela a foto */
 .m .lz-sil { display: block; background: linear-gradient(90deg, transparent 34%, rgb(214 224 255 / .85) 44%, var(--cobalto-600) 56%) 0 0 / 300% 100% no-repeat; animation: m-luz .9s cubic-bezier(.45,0,.3,1) .35s both; }
 @keyframes m-luz { from { background-position: 100% 0; } to { background-position: 0 0; visibility: hidden; } }
-.m .exame { animation: m-surge .5s var(--ease) 1.05s both; }
-@keyframes m-surge { from { opacity: 0; } }
-.m .ex-alvo { animation: m-alvo 2.6s ease-in-out 2.2s infinite; }
-@keyframes m-alvo { 50% { scale: 1.18; } }
-.m .exame[aria-expanded="true"] .ex-alvo { animation: none; }
 @keyframes m-fig { from { opacity: 0; translate: 0 24px; } }
 @keyframes m-draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 .m .hero .ig-chip { animation: m-up .8s var(--ease) 1.2s both, m-float 6s ease-in-out 2s infinite; }
@@ -32,7 +27,7 @@
 /* ---------- Hero: efeitos ---------- */
 /* Luz que segue o cursor (neutra, sem amarelo) */
 .hero-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s;
-  background: radial-gradient(28rem 28rem at var(--mx, 70%) var(--my, 40%), rgb(47 79 216 / .07), transparent 70%); }
+  background: radial-gradient(28rem 28rem at var(--mx, 70%) var(--my, 40%), rgb(255 255 255 / .16), transparent 70%); }
 .hero:hover .hero-light { opacity: 1; }
 /* Profundidade: rolagem + cursor */
 .m .hero::before { translate: calc(var(--px, 0) * -8px) calc(var(--sy, 0) * .3px); }
@@ -57,6 +52,9 @@
 /* Linha do tempo desenhada */
 .m .timeline li { background: linear-gradient(var(--light-line), var(--light-line)) 0 100% / 0 1px no-repeat; border-bottom-color: transparent; transition: background-size .9s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
 .m .timeline.in li { background-size: 100% 1px; }
+/* Tratamentos: a foto assenta no quadro quando o painel chega */
+.m .fl-foto img { scale: 1.18; transition: scale 1.6s var(--ease); }
+.m .fl-foto.in img { scale: 1; }
 /* Estrelas acendem */
 .m .rev-score .stars-anim span { opacity: .15; transition: opacity .3s; transition-delay: calc(var(--d) * 1ms); }
 .m .rev-score.in .stars-anim span { opacity: 1; }
