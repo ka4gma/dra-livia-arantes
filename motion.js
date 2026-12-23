@@ -44,17 +44,14 @@
   stagger('.mg-nome, .mg-fecho', 0);
   stagger('.qx-fim', 0);
   stagger('.about-lead, .about-k, .facts', 60);
-  stagger('.rv', 120);
   stagger('.qz', 70);
   stagger(".c-card, .contact-card", 110);
   document.querySelectorAll('.timeline li').forEach((li, k) => li.style.setProperty('--d', 200 + k * 120));
   const tl = document.querySelector('.timeline'); if (tl) tl.dataset.r = '';
   const col = document.querySelector('.about-foto'); if (col) col.dataset.r = '';
-  const score = document.querySelector('.rev-score'); if (score) score.dataset.r = '';
   const giant = document.querySelector('.f-giant'); if (giant) giant.dataset.r = '', giant.style.opacity = 1;
   if (tl) tl.style.opacity = 1, tl.style.translate = 'none';
   if (col) col.style.opacity = 1, col.style.translate = 'none';
-  if (score) score.style.opacity = 1, score.style.translate = 'none';
 
   /* Sobre: cada termo médico se traduz quando chega à altura de leitura (62% da tela) */
   const jg = [...document.querySelectorAll('.jargao li')];
@@ -67,24 +64,12 @@
     jg.forEach((li) => jo.observe(li));
   }
 
-  /* Estrelas uma a uma */
-  const stars = score?.querySelector('.stars');
-  if (stars) { stars.classList.add('stars-anim'); stars.innerHTML = [...stars.textContent.trim()].map((c, k) => `<span style="--d:${k * 120}">${c}</span>`).join(''); }
 
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
-    if (e.target === score) count(score.querySelector('.score'));
   }), { threshold: narrow ? .06 : .18, rootMargin: narrow ? '0px 0px -4% 0px' : '0px 0px -8% 0px' });
   document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
-
-  /* Contagem 0,0 → nota (data-to) */
-  function count(el) {
-    const node = el?.firstChild; if (!node || node.nodeType !== 3) return;
-    const s = performance.now(), to = parseFloat((el.dataset.to || '5').replace(',', '.'));
-    const run = (n) => { const k = Math.min(1, (n - s) / 1000); node.data = (to * (1 - Math.pow(1 - k, 3))).toFixed(1).replace('.', ','); if (k < 1) requestAnimationFrame(run); };
-    requestAnimationFrame(run);
-  }
 
   if (!hero) return;
 

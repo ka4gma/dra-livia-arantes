@@ -179,3 +179,10 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Currículo em .about-cv: três fatos em destaque e os quatro eventos discretos.
 - Cuidado: as seções usam content-visibility. Um IntersectionObserver criado no carregamento recebe top = 0 para itens ainda não desenhados; não tratar 0 como "já passou".
 - Cache v=20261223b.
+
+## 2026-12-22 · Depoimentos: "De longe, uma nota. De perto, 212 pessoas."
+- O 4,9 é formado por 212 pontos (197 cobalto = cinco estrelas, 15 claros = demais notas), em canvas (pontos.js). Coordenadas tiradas da Instrument Serif por docs/pontos-49.cjs.
+- Na rolagem os pontos se soltam em três grupos e viram poros ao lado de cada depoimento; um deles cresce. O destino é o .rv-poro de cada item, então o layout manda. No trajeto quase somem, para não sujar o texto.
+- Saíram o gráfico de barras, as estrelas, a contagem animada e o alinhamento à direita. A frase "em quatro meses minha pele estava outra" saiu por soar como promessa de resultado.
+- Reduced motion: 4,9 formado, frases abertas, sem poros. Sem JS: "4,9" em texto.
+- Cache v=20261223c.
