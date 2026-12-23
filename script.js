@@ -41,15 +41,24 @@ document.querySelector('.contact-card')?.addEventListener('submit', (e) => {
   const score = () => {
     const done = items.filter((q) => q.classList.contains('done')), hits = done.filter((q) => q.classList.contains('right'));
     hitEl.textContent = hits.length;
-    bars.forEach((b, k) => { b.className = k < hits.length ? 'hit' : k < done.length ? 'miss' : ''; });
+    bars.forEach((b, k) => { const c = items[k].classList; b.className = !c.contains('done') ? '' : c.contains('right') ? 'hit' : 'miss'; });
     reset.hidden = done.length < items.length;
+  };
+  /* A resposta cresce até a altura final em vez de empurrar a lista de uma vez */
+  const abre = (q) => {
+    const a = q.querySelector('.q-ans');
+    if (!a.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const gap = parseFloat(getComputedStyle(q).rowGap) || 0, pad = getComputedStyle(a).paddingTop, h = a.offsetHeight;
+    a.style.overflow = 'hidden';
+    a.animate([{ height: 0, paddingTop: 0, marginTop: -gap + 'px', opacity: 0 }, { opacity: 0, offset: .3 }, { height: h + 'px', paddingTop: pad, marginTop: 0, opacity: 1 }],
+      { duration: 450, easing: 'cubic-bezier(.22, 1, .36, 1)' }).finished.finally(() => { a.style.overflow = ''; });
   };
   items.forEach((q) => q.querySelectorAll('.q-b').forEach((b) => b.addEventListener('click', () => {
     const ok = b.value === q.dataset.a;
     q.classList.add('done'); q.classList.toggle('right', ok);
     q.querySelectorAll('.q-b').forEach((x) => { x.disabled = true; x.classList.toggle('is-pick', x === b); });
     q.querySelector('.q-fb').textContent = ok ? 'Você acertou' : 'Não foi dessa vez';
-    score();
+    score(); abre(q);
   })));
   reset.addEventListener('click', () => {
     items.forEach((q) => { q.classList.remove('done', 'right'); q.querySelector('.q-fb').textContent = ''; q.querySelectorAll('.q-b').forEach((x) => { x.disabled = false; x.classList.remove('is-pick'); }); });

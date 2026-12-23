@@ -186,3 +186,11 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 - Saíram o gráfico de barras, as estrelas, a contagem animada e o alinhamento à direita. A frase "em quatro meses minha pele estava outra" saiu por soar como promessa de resultado.
 - Reduced motion: 4,9 formado, frases abertas, sem poros. Sem JS: "4,9" em texto.
 - Cache v=20261223c.
+
+## 2026-12-23 · Mito ou verdade: só correções
+- Decisão do cliente: manter o desenho; a proposta "O mito cai" foi recusada.
+- "Mito" deixou de aparecer riscado (lia-se "não é mito"). Perguntas viraram afirmações. Título: "o que dizem da sua pele."
+- Placar fixo durante a lista: coluna à esquerda no computador, barra compacta sob o cabeçalho até 900px. Cada traço corresponde à sua pergunta.
+- Resposta abre com altura animada (450 ms); com reduced motion, direto.
+- Saiu "pele desidratada pode até produzir mais oleosidade": afirmação médica sem fonte.
+- Cache v=20261223d.
