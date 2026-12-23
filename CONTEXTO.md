@@ -171,3 +171,11 @@ Sem foto: wordmark "Lívia *Arantes*" em largura total + seção `.statement` (c
 ## 2026-12-22 · Hero: entrada da doutora mais rápida
 - Queixa do cliente: o efeito demorava muito. A partir da abertura da cortina, a luz termina em 1,25s (antes 2,95s) e a anotação em 1,55s (antes 3,4s).
 - Cache v=20261223a.
+
+## 2026-12-22 · Sobre: "sem jargão" passa a acontecer na tela
+- Quatro termos médicos (.jargao) entram grandes ao lado do retrato. Ao chegar à altura de leitura, cada um é riscado, encolhe e a palavra comum sobe em azul. Sem JS ou com reduced motion, tudo já traduzido.
+- Retrato fixo (sticky) enquanto os termos passam; até 600px, tudo empilhado.
+- Fundo #dfe5f7 de ponta a ponta: é a quebra de cor entre os sinais e os depoimentos. Conteúdo alinhado em --max, como as seções vizinhas.
+- Currículo em .about-cv: três fatos em destaque e os quatro eventos discretos.
+- Cuidado: as seções usam content-visibility. Um IntersectionObserver criado no carregamento recebe top = 0 para itens ainda não desenhados; não tratar 0 como "já passou".
+- Cache v=20261223b.
