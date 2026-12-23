@@ -43,7 +43,7 @@
   stagger('.proc-head p, .qx-head p, .faq-head p', 0);
   stagger('.mg-nome, .mg-fecho', 0);
   stagger('.qx-fim', 0);
-  stagger('.about-lead, .about-k, .facts', 60);
+  stagger('.about-body > *', 60);
   stagger('.rv', 120);
   stagger('.qz', 70);
   stagger(".c-card, .contact-card", 110);
@@ -55,17 +55,6 @@
   if (tl) tl.style.opacity = 1, tl.style.translate = 'none';
   if (col) col.style.opacity = 1, col.style.translate = 'none';
   if (score) score.style.opacity = 1, score.style.translate = 'none';
-
-  /* Sobre: cada termo médico se traduz quando chega à altura de leitura (62% da tela) */
-  const jg = [...document.querySelectorAll('.jargao li')];
-  if (jg.length) {
-    jg.forEach((li) => { const b = li.querySelector('b'); b.innerHTML = `<span>${b.innerHTML}</span>`; });
-    const jo = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting && e.boundingClientRect.top >= 0) return; /* 0 = seção ainda não desenhada (content-visibility) */
-      e.target.classList.add('on'); jo.unobserve(e.target);
-    }), { rootMargin: '0px 0px -38% 0px', threshold: .5 });
-    jg.forEach((li) => jo.observe(li));
-  }
 
   /* Estrelas uma a uma */
   const stars = score?.querySelector('.stars');

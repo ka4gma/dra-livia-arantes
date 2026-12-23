@@ -360,7 +360,7 @@ section h2 em, .hero h1 em { letter-spacing: -.01em; }
   .actions .btn { width: 100%; }
 }
 
-
+.about-k { text-wrap: balance; }
 /* Desempenho: seções abaixo da dobra só são renderizadas perto da tela */
 main > section:not(.hero), .site-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
@@ -493,47 +493,35 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 
 
 /* Sobre — tipografia protagonista, fotos como palavras (ref Juste) */
-.about { padding: var(--s6) var(--gutter); }
-/* "Dermatologia" ocupa a largura toda (5,28em de largura = 18,7cqi); retrato fica parado enquanto os termos se traduzem ao lado */
-.about-grid, .about-cv { max-width: var(--max); margin-inline: auto; }
-.about-grid { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; column-gap: clamp(1.5rem, 4.5vw, 4.5rem); }
+.about { padding: var(--s6) var(--gutter); max-width: 96rem; margin: 0 auto; }
+/* "Dermatologia" ocupa a largura toda (5,28em de largura = 18,7cqi); retrato em close embaixo, texto ao lado */
+.about-grid { container-type: inline-size; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr auto; column-gap: clamp(1.5rem, 4.5vw, 4.5rem); }
 .about-big { grid-column: 1 / -1; grid-row: 1 / 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; margin: 0; font-family: var(--serif); font-weight: 400; }
 .ab-l { display: block; }
 .ab-full { grid-column: 1 / -1; font-size: 18.7cqi; line-height: .86; letter-spacing: -.035em; margin-left: -.02em; text-transform: uppercase; white-space: nowrap; }
-.ab-side { grid-column: 2; grid-row: 2; margin-top: clamp(1.25rem, 3.4cqi, 3rem); font-size: clamp(2.5rem, 6.2cqi, 4.75rem); line-height: .95; letter-spacing: -.025em; }
-.ab-side em { font-style: italic; color: var(--light-accent); }
-.about-foto { grid-column: 1; grid-row: 2 / 4; align-self: start; position: sticky; top: 6.5rem; margin: clamp(1.25rem, 3.4cqi, 3rem) 0 0; overflow: hidden; }
-.about-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; max-height: calc(100svh - 8rem); object-fit: cover; object-position: center 4%; }
-.about-body { grid-column: 2; grid-row: 3; display: grid; align-content: start; }
-/* Cada termo médico é riscado e dá lugar à palavra comum. Sem .m, tudo já traduzido */
-.jargao { list-style: none; margin: var(--s3) 0 0; padding: 0; }
-.jargao li { display: grid; gap: .35rem; padding: clamp(1.5rem, 2.6vw, 2.25rem) 0; border-bottom: 1px solid rgb(17 26 46 / .16); }
-.jargao s { justify-self: start; font: 400 1.375rem/1.2 var(--serif); color: var(--light-muted); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 58% / 100% 1px no-repeat; transform-origin: 0 0; }
-.jargao b { font: italic 400 clamp(2.75rem, 5.6vw, 4.75rem)/1 var(--serif); letter-spacing: -.02em; color: var(--light-accent); padding-bottom: .1em; }
-.about-lead { color: var(--light-text); font-size: 1.125rem; line-height: 1.6; max-width: 36rem; margin: var(--s4) 0 0; }
-.about-k { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: var(--s3) 0 0; }
-.about-cv { margin-top: var(--s5); }
-.about .facts { gap: var(--s4); padding: var(--s3) 0 0; border-block: 1px solid var(--light-text); border-bottom: 0; }
-.about .facts dt { font-size: .875rem; }
-.about .facts dd { margin-top: .4rem; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.1; text-wrap: balance; }
-.about .timeline { margin-top: var(--s5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s3); font-size: .9375rem; }
+.ab-side { grid-column: 2; grid-row: 2; margin-top: clamp(1.25rem, 3.4cqi, 3rem); font-size: clamp(2.5rem, 8.6cqi, 7.5rem); line-height: .95; letter-spacing: -.025em; }
+.ab-side em { display: block; font-style: italic; color: var(--light-accent); }
+.about-foto { grid-column: 1; grid-row: 2 / 4; margin: clamp(1.25rem, 3.4cqi, 3rem) 0 0; overflow: hidden; }
+.about-foto img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 4%; }
+.about-body { grid-column: 2; grid-row: 3; align-self: end; display: grid; gap: var(--s3); padding-top: var(--s4); }
+.about-lead { color: var(--light-muted); font-size: 1.0625rem; max-width: 34rem; }
+.about .facts { padding: var(--s3) 0 0; border-bottom: 0; }
+.about .timeline { grid-column: 1 / -1; grid-row: 4; margin-top: var(--s5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s3); }
 .about .timeline li { grid-template-columns: 1fr; gap: .4rem; align-content: start; }
 .about-fine { margin-top: var(--s3); }
 @media (max-width: 900px) {
   .about .timeline { grid-template-columns: 1fr 1fr; }
-  .ab-side em { display: block; }
-  .about-k span:first-child { flex-basis: 100%; }
+  .about .facts { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .about-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .about-big { grid-row: 1; grid-template-rows: none; }
   .ab-side, .about-body, .about-foto { grid-column: 1; }
   .ab-side { font-size: 15.5cqi; margin-top: .3em; }
-  .about-foto { grid-row: 2; position: static; }
-  .jargao { margin-top: 0; }
-  .about .facts { grid-template-columns: 1fr; gap: var(--s3); }
+  .about-foto { grid-row: 2; }
   .about .timeline { grid-template-columns: 1fr; margin-top: var(--s4); }
-  .about .timeline li { grid-template-columns: 3.5rem 1fr; gap: var(--s2); }
+  .about .timeline li { grid-template-columns: 4rem 1fr; }
 }
 
 /* Consulta: quatro etapas numa linha só; do Retorno a linha volta ao Exame (--l e --v vêm de motion.js) */
@@ -594,7 +582,7 @@ main > section:not(.hero), .site-footer { content-visibility: auto; contain-intr
 }
 
 /* Fundo contínuo (ref Juste): azul-marinho só na Pausa, no preloader e no rodapé */
-.about.light-sec { --light-bg: #dfe5f7; --light-text: var(--text); --light-muted: var(--muted); --light-accent: var(--accent); --light-line: rgb(17 26 46 / .16); }
+.about.light-sec { --light-bg: var(--bg); --light-text: var(--text); --light-muted: var(--muted); --light-accent: var(--accent); --light-line: var(--line); }
 .process, .contact { border-top: 0 !important; }
 
 /* Depoimentos editoriais (ref Juste): nota gigante em linha, citações como manchetes numeradas */
