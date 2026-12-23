@@ -57,6 +57,9 @@
 /* Linha do tempo desenhada */
 .m .timeline li { background: linear-gradient(var(--light-line), var(--light-line)) 0 100% / 0 1px no-repeat; border-bottom-color: transparent; transition: background-size .9s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
 .m .timeline.in li { background-size: 100% 1px; }
+/* Estrelas acendem */
+.m .rev-score .stars-anim span { opacity: .15; transition: opacity .3s; transition-delay: calc(var(--d) * 1ms); }
+.m .rev-score.in .stars-anim span { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-light { display: none; }
@@ -178,6 +181,3 @@
 .m .jargao b span { display: inline-block; transition: translate .8s var(--ease) .5s, opacity .3s .5s; }
 .m .jargao li:not(.on) s { scale: 1.7; translate: 0 1.6rem; color: var(--light-text); background-size: 0 1px; }
 .m .jargao li:not(.on) b span { translate: 0 105%; opacity: 0; }
-/* Depoimentos: a frase sobe quando chega à altura de leitura */
-.m .rv-txt { transition: opacity .7s var(--ease), translate .9s var(--ease); }
-.m .rv-txt:not(.on) { opacity: 0; translate: 0 28px; }

@@ -235,19 +235,24 @@
   </section>
 
   <section class="reviews" aria-labelledby="rev-t">
-    <div class="rv-campo" aria-hidden="true"><canvas class="rv-cv"></canvas></div>
     <div class="rev-score">
-      <div class="rev-num"><p class="score">4,9</p></div>
-      <div class="rev-leg">
-        <h2 id="rev-t">De longe, uma nota. <em>De perto, 212&nbsp;pessoas.</em></h2>
-        <p class="rev-sub">Cada ponto é uma avaliação no Google.</p>
-        <ul class="rev-chave"><li><b>197</b> cinco estrelas</li><li><b>15</b> as demais notas</li></ul>
-      </div>
+      <p class="rev-k">Quem já passou pela consulta</p>
+      <h2 id="rev-t" class="sr-only">Avaliações de pacientes</h2>
+      <p class="score" data-to="4,9">4,9</p>
+      <p class="stars" aria-label="Nota 4,9 de 5">★★★★★</p>
+      <p class="score-sub">212 avaliações no Google</p>
+      <ul class="dist" aria-label="Distribuição das avaliações">
+        <li><span>5</span><i style="--w:93%"></i><b>197</b></li>
+        <li><span>4</span><i style="--w:5%"></i><b>11</b></li>
+        <li><span>3</span><i style="--w:1.5%"></i><b>3</b></li>
+        <li><span>2</span><i style="--w:0%"></i><b>0</b></li>
+        <li><span>1</span><i style="--w:.5%"></i><b>1</b></li>
+      </ul>
     </div>
     <ol class="rv-list">
-      <li class="rv"><span class="rv-poro" aria-hidden="true"></span><div class="rv-txt"><blockquote class="rv-q">Ela examinou todas as minhas pintas com calma e explicou cada uma. <em>Saí&nbsp;sem&nbsp;medo</em> e com data para o próximo mapeamento.</blockquote><p class="rv-who"><b>Camila B., 34 anos</b> <span>Mapeamento de pintas</span></p></div></li>
-      <li class="rv"><span class="rv-poro" aria-hidden="true"></span><div class="rv-txt"><blockquote class="rv-q">Tratei acne por anos sem saber por quê. Com o plano que ela montou, <em>finalmente entendi o que usar.</em></blockquote><p class="rv-who"><b>Gustavo M., 27 anos</b> <span>Acne adulta</span></p></div></li>
-      <li class="rv"><span class="rv-poro" aria-hidden="true"></span><div class="rv-txt"><blockquote class="rv-q">Fui pedir um procedimento e ela me mostrou que eu precisava primeiro tratar o melasma. <em>Foi&nbsp;a&nbsp;decisão&nbsp;certa.</em></blockquote><p class="rv-who"><b>Renata F., 41 anos</b> <span>Melasma</span></p></div></li>
+      <li class="rv"><p class="rv-n">01<span>Mapeamento de pintas</span></p><blockquote class="rv-q">Ela examinou todas as minhas pintas com calma e explicou cada uma. <em>Saí sem medo</em> e com data para o próximo mapeamento.</blockquote><p class="rv-who"><b>Camila B.</b>34 anos</p></li>
+      <li class="rv"><p class="rv-n">02<span>Acne adulta</span></p><blockquote class="rv-q">Tratei acne por anos sem resultado. Com o plano que ela montou, <em>em quatro meses minha pele estava outra.</em></blockquote><p class="rv-who"><b>Gustavo M.</b>27 anos</p></li>
+      <li class="rv"><p class="rv-n">03<span>Melasma</span></p><blockquote class="rv-q">Fui pedir um procedimento e ela me mostrou que eu precisava primeiro tratar o melasma. <em>Foi a decisão certa.</em></blockquote><p class="rv-who"><b>Renata F.</b>41 anos</p></li>
     </ol>
     <p class="fine rv-fine">Nomes, idades, notas e depoimentos fictícios, usados para composição visual deste estudo.</p>
   </section>
@@ -328,6 +333,5 @@
 <script src="script.js?v=20261223d" defer></script>
 <script src="motion.js?v=20261223d" defer></script>
 <script src="pausa.js?v=20261223d" defer></script>
-<script src="pontos.js?v=20261223d" defer></script>
 </body>
 </html>
